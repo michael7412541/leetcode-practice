@@ -1,473 +1,493 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-code-theme="monokai">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1224" />
+  <meta name="theme-color" content="#1a1a1a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AlgoQuest" />
+  <meta name="apple-mobile-web-app-title" content="LC Pocket" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>AlgoQuest 演算法地下城｜零碎時間觀念闖關</title>
+  <title>LC Pocket — 純 C 演算法隨身闖關</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f1e;
-      --surface: #151c33;
-      --surface-2: #1d2747;
-      --border: #2c3b68;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --accent: #a855f7;
-      --gold: #fbbf24;
-      --green: #22c55e;
-      --danger: #ef4444;
+      --bg: #161616;
+      --surface: #222222;
+      --surface-raised: #2a2a2a;
+      --border: #343434;
+      --border-lip: #101010;
+      --text: #eff1f6;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --amber: #ffa116;
+      --easy: #00b8a3;
+      --medium: #ffc01e;
+      --hard: #ff375f;
+      --ac: #2cbb5d;
+      --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: #060913;
+      font-family: var(--font-sans);
+      background: #101010;
       color: var(--text);
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
-    .app-frame {
+    button { font-family: inherit; color: inherit; }
+    .mono { font-family: var(--font-mono); }
+
+    .app {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% -10%, #241b4b 0%, var(--bg) 50%);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      position: relative;
-      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Top RPG HUD */
+    /* Top Status Bar */
     .hud {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(13, 18, 36, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(24, 24, 24, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
     }
-    .hud-row {
+    .hud-main {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      gap: 8px;
     }
-    .hero-badge {
+    .rank-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
+    .rank-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--amber);
+      color: #141414;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
       display: grid;
       place-items: center;
-      font-size: 19px;
-      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
     }
-    .hero-title { font-size: 14px; font-weight: 800; }
-    .hero-sub { font-size: 11px; color: var(--muted); }
-    .hud-stats { display: flex; gap: 8px; align-items: center; }
-    .stat-pill {
+    .rank-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+    .rank-xp { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
     }
-    .xp-bar {
-      height: 7px;
-      background: #090d1a;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .xp-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .theme-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
     }
 
-    /* Floating XP Toast */
-    .xp-toast {
+    .xp-rail {
+      height: 4px;
+      background: #2b2b2b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .xp-fill {
+      height: 100%;
+      background: var(--amber);
+      transition: width 0.3s ease;
+    }
+
+    /* Toast */
+    .toast {
       position: fixed;
-      top: 76px;
+      top: 66px;
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #fff;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--surface-raised);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 6px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.28s ease;
-      z-index: 99;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
     }
-    .xp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Content Pages */
-    .tab-page { display: none; padding: 16px; flex-direction: column; gap: 14px; animation: popIn 0.2s ease; }
-    .tab-page.active { display: flex; }
-    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    /* Pages */
+    .page { display: none; padding: 16px; flex-direction: column; gap: 14px; }
+    .page.active { display: flex; }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
-    .shake { animation: shake 0.28s ease; }
+    .shake { animation: shake 0.24s ease; }
 
-    /* Hero Quest Banner */
-    .quest-hero {
-      background: linear-gradient(135deg, #312e81 0%, #1e3a8a 55%, #0f766e 100%);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.35);
-    }
-    .quest-hero h2 { font-size: 18px; margin-bottom: 5px; }
-    .quest-hero p { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; }
-    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-
-    .game-btn {
-      background: var(--surface-2);
-      color: var(--text);
+    /* Tactile Game Buttons */
+    .tactile-btn {
+      background: var(--surface-raised);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border-bottom: 3px solid #0d0d0d;
+      border-radius: 8px;
+      padding: 11px 13px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s, filter 0.15s;
       text-align: center;
+      transition: transform 0.06s;
     }
-    .game-btn:active { transform: scale(0.96); }
-    .game-btn.primary {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      border-color: #7dd3fc;
-      color: #fff;
+    .tactile-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
     }
-    .game-btn.gold {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      border-color: #fde68a;
-      color: #fff;
+    .tactile-btn.amber {
+      background: var(--amber);
+      border-color: #ffba49;
+      border-bottom-color: #b36b00;
+      color: #141414;
+    }
+    .tactile-btn.ac {
+      background: var(--ac);
+      border-color: #4bd179;
+      border-bottom-color: #1a7a3a;
+      color: #0d1f12;
     }
 
-    .card {
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 10px;
       padding: 15px;
     }
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
+    .panel-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       margin-bottom: 10px;
     }
+    .panel-head h2 { font-size: 14.5px; font-weight: 600; }
 
-    /* Boss List */
-    .boss-item {
-      background: #10172b;
+    /* Quick Launch Grid */
+    .launch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Problem Queue Cards */
+    .prob-item {
+      background: #1b1b1b;
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 8px;
       padding: 12px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       cursor: pointer;
     }
-    .boss-item.conquered { opacity: 0.6; border-color: rgba(34, 197, 94, 0.5); }
-    .hp-track {
-      height: 6px;
-      background: #25131b;
-      border-radius: 999px;
-      margin-top: 7px;
-      overflow: hidden;
-    }
-    .hp-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); }
-    .boss-item.conquered .hp-fill { width: 0% !important; }
-    .boss-secret {
+    .prob-item:last-child { margin-bottom: 0; }
+    .prob-item.conquered { opacity: 0.55; border-color: rgba(44, 187, 93, 0.4); }
+    .prob-drawer {
       display: none;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px solid var(--border);
       font-size: 12.5px;
-      line-height: 1.55;
-      color: #cbd5e1;
+      line-height: 1.6;
+      color: var(--muted);
     }
-    .boss-item.expanded .boss-secret { display: block; }
+    .prob-item.open .prob-drawer { display: block; }
 
-    /* Decision Tree Menu */
-    .tree-selector { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
-    .tree-chip {
+    /* Horizontal Filter Pills */
+    .pill-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .filter-pill {
       white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 6px 11px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       cursor: pointer;
     }
-    .tree-chip.active {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--primary);
-      color: #fff;
+    .filter-pill.active {
+      background: rgba(255, 161, 22, 0.15);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 600;
     }
-    .choice-btn {
+
+    /* Decision Options */
+    .step-option {
       width: 100%;
       text-align: left;
-      background: var(--surface-2);
+      background: var(--surface-raised);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 14px;
-      border-radius: 13px;
-      font-size: 14px;
-      font-weight: 600;
+      border-bottom: 3px solid #101010;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 13.5px;
       line-height: 1.45;
       margin-top: 9px;
       cursor: pointer;
     }
-    .choice-btn:active { transform: scale(0.98); background: #26345e; }
-    .result-banner {
-      background: linear-gradient(155deg, rgba(34, 197, 94, 0.16), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: 14px;
-      padding: 16px;
-    }
+    .step-option:active { transform: translateY(2px); border-bottom-width: 1px; }
 
-    /* Bug Hunt Code & Options */
-    .code-snippet {
-      background: #080c17;
-      border: 1px solid #263354;
-      border-radius: 12px;
-      padding: 12px;
-      font-family: "Cascadia Code", Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #e2e8f0;
-      overflow-x: auto;
-      margin: 10px 0;
-    }
-    .quiz-opt {
+    /* Quiz Choices */
+    .choice-row {
       width: 100%;
       text-align: left;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 12px 13px;
-      border-radius: 12px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
       font-size: 13px;
       line-height: 1.45;
       margin-top: 8px;
       cursor: pointer;
     }
-    .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #dcfce7; }
-    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fee2e2; }
+    .choice-row.correct {
+      background: rgba(44, 187, 93, 0.16);
+      border-color: var(--ac);
+      color: #d1fae5;
+    }
+    .choice-row.wrong {
+      background: rgba(255, 55, 95, 0.16);
+      border-color: var(--hard);
+      color: #ffe4e6;
+    }
 
-    /* 3D Flashcard */
-    .flashcard-stage { perspective: 1000px; height: 270px; margin: 6px 0; cursor: pointer; }
-    .flashcard-inner {
+    /* 3D Flashcards */
+    .card-stage { perspective: 1000px; height: 268px; cursor: pointer; }
+    .card-flipper {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .flashcard-stage.flipped .flashcard-inner { transform: rotateY(180deg); }
-    .fc-face {
+    .card-stage.flipped .card-flipper { transform: rotateY(180deg); }
+    .card-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 10px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
-    .fc-front {
-      background: linear-gradient(160deg, #1e294b, #12182f);
-    }
-    .fc-back {
-      background: linear-gradient(160deg, #1b3138, #12212e);
-      border-color: rgba(56, 189, 248, 0.5);
+    .card-back {
+      background: #1e2420;
+      border-color: rgba(44, 187, 93, 0.45);
       transform: rotateY(180deg);
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
+    /* Bottom Navigation with crisp SVG icons */
+    .bnav {
       position: fixed;
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      background: rgba(11, 15, 30, 0.95);
-      backdrop-filter: blur(14px);
+      background: rgba(22, 22, 22, 0.97);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
     }
-    .bnav-btn {
+    .bnav-item {
       background: transparent;
       border: none;
-      color: var(--muted);
+      color: var(--dim);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 6px 4px;
+      gap: 4px;
+      padding: 5px 2px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
-    .bnav-btn .ico { font-size: 19px; transition: transform 0.15s; }
-    .bnav-btn.active { color: var(--primary); }
-    .bnav-btn.active .ico { transform: translateY(-2px) scale(1.1); }
+    .bnav-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    .bnav-item.active { color: var(--amber); font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="xp-toast" id="xp-toast">+25 XP!</div>
+  <div class="toast" id="toast">+20 XP</div>
 
-  <div class="app-frame">
-    <!-- Top RPG HUD -->
+  <div class="app">
     <header class="hud">
-      <div class="hud-row">
-        <div class="hero-badge">
-          <div class="avatar">⚔️</div>
+      <div class="hud-main">
+        <div class="rank-group">
+          <div class="rank-badge" id="m-lv">L2</div>
           <div>
-            <div class="hero-title" id="m-title">Lv.2 指標見習生</div>
-            <div class="hero-sub">michael7412541 · <span id="m-xp-text">120 XP</span></div>
+            <div class="rank-name" id="m-title">指標見習生</div>
+            <div class="rank-xp" id="m-xp">120 XP</div>
           </div>
         </div>
-        <div class="hud-stats">
-          <span class="stat-pill" style="color:var(--gold);">🔥 <span id="m-streak">1</span></span>
-          <span class="stat-pill" style="color:#38bdf8;">⚡ x<span id="m-combo">1</span></span>
+        <div class="hud-right">
+          <button class="theme-btn" id="m-theme-btn" title="切換程式碼主題">Monokai</button>
+          <span class="chip" style="color:var(--amber);" id="m-streak">1d</span>
+          <span class="chip" style="color:var(--easy);" id="m-combo">x1</span>
         </div>
       </div>
-      <div class="xp-bar"><div class="xp-bar-fill" id="m-xp-bar" style="width:20%"></div></div>
+      <div class="xp-rail"><div class="xp-fill" id="m-xp-bar" style="width:20%"></div></div>
     </header>
 
     <!-- TAB 1: QUEST HUB -->
-    <section class="tab-page active" id="tab-hub">
-      <div class="quest-hero">
-        <h2>⚡ 零碎時間 3 分鐘演算法特訓</h2>
-        <p>不用開電腦寫長 Code！搭車或休息時先在腦中打通「C 語言邊界防呆」與「題型選型反射神經」。</p>
-        <div class="cta-grid">
-          <button class="game-btn gold" id="go-blitz-btn">🐛 開始抓蟲快打</button>
-          <button class="game-btn primary" id="go-tree-btn">🧭 題型決策導航</button>
+    <section class="page active" id="tab-hub">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>零碎時間隨身訓練</h2>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);">3–5 min</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.55;">
+          針對你在純 C 提交紀錄中的真實易錯點（陣列邊界、負數同餘、溢位與容器選型）進行快節奏演練。
+        </p>
+        <div class="launch-grid">
+          <button class="tactile-btn amber" id="start-bug-btn">C 抓蟲挑戰</button>
+          <button class="tactile-btn" id="start-tree-btn">題型決策樹</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="section-title">
-          <span>👹 待討伐宿敵 Boss 圖鑑</span>
-          <span style="font-size:12px;color:var(--muted);" id="m-boss-count">剩餘 20 隻</span>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>待清錯題偵察清單</h2>
+          <span class="mono" style="font-size:12px;color:var(--hard);" id="m-rem-label">20 題</span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-          點擊任意題目可展開「30 秒破關錦囊」（在手機上預習思路，回家上機 1 次 AC！）
+          點擊展開閱讀過去卡關原因與純 C 解法要點，預先建立解題思路。
         </p>
-        <div id="m-boss-list"></div>
+        <div id="m-prob-list"></div>
       </div>
 
-      <div style="text-align:center;padding:6px 0;">
-        <a href="index.html" style="color:var(--muted);font-size:12px;text-decoration:none;">🖥️ 切換至電腦版完整進度追蹤儀表板 →</a>
+      <div style="text-align:center;padding:4px 0;">
+        <a href="index.html" style="color:var(--dim);font-size:12px;text-decoration:none;">切換至桌面版完整工作台</a>
       </div>
     </section>
 
-    <!-- TAB 2: INTERACTIVE DECISION MENU -->
-    <section class="tab-page" id="tab-tree">
-      <div class="card">
-        <div class="section-title">
-          <span>🧭 互動式題型直覺選單</span>
-          <button class="game-btn" style="padding:4px 10px;font-size:11.5px;" id="tree-restart-btn">↺ 重新選擇</button>
+    <!-- TAB 2: INTERACTIVE DECISION TREE -->
+    <section class="page" id="tab-tree">
+      <div class="pill-strip" id="tree-pills"></div>
+      <div class="panel" id="tree-card"></div>
+    </section>
+
+    <!-- TAB 3: C BUG HUNT -->
+    <section class="page" id="tab-bughunt">
+      <div class="panel" id="bh-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="mono" style="font-size:12px;color:var(--amber);" id="bh-step">01 / 08</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);" id="bh-tag"></span>
         </div>
-        <div class="tree-selector" id="tree-selector"></div>
-      </div>
-
-      <div class="card" id="tree-stage-box"></div>
-    </section>
-
-    <!-- TAB 3: C BUG HUNTER MINI-GAME -->
-    <section class="tab-page" id="tab-bughunt">
-      <div class="card" id="bughunt-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span class="stat-pill" id="bh-progress" style="color:var(--primary);">關卡 1 / 8</span>
-          <span class="stat-pill" id="bh-tag" style="color:#fca5a5;">陣列越界 RE</span>
-        </div>
-        <h3 id="bh-title" style="font-size:15.5px;margin-top:6px;"></h3>
-        <p id="bh-prompt" style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;"></p>
-        <pre class="code-snippet" id="bh-code"></pre>
-        <div id="bh-options"></div>
-        <div id="bh-feedback" style="display:none;margin-top:12px;padding:12px;border-radius:11px;background:#0e172a;border:1px solid var(--border);font-size:12.5px;line-height:1.55;"></div>
-        <button class="game-btn primary" id="bh-next-btn" style="width:100%;margin-top:12px;display:none;">下一題挑戰 →</button>
+        <h3 id="bh-title" style="font-size:15px;font-weight:600;"></h3>
+        <p id="bh-prompt" style="font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5;"></p>
+        <div id="bh-code-box"></div>
+        <div id="bh-choices" style="margin-top:4px;"></div>
+        <div id="bh-explain" style="display:none;margin-top:12px;padding:11px 12px;border-radius:7px;background:#181818;border-left:2px solid var(--amber);font-size:12.5px;line-height:1.6;color:var(--text);"></div>
+        <button class="tactile-btn amber" id="bh-next" style="width:100%;margin-top:12px;display:none;">下一題</button>
       </div>
     </section>
 
-    <!-- TAB 4: 3D CONCEPT FLASHCARDS -->
-    <section class="tab-page" id="tab-cards">
-      <div class="tree-selector" id="deck-selector"></div>
+    <!-- TAB 4: CONCEPT FLASHCARDS -->
+    <section class="page" id="tab-cards">
+      <div class="pill-strip" id="deck-pills"></div>
 
-      <div class="flashcard-stage" id="fc-stage">
-        <div class="flashcard-inner">
-          <div class="fc-face fc-front">
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--primary);font-weight:700;">
-              <span id="fc-deck-name">C 容器與記憶體</span>
-              <span id="fc-index-label">1 / 10</span>
+      <div class="card-stage" id="fc-stage">
+        <div class="card-flipper">
+          <div class="card-face">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--amber);" class="mono">
+              <span id="fc-deck"></span>
+              <span id="fc-pos"></span>
             </div>
-            <div id="fc-front-text" style="font-size:16.5px;font-weight:700;line-height:1.55;"></div>
-            <div style="text-align:center;font-size:12px;color:var(--muted);">👆 點擊卡片翻看純 C 核心解法</div>
+            <div id="fc-q" style="font-size:15.5px;font-weight:600;line-height:1.55;"></div>
+            <div style="font-size:12px;color:var(--dim);text-align:center;">點擊翻面檢視關鍵觀念</div>
           </div>
-          <div class="fc-face fc-back">
-            <div style="font-size:12px;color:#4ade80;font-weight:700;">✨ 破關核心觀念</div>
-            <div id="fc-back-text" style="font-size:14px;line-height:1.65;color:#f1f5f9;"></div>
-            <div style="text-align:center;font-size:11.5px;color:var(--muted);">根據你的熟悉度評分以獲得 XP 👇</div>
+          <div class="card-face card-back">
+            <div class="mono" style="font-size:11.5px;color:var(--ac);">純 C 核心解法</div>
+            <div id="fc-a" style="font-size:13.5px;line-height:1.65;"></div>
+            <div style="font-size:11.5px;color:var(--muted);text-align:center;">依掌握程度評分</div>
           </div>
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <button class="game-btn" data-rate="0" style="border-color:rgba(239,68,68,0.4);color:#fca5a5;">😵 還不熟<br><span style="font-size:10px;">+5 XP</span></button>
-        <button class="game-btn" data-rate="1" style="border-color:rgba(245,158,11,0.4);color:#fde68a;">🤔 有印象<br><span style="font-size:10px;">+5 XP</span></button>
-        <button class="game-btn primary" data-rate="2">⚡ 秒懂斬殺<br><span style="font-size:10px;">+15 XP</span></button>
+        <button class="tactile-btn" data-rate="0" style="font-size:12.5px;">需重練<br><span class="mono" style="font-size:10.5px;color:var(--muted);">+5 XP</span></button>
+        <button class="tactile-btn" data-rate="1" style="font-size:12.5px;">有印象<br><span class="mono" style="font-size:10.5px;color:var(--muted);">+5 XP</span></button>
+        <button class="tactile-btn ac" data-rate="2" style="font-size:12.5px;">已熟練<br><span class="mono" style="font-size:10.5px;">+15 XP</span></button>
       </div>
     </section>
 
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="hub">
-        <span class="ico">🏰</span><span>冒險大廳</span>
+    <nav class="bnav">
+      <button class="bnav-item active" data-tab="hub">
+        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span>訓練台</span>
       </button>
-      <button class="bnav-btn" data-tab="tree">
-        <span class="ico">🧭</span><span>互動選單</span>
+      <button class="bnav-item" data-tab="tree">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9M12 15v0"/></svg>
+        <span>決策樹</span>
       </button>
-      <button class="bnav-btn" data-tab="bughunt">
-        <span class="ico">🐛</span><span>抓蟲快打</span>
+      <button class="bnav-item" data-tab="bughunt">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>抓蟲賽</span>
       </button>
-      <button class="bnav-btn" data-tab="cards">
-        <span class="ico">🃏</span><span>觀念翻牌</span>
+      <button class="bnav-item" data-tab="cards">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+        <span>觀念卡</span>
       </button>
     </nav>
   </div>
 
   <script src="data/leetcode_data.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/highlight_c.js"></script>
   <script>
     (function () {
       const DATA = window.LEETCODE_INITIAL_DATA;
@@ -477,273 +497,255 @@
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
 
-      function showToast(msg) {
-        const el = document.getElementById("xp-toast");
+      // Strip leading decorative emojis from shared data labels for clean UI
+      function cleanText(str) {
+        return String(str || "").replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+\s*/u, "");
+      }
+
+      const themeBtn = document.getElementById("m-theme-btn");
+      function syncThemeLabel() {
+        themeBtn.textContent = CodeTheme.getTheme() === "monokai" ? "Monokai" : "LeetCode";
+      }
+      syncThemeLabel();
+      themeBtn.addEventListener("click", () => {
+        CodeTheme.toggle();
+        syncThemeLabel();
+        renderBug();
+      });
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 1300);
+        setTimeout(() => el.classList.remove("show"), 1200);
       }
 
-      function playTone(ok) {
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = ok ? "triangle" : "sawtooth";
-          osc.frequency.setValueAtTime(ok ? 520 : 190, ctx.currentTime);
-          if (ok) osc.frequency.setValueAtTime(780, ctx.currentTime + 0.09);
-          g.gain.setValueAtTime(0.12, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.25);
-        } catch (_) {}
+      function switchTab(id) {
+        document.querySelectorAll(".bnav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+        document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === "tab-" + id));
+        window.scrollTo({ top: 0 });
       }
 
-      function switchTab(tabId) {
-        document.querySelectorAll(".bnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
-        document.querySelectorAll(".tab-page").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll(".bnav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      document.querySelectorAll(".bnav-item").forEach((b) => {
+        b.addEventListener("click", () => switchTab(b.dataset.tab));
       });
-      document.getElementById("go-blitz-btn").addEventListener("click", () => switchTab("bughunt"));
-      document.getElementById("go-tree-btn").addEventListener("click", () => switchTab("tree"));
+      document.getElementById("start-bug-btn").addEventListener("click", () => switchTab("bughunt"));
+      document.getElementById("start-tree-btn").addEventListener("click", () => switchTab("tree"));
 
-      // Render HUD & Boss List
       function renderHub() {
         const st = AlgoStore.getState();
         const lv = AlgoStore.getLevelInfo();
-        document.getElementById("m-title").textContent = `Lv.${lv.level} ${lv.title.split(" ")[0]}`;
-        document.getElementById("m-xp-text").textContent = `${lv.xp} XP`;
-        document.getElementById("m-streak").textContent = st.streak || 1;
-        document.getElementById("m-combo").textContent = combo;
+        document.getElementById("m-lv").textContent = `L${lv.level}`;
+        document.getElementById("m-title").textContent = lv.title.split(" ")[0];
+        document.getElementById("m-xp").textContent = `${lv.xp} XP`;
+        document.getElementById("m-streak").textContent = `${st.streak || 1}d`;
+        document.getElementById("m-combo").textContent = `x${combo}`;
         document.getElementById("m-xp-bar").style.width = `${lv.currentLevelXp}%`;
 
         const probs = AlgoStore.getProblems();
-        const remaining = probs.filter((p) => p.status === "attempted").length;
-        document.getElementById("m-boss-count").textContent = `待擊破 ${remaining} 隻`;
+        const rem = probs.filter((p) => p.status === "attempted").length;
+        document.getElementById("m-rem-label").textContent = `${rem} 待破`;
 
-        const listBox = document.getElementById("m-boss-list");
-        listBox.innerHTML = probs.slice(0, 20).map((p) => {
-          const hp = p.difficulty === "Hard" ? 100 : p.difficulty === "Medium" ? 75 : 45;
+        const box = document.getElementById("m-prob-list");
+        box.innerHTML = probs.slice(0, 20).map((p) => {
+          const diffColor = p.difficulty === "Hard" ? "var(--hard)" : p.difficulty === "Medium" ? "var(--medium)" : "var(--easy)";
           return `
-            <div class="boss-item ${p.status === "conquered" ? "conquered" : ""}" data-id="${p.id}">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <div style="font-weight:700;font-size:13.5px;">
-                  ${p.status === "conquered" ? "✅" : "👾"} #${p.id} ${p.title}
+            <div class="prob-item ${p.status === "conquered" ? "conquered" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                <div style="font-size:13.5px;font-weight:500;">
+                  <span class="mono" style="color:var(--muted);margin-right:4px;">${p.id}.</span>${p.title}
                 </div>
-                <span style="font-size:11px;color:${p.difficulty === "Hard" ? "#f87171" : p.difficulty === "Medium" ? "#fbbf24" : "#4ade80"};font-weight:700;">
-                  ${p.difficulty}
-                </span>
+                <span class="mono" style="font-size:11.5px;color:${diffColor};">${p.difficulty}</span>
               </div>
-              <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
-                弱點屬性：${p.category} · 曾卡於 ${p.lastResult}
+              <div style="font-size:11.5px;color:var(--dim);margin-top:3px;">
+                ${p.category} · ${p.lastResult}
               </div>
-              <div class="hp-track"><div class="hp-fill" style="width:${hp}%"></div></div>
-              <div class="boss-secret">
-                <div style="color:#fca5a5;margin-bottom:5px;"><strong>💥 失敗根因：</strong>${p.rootCause}</div>
-                <div style="color:#86efac;"><strong>🗡️ 破關秘笈：</strong>${p.cTip}</div>
+              <div class="prob-drawer">
+                <div style="margin-bottom:6px;"><strong style="color:var(--hard);">卡關原因：</strong>${p.rootCause}</div>
+                <div><strong style="color:var(--ac);">純 C 對策：</strong>${p.cTip}</div>
               </div>
             </div>
           `;
         }).join("");
 
-        listBox.querySelectorAll(".boss-item").forEach((item) => {
-          item.addEventListener("click", () => {
-            const wasExpanded = item.classList.contains("expanded");
-            item.classList.toggle("expanded");
-            if (!wasExpanded) {
+        box.querySelectorAll(".prob-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const opening = !el.classList.contains("open");
+            el.classList.toggle("open");
+            if (opening) {
               AlgoStore.addXP(5);
-              showToast("🔍 偵察弱點 +5 XP");
+              toast("+5 XP");
             }
           });
         });
       }
 
-      // Decision Tree Engine
-      let curTreeIdx = 0;
-      let curNodeKey = "start";
-      let treeHistory = [];
+      // Decision Tree
+      let tIdx = 0;
+      let nodeKey = "start";
+      let history = [];
 
-      function renderTreeSelector() {
-        const box = document.getElementById("tree-selector");
-        box.innerHTML = DATA.decisionTrees.map((t, idx) => `
-          <button class="tree-chip ${idx === curTreeIdx ? "active" : ""}" data-idx="${idx}">${t.title}</button>
+      function renderTreePills() {
+        const box = document.getElementById("tree-pills");
+        box.innerHTML = DATA.decisionTrees.map((t, i) => `
+          <button class="filter-pill ${i === tIdx ? "active" : ""}" data-i="${i}">${cleanText(t.title)}</button>
         `).join("");
-        box.querySelectorAll(".tree-chip").forEach((c) => {
-          c.addEventListener("click", () => {
-            curTreeIdx = Number(c.dataset.idx);
-            curNodeKey = DATA.decisionTrees[curTreeIdx].root;
-            treeHistory = [];
-            renderTreeSelector();
-            renderTreeNode();
+        box.querySelectorAll(".filter-pill").forEach((b) => {
+          b.addEventListener("click", () => {
+            tIdx = Number(b.dataset.i);
+            nodeKey = DATA.decisionTrees[tIdx].root;
+            history = [];
+            renderTreePills();
+            renderTreeStep();
           });
         });
       }
 
-      function renderTreeNode() {
-        const tree = DATA.decisionTrees[curTreeIdx];
-        const node = tree.nodes[curNodeKey];
-        const stage = document.getElementById("tree-stage-box");
+      function renderTreeStep() {
+        const tree = DATA.decisionTrees[tIdx];
+        const node = tree.nodes[nodeKey];
+        const card = document.getElementById("tree-card");
 
         if (node.question) {
-          stage.innerHTML = `
-            <div style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:6px;">
-              步驟 ${treeHistory.length + 1} · ${tree.subtitle}
+          card.innerHTML = `
+            <div class="mono" style="font-size:11.5px;color:var(--amber);margin-bottom:6px;">
+              STEP 0${history.length + 1}
             </div>
-            <div style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:8px;">
+            <div style="font-size:15px;font-weight:600;line-height:1.55;margin-bottom:6px;">
               ${node.question}
             </div>
             <div>
-              ${node.options.map((opt) => `
-                <button class="choice-btn" data-next="${opt.next}">${opt.label}</button>
+              ${node.options.map((o) => `
+                <button class="step-option" data-next="${o.next}">${cleanText(o.label)}</button>
               `).join("")}
             </div>
-            ${treeHistory.length ? `<button class="game-btn" id="tree-back-btn" style="margin-top:12px;width:100%;font-size:12px;">← 回上一步</button>` : ""}
+            ${history.length ? `<button class="tactile-btn" id="tree-back" style="width:100%;margin-top:12px;font-size:12.5px;">返回上一步</button>` : ""}
           `;
-          stage.querySelectorAll(".choice-btn").forEach((btn) => {
+          card.querySelectorAll(".step-option").forEach((btn) => {
             btn.addEventListener("click", () => {
-              treeHistory.push(curNodeKey);
-              curNodeKey = btn.dataset.next;
-              if (tree.nodes[curNodeKey] && tree.nodes[curNodeKey].result) {
-                playTone(true);
+              history.push(nodeKey);
+              nodeKey = btn.dataset.next;
+              if (tree.nodes[nodeKey] && tree.nodes[nodeKey].result) {
                 AlgoStore.addXP(15);
-                showToast("🧭 推導完成 +15 XP!");
+                toast("+15 XP");
               }
-              renderTreeNode();
+              renderTreeStep();
             });
           });
-          const backBtn = document.getElementById("tree-back-btn");
-          if (backBtn) {
-            backBtn.addEventListener("click", () => {
-              curNodeKey = treeHistory.pop() || tree.root;
-              renderTreeNode();
+          const back = document.getElementById("tree-back");
+          if (back) {
+            back.addEventListener("click", () => {
+              nodeKey = history.pop() || tree.root;
+              renderTreeStep();
             });
           }
         } else {
-          stage.innerHTML = `
-            <div class="result-banner">
-              <div style="font-size:12px;color:#4ade80;font-weight:800;">🎯 最佳演算法武器鎖定！</div>
-              <h3 style="font-size:18px;margin:6px 0;">${node.result}</h3>
-              <div style="font-size:12px;color:#7dd3fc;font-family:Consolas,monospace;margin-bottom:10px;">
-                複雜度：${node.complexity}
-              </div>
-              <p style="font-size:13.5px;line-height:1.6;color:#e2e8f0;margin-bottom:10px;">${node.detail}</p>
-              <div style="font-size:12px;color:var(--gold);">🔗 對應你的實戰題：${node.related}</div>
+          card.innerHTML = `
+            <div class="mono" style="font-size:11.5px;color:var(--ac);margin-bottom:4px;">RECOMMENDED PATTERN</div>
+            <h3 style="font-size:16.5px;font-weight:700;margin-bottom:6px;">${node.result}</h3>
+            <div class="mono" style="font-size:12px;color:var(--amber);margin-bottom:10px;">${node.complexity}</div>
+            <p style="font-size:13.5px;line-height:1.6;color:var(--muted);margin-bottom:12px;">${node.detail}</p>
+            <div style="font-size:12px;padding:8px 10px;background:#181818;border-radius:6px;border:1px solid var(--border);">
+              對應實戰題：<span class="mono" style="color:var(--text);">${node.related}</span>
             </div>
-            <button class="game-btn primary" id="tree-again-btn" style="width:100%;margin-top:12px;">探索其他分支路線</button>
+            <button class="tactile-btn amber" id="tree-reset" style="width:100%;margin-top:12px;">重新推導其他條件</button>
           `;
-          document.getElementById("tree-again-btn").addEventListener("click", () => {
-            curNodeKey = tree.root;
-            treeHistory = [];
-            renderTreeNode();
+          document.getElementById("tree-reset").addEventListener("click", () => {
+            nodeKey = tree.root;
+            history = [];
+            renderTreeStep();
           });
         }
       }
 
-      document.getElementById("tree-restart-btn").addEventListener("click", () => {
-        curNodeKey = DATA.decisionTrees[curTreeIdx].root;
-        treeHistory = [];
-        renderTreeNode();
-      });
+      // Bug Hunt with Sublime / LeetCode C Syntax Highlighting
+      let bIdx = 0;
+      let locked = false;
 
-      // Bug Hunt Mini-Game
-      let bugIdx = 0;
-      let bugAnswered = false;
-
-      function renderBugQuiz() {
-        const q = DATA.bugHuntQuizzes[bugIdx];
-        bugAnswered = false;
-        document.getElementById("bh-progress").textContent = `關卡 ${bugIdx + 1} / ${DATA.bugHuntQuizzes.length}`;
+      function renderBug() {
+        const q = DATA.bugHuntQuizzes[bIdx];
+        locked = false;
+        document.getElementById("bh-step").textContent = `${String(bIdx + 1).padStart(2, "0")} / ${String(DATA.bugHuntQuizzes.length).padStart(2, "0")}`;
         document.getElementById("bh-tag").textContent = q.tag;
         document.getElementById("bh-title").textContent = q.title;
         document.getElementById("bh-prompt").textContent = q.prompt;
-        document.getElementById("bh-code").textContent = q.code;
-        document.getElementById("bh-feedback").style.display = "none";
-        document.getElementById("bh-next-btn").style.display = "none";
+        document.getElementById("bh-code-box").innerHTML = CodeTheme.render(q.code, { filename: `bug_${bIdx + 1}.c` });
+        document.getElementById("bh-explain").style.display = "none";
+        document.getElementById("bh-next").style.display = "none";
 
-        const optBox = document.getElementById("bh-options");
-        optBox.innerHTML = q.options.map((opt, idx) => `
-          <button class="quiz-opt" data-idx="${idx}">${opt}</button>
+        const box = document.getElementById("bh-choices");
+        box.innerHTML = q.options.map((opt, idx) => `
+          <button class="choice-row" data-i="${idx}">${opt}</button>
         `).join("");
 
-        optBox.querySelectorAll(".quiz-opt").forEach((btn) => {
+        box.querySelectorAll(".choice-row").forEach((btn) => {
           btn.addEventListener("click", () => {
-            if (bugAnswered) return;
-            bugAnswered = true;
-            const chosen = Number(btn.dataset.idx);
-            const allBtns = optBox.querySelectorAll(".quiz-opt");
-            allBtns[q.answer].classList.add("correct");
+            if (locked) return;
+            locked = true;
+            const pick = Number(btn.dataset.i);
+            const rows = box.querySelectorAll(".choice-row");
+            rows[q.answer].classList.add("correct");
 
-            const fb = document.getElementById("bh-feedback");
-            fb.style.display = "block";
+            const exp = document.getElementById("bh-explain");
+            exp.style.display = "block";
+            exp.textContent = q.explanation;
 
-            if (chosen === q.answer) {
-              playTone(true);
+            if (pick === q.answer) {
               const gain = 20 + Math.min(20, (combo - 1) * 5);
               combo++;
               AlgoStore.recordBugSolved(q.id, gain);
-              showToast(`⚡ 抓蟲成功 COMBO x${combo - 1}! +${gain} XP`);
-              fb.innerHTML = `<strong style="color:#4ade80;">✅ 精準命中！</strong> ${q.explanation}`;
+              toast(`COMBO x${combo - 1}  +${gain} XP`);
             } else {
               btn.classList.add("wrong");
-              playTone(false);
               combo = 1;
               renderHub();
-              const card = document.getElementById("bughunt-card");
-              card.classList.remove("shake");
-              void card.offsetWidth;
-              card.classList.add("shake");
-              fb.innerHTML = `<strong style="color:#f87171;">💥 中陷阱了！</strong> ${q.explanation}`;
+              const p = document.getElementById("bh-panel");
+              p.classList.remove("shake");
+              void p.offsetWidth;
+              p.classList.add("shake");
             }
-            document.getElementById("bh-next-btn").style.display = "block";
+            document.getElementById("bh-next").style.display = "block";
           });
         });
       }
 
-      document.getElementById("bh-next-btn").addEventListener("click", () => {
-        bugIdx = (bugIdx + 1) % DATA.bugHuntQuizzes.length;
-        renderBugQuiz();
+      document.getElementById("bh-next").addEventListener("click", () => {
+        bIdx = (bIdx + 1) % DATA.bugHuntQuizzes.length;
+        renderBug();
       });
 
-      // Flashcards Engine
-      let activeDeck = "全部";
-      let fcIdx = 0;
+      // Flashcards
+      let curDeck = "全部";
+      let cIdx = 0;
 
-      function getFilteredCards() {
-        if (activeDeck === "全部") return DATA.flashcards;
-        return DATA.flashcards.filter((c) => c.deck === activeDeck);
+      function deckCards() {
+        return curDeck === "全部" ? DATA.flashcards : DATA.flashcards.filter((c) => c.deck === curDeck);
       }
 
-      function renderDeckSelector() {
+      function renderDecks() {
         const decks = ["全部"].concat(Array.from(new Set(DATA.flashcards.map((c) => c.deck))));
-        const box = document.getElementById("deck-selector");
+        const box = document.getElementById("deck-pills");
         box.innerHTML = decks.map((d) => `
-          <button class="tree-chip ${d === activeDeck ? "active" : ""}" data-deck="${d}">${d}</button>
+          <button class="filter-pill ${d === curDeck ? "active" : ""}" data-d="${d}">${d}</button>
         `).join("");
-        box.querySelectorAll(".tree-chip").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeDeck = btn.dataset.deck;
-            fcIdx = 0;
-            renderDeckSelector();
-            renderFlashcard();
+        box.querySelectorAll(".filter-pill").forEach((b) => {
+          b.addEventListener("click", () => {
+            curDeck = b.dataset.d;
+            cIdx = 0;
+            renderDecks();
+            renderCard();
           });
         });
       }
 
-      function renderFlashcard() {
-        const list = getFilteredCards();
-        const card = list[fcIdx % list.length];
-        const stage = document.getElementById("fc-stage");
-        stage.classList.remove("flipped");
-        document.getElementById("fc-deck-name").textContent = card.deck;
-        document.getElementById("fc-index-label").textContent = `${(fcIdx % list.length) + 1} / ${list.length}`;
-        document.getElementById("fc-front-text").textContent = card.front;
-        document.getElementById("fc-back-text").textContent = card.back;
+      function renderCard() {
+        const list = deckCards();
+        const c = list[cIdx % list.length];
+        document.getElementById("fc-stage").classList.remove("flipped");
+        document.getElementById("fc-deck").textContent = c.deck;
+        document.getElementById("fc-pos").textContent = `${(cIdx % list.length) + 1} / ${list.length}`;
+        document.getElementById("fc-q").textContent = c.front;
+        document.getElementById("fc-a").textContent = c.back;
       }
 
       document.getElementById("fc-stage").addEventListener("click", (e) => {
@@ -752,24 +754,22 @@
 
       document.querySelectorAll("[data-rate]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const list = getFilteredCards();
-          const card = list[fcIdx % list.length];
-          const score = Number(btn.dataset.rate);
-          playTone(true);
-          AlgoStore.rateFlashcard(card.id, score);
-          showToast(score === 2 ? "⚡ 秒懂斬殺 +15 XP!" : "📚 複習累積 +5 XP");
-          fcIdx = (fcIdx + 1) % list.length;
-          renderFlashcard();
+          const list = deckCards();
+          const c = list[cIdx % list.length];
+          const sc = Number(btn.dataset.rate);
+          AlgoStore.rateFlashcard(c.id, sc);
+          toast(sc === 2 ? "+15 XP" : "+5 XP");
+          cIdx = (cIdx + 1) % list.length;
+          renderCard();
         });
       });
 
-      // Initialize all views
       renderHub();
-      renderTreeSelector();
-      renderTreeNode();
-      renderBugQuiz();
-      renderDeckSelector();
-      renderFlashcard();
+      renderTreePills();
+      renderTreeStep();
+      renderBug();
+      renderDecks();
+      renderCard();
       AlgoStore.subscribe(renderHub);
     })();
   </script>

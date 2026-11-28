@@ -1,11 +1,12 @@
-const CACHE_NAME = "algoquest-cache-v1";
+const CACHE_NAME = "algoquest-cache-v2";
 const ASSETS = [
   "./mobile.html",
   "./index.html",
   "./manifest.json",
   "./icon.svg",
   "./data/leetcode_data.js",
-  "./js/store.js"
+  "./js/store.js",
+  "./js/highlight_c.js"
 ];
 
 self.addEventListener("install", (event) => {
