@@ -30,7 +30,11 @@
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-color: #444444 #1e1e1e; scrollbar-width: thin; }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: #1e1e1e; }
+    *::-webkit-scrollbar-thumb { background: #444444; border-radius: 4px; }
+    *::-webkit-scrollbar-thumb:hover { background: #585858; }
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-canvas);
@@ -62,27 +66,28 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      height: 52px;
+      min-height: 52px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       padding: 0 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 8px 16px;
     }
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 20px;
-      min-width: 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
       white-space: nowrap;
     }
     .brand-mark {
@@ -101,12 +106,14 @@
       display: flex;
       align-items: center;
       gap: 2px;
-      height: 52px;
+      min-height: 50px;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      height: 52px;
-      padding: 0 12px;
+      height: 50px;
+      padding: 0 10px;
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
@@ -117,7 +124,7 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: color 0.12s;
     }
     .nav-tab:hover { color: var(--text-primary); }
@@ -595,10 +602,10 @@
     </div>
 
     <div class="topbar-right">
-      <div class="toolbar-timer" title="每日 60 分鐘三段式配速計時器">
-        <button class="stage-seg active" data-mins="10">10m 熱身</button>
-        <button class="stage-seg" data-mins="35">35m 實戰</button>
-        <button class="stage-seg" data-mins="15">15m 復盤</button>
+      <div class="toolbar-timer" title="每日 60 分鐘三段式配速計時器（10m 熱身 / 35m 實戰 / 15m 復盤）">
+        <button class="stage-seg active" data-mins="10" title="10 分鐘觀念熱身">10m</button>
+        <button class="stage-seg" data-mins="35" title="35 分鐘限時實戰">35m</button>
+        <button class="stage-seg" data-mins="15" title="15 分鐘復盤筆記">15m</button>
         <span class="timer-readout" id="timer-display">10:00</span>
         <button class="icon-btn amber" id="timer-start-btn">開始</button>
         <button class="icon-btn" id="timer-reset-btn">重置</button>
@@ -606,8 +613,8 @@
       </div>
 
       <select id="code-theme-select" class="theme-select" title="切換程式碼配色主題">
-        <option value="monokai">配色：Sublime Monokai</option>
-        <option value="leetcode">配色：LeetCode Dark</option>
+        <option value="monokai">Sublime Monokai</option>
+        <option value="leetcode">LeetCode Dark</option>
       </select>
 
       <a href="https://leetcode.com/u/michael7412541/" target="_blank" class="user-chip">
