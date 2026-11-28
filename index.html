@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetCode 戰情追蹤儀表板｜michael7412541</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-panel: #131a2a;
+      --bg-card: #192236;
+      --bg-card-hover: #1f2b44;
+      --border: #283552;
+      --text-main: #e8eef9;
+      --text-muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 15% 0%, #15223d 0%, var(--bg-base) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mobile-banner {
+      display: none;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .mobile-banner { display: flex; }
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+    @media (max-width: 1024px) {
+      .app-shell { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: rgba(16, 23, 38, 0.94);
+      border-right: 1px solid var(--border);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    @media (max-width: 1024px) {
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+    }
+    .brand h1 { font-size: 17px; line-height: 1.25; }
+    .brand span { font-size: 12px; color: var(--text-muted); }
+
+    .profile-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .username { font-weight: 700; font-size: 15px; }
+    .lang-pill {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .xp-bar-wrap { margin-top: 8px; }
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .xp-track {
+      height: 8px;
+      background: #0d1322;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transition: width 0.35s ease;
+    }
+
+    .nav-menu { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 13px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+    }
+    .nav-btn:hover { background: var(--bg-card); color: var(--text-main); }
+    .nav-btn.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .badge-count {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Study Timer Widget */
+    .timer-card {
+      background: linear-gradient(160deg, #19233c, #12192b);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: auto;
+    }
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .stage-tab {
+      background: #0d1322;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .stage-tab.active {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      font-weight: 700;
+    }
+    .timer-digits {
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin: 6px 0;
+    }
+    .timer-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 10px;
+      min-height: 30px;
+    }
+    .timer-actions { display: flex; gap: 6px; }
+    .btn {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Main Content */
+    .main-area {
+      padding: 28px 32px 60px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .main-area { padding: 18px 14px 50px; }
+    }
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .page-header h2 { font-size: 24px; font-weight: 800; }
+    .page-header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 28px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 980px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Weakness Cards */
+    .weakness-list { display: flex; flex-direction: column; gap: 12px; }
+    .weak-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .weak-item.critical { border-left-color: var(--red); }
+    .weak-item.high { border-left-color: var(--amber); }
+    .weak-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .weak-head h4 { font-size: 14.5px; }
+    .weak-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
+    .weak-rx {
+      font-size: 12.5px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    /* Topic Progress Bars */
+    .skill-group-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .skill-row { margin-bottom: 11px; }
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+    .skill-bar {
+      height: 8px;
+      background: #0b101d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+    }
+
+    /* Filter Bar & Problem Table/Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .input, select, textarea {
+      background: #0e1525;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 14px;
+    }
+    .prob-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .prob-card:hover { border-color: #475d8c; transform: translateY(-1px); }
+    .prob-card.conquered { border-color: rgba(34, 197, 94, 0.45); background: rgba(22, 42, 38, 0.55); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-Easy { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .pill-Medium { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .pill-Hard { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .pill-err { background: rgba(239, 68, 68, 0.13); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    .prob-box {
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #101726;
+      color: var(--text-muted);
+    }
+    .prob-tip {
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      color: #bbf7d0;
+    }
+
+    /* Study Plan */
+    .week-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .day-row {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 13px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .day-row.done { opacity: 0.68; border-color: rgba(34, 197, 94, 0.45); }
+    .day-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .day-row.done .day-check { background: var(--green); border-color: var(--green); }
+    .day-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .slot-chip {
+      background: #101726;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid #202c46;
+    }
+
+    /* Code Templates */
+    pre.code-block {
+      background: #0a0e17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #dbeafe;
+      margin-top: 10px;
+    }
+
+    /* Mobile Preview Layout */
+    .mobile-bridge {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .mobile-bridge { grid-template-columns: 1fr; }
+    }
+    .phone-mockup {
+      background: #080b12;
+      border: 6px solid #283552;
+      border-radius: 36px;
+      overflow: hidden;
+      height: 760px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .phone-mockup iframe { width: 100%; height: 100%; border: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-banner">
+    <span>📱 偵測到行動裝置螢幕！切換至手機遊戲闖關模式？</span>
+    <a href="mobile.html" class="btn btn-sm" style="background:#fff;color:#0f172a;text-decoration:none;">開啟手機版 App →</a>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">LC</div>
+        <div>
+          <h1>AlgoCommand 戰情室</h1>
+          <span>LeetCode 純 C 刷題追蹤系統</span>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-top">
+          <a id="ui-username" href="https://leetcode.com/u/michael7412541/" target="_blank" class="username">michael7412541 ↗</a>
+          <span class="lang-pill">100% C 語言</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);display:flex;justify-content:space-between;">
+          <span id="ui-rank-title">Lv.1 指標見習生</span>
+          <span>🔥 連續 <strong id="ui-streak" style="color:#fbbf24;">1</strong> 天</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-label">
+            <span>總經驗值 <strong id="ui-xp">120</strong> XP</span>
+            <span id="ui-xp-next">20 / 100</span>
+          </div>
+          <div class="xp-track"><div id="ui-xp-fill" class="xp-fill" style="width:20%"></div></div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-view="overview">
+          <span>📊 戰情總覽與弱點雷達</span>
+        </button>
+        <button class="nav-btn" data-view="problems">
+          <span>👹 20 大錯題討伐本</span>
+          <span class="badge-count" id="nav-remaining-badge">20 待破</span>
+        </button>
+        <button class="nav-btn" data-view="roadmap">
+          <span>🗓️ 每日 1 小時・4 週課表</span>
+        </button>
+        <button class="nav-btn" data-view="templates">
+          <span>🛠️ 純 C 刷題軍火庫</span>
+        </button>
+        <button class="nav-btn" data-view="mobile">
+          <span>📱 手機闖關 App ＆ 同步</span>
+        </button>
+      </nav>
+
+      <!-- 60-Min Structured Timer -->
+      <div class="timer-card">
+        <div class="timer-header">
+          <span>⏱️ 黃金 60 分鐘配速計時器</span>
+          <span id="timer-total-label" style="color:var(--accent);font-size:11px;">三段式訓練</span>
+        </div>
+        <div class="stage-tabs">
+          <button class="stage-tab active" data-mins="10" data-hint="0–10m：複習昨日錯題與 C 模板，先暖腦不急著寫新題">10m 熱身</button>
+          <button class="stage-tab" data-mins="35" data-hint="10–45m：前 5m 看範圍列極端測資，卡超過 25m 立即看核心觀念">35m 實戰</button>
+          <button class="stage-tab" data-mins="15" data-hint="45–60m：登錄錯題根因、檢查溢位邊界、收斂一句口訣">15m 復盤</button>
+        </div>
+        <div class="timer-digits" id="timer-display">10:00</div>
+        <div class="timer-hint" id="timer-hint">0–10m：複習昨日錯題與 C 模板，先暖腦不急著寫新題</div>
+        <div class="timer-actions">
+          <button class="btn btn-primary" style="flex:1" id="timer-start-btn">開始計時</button>
+          <button class="btn" id="timer-reset-btn">重置</button>
+          <button class="btn btn-success" id="timer-done-btn" title="完成今日 1 小時打卡">+打卡</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <main class="main-area">
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view-section active" id="view-overview">
+        <div class="page-header">
+          <div>
+            <h2>📊 解題戰情總覽與弱點診斷</h2>
+            <p>基於 LeetCode 帳號 <strong>michael7412541</strong>（1,276 次提交、374 題純 C 通關、20 題未過關紀錄）深度剖析</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="mobile.html" target="_blank" class="btn btn-primary" style="text-decoration:none;">🎮 新視窗開啟手機遊戲版</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">總解題數 (Total Solved)</div>
+            <div class="kpi-val">
+              <span id="kpi-solved">374</span>
+              <span style="font-size:13px;color:var(--green);font-weight:700;">Beats 98.2%</span>
+            </div>
+            <div class="kpi-sub" id="kpi-diff-breakdown">Easy 136 · Medium 222 · Hard 16</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">未過關宿敵 (Attempting Bosses)</div>
+            <div class="kpi-val">
+              <span id="kpi-remaining" style="color:#f87171;">20</span>
+              <span style="font-size:13px;color:var(--text-muted);">/ 20 題待清零</span>
+            </div>
+            <div class="kpi-sub" id="kpi-conquered-sub">已擊破 0 題宿敵 · 目標 4 週全數清零</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">提交通過率 (Acceptance Rate)</div>
+            <div class="kpi-val">
+              <span>44.2%</span>
+              <span style="font-size:13px;color:var(--amber);">→ 目標 65%+</span>
+            </div>
+            <div class="kpi-sub">減少「未列極端測資就按 Submit」的試錯次數</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">4 週每日 1 小時課表進度</div>
+            <div class="kpi-val">
+              <span id="kpi-plan-done" style="color:var(--accent);">0</span>
+              <span style="font-size:13px;color:var(--text-muted);">/ 28 天</span>
+            </div>
+            <div class="kpi-sub" id="kpi-cards-mastered">手機觀念閃卡已精通 0 / 10 張</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title">
+              <span>🩺 五大核心弱點觀念與處方箋</span>
+              <span style="font-size:12px;color:var(--text-muted);">依錯誤提交頻率排序</span>
+            </div>
+            <div class="weakness-list" id="weakness-container"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="panel">
+              <div class="panel-title">
+                <span>📈 演算法主題熟練度與補強目標</span>
+              </div>
+              <div class="skill-group-tabs">
+                <button class="btn btn-sm skill-tab active" data-tier="advanced">進階 Advanced</button>
+                <button class="btn btn-sm skill-tab" data-tier="intermediate">中階 Interm.</button>
+                <button class="btn btn-sm skill-tab" data-tier="fundamental">基礎 Fund.</button>
+              </div>
+              <div id="skills-bars-container"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">
+                <span>📝 每日 1 小時學習打卡紀錄</span>
+                <button class="btn btn-sm btn-success" id="quick-log-btn">+ 新增打卡</button>
+              </div>
+              <div id="study-logs-container" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PROBLEMS / MISTAKE TRACKER -->
+      <section class="view-section" id="view-problems">
+        <div class="page-header">
+          <div>
+            <h2>👹 20 大未過關錯題本 ＆ 復盤追蹤</h2>
+            <p>已匯入你帳號中全部 20 題 Attempted 未過關題目與近期多試才過的高風險題，點擊可直接開啟 LeetCode 重戰！</p>
+          </div>
+          <button class="btn btn-primary" id="open-add-prob-btn">+ 新增自訂題目紀錄</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="prob-search" class="input" placeholder="搜尋題號、標題或演算法觀念..." style="min-width:240px;" />
+          <select id="prob-status-filter">
+            <option value="all">所有狀態</option>
+            <option value="attempted">🔥 待攻略 (Attempted)</option>
+            <option value="review">🔄 需複習 (Multi-try AC)</option>
+            <option value="conquered">✅ 已擊破 (Conquered)</option>
+          </select>
+          <select id="prob-week-filter">
+            <option value="all">所有週次</option>
+            <option value="1">Week 1（C 容器與邊界）</option>
+            <option value="2">Week 2（前綴和與置換環）</option>
+            <option value="3">Week 3（BIT 與二分削峰）</option>
+            <option value="4">Week 4（位元與 Hard Boss）</option>
+          </select>
+          <select id="prob-err-filter">
+            <option value="all">所有錯誤類型</option>
+            <option value="Wrong Answer">Wrong Answer (WA)</option>
+            <option value="Time Limit Exceeded">Time Limit Exceeded (TLE)</option>
+            <option value="Runtime Error">Runtime Error (RE)</option>
+          </select>
+        </div>
+
+        <div class="prob-grid" id="problems-grid"></div>
+      </section>
+
+      <!-- VIEW 3: 4-WEEK 1-HOUR ROADMAP -->
+      <section class="view-section" id="view-roadmap">
+        <div class="page-header">
+          <div>
+            <h2>🗓️ 每日 1 小時・4 週專題突破課表</h2>
+            <p>專為「每天 60 分鐘（10m 觀念熱身 + 35m 限時解題 + 15m 復盤提煉）」設計，勾選即可累積 XP 並同步進度</p>
+          </div>
+        </div>
+        <div id="roadmap-container"></div>
+      </section>
+
+      <!-- VIEW 4: C WEAPONRY -->
+      <section class="view-section" id="view-templates">
+        <div class="page-header">
+          <div>
+            <h2>🛠️ 純 C 語言刷題軍火庫 (Templates & Defense)</h2>
+            <p>針對你 100% 使用 C 語言解題量身整理：直接解決無內建 Hash Map、無動態區間樹與常見 UB/溢位問題</p>
+          </div>
+        </div>
+        <div id="templates-container" style="display:flex;flex-direction:column;gap:18px;"></div>
+      </section>
+
+      <!-- VIEW 5: MOBILE APP & SYNC -->
+      <section class="view-section" id="view-mobile">
+        <div class="page-header">
+          <div>
+            <h2>📱 手機版「AlgoQuest 演算法地下城」即時預覽與同步</h2>
+            <p>零碎時間（通勤、午休、排隊 3–5 分鐘）用互動決策選單、抓蟲快打與翻牌闖關複習觀念</p>
+          </div>
+        </div>
+
+        <div class="mobile-bridge">
+          <div class="phone-mockup">
+            <iframe src="mobile.html" id="mobile-preview-iframe" title="AlgoQuest Mobile App"></iframe>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="panel" style="border-color:rgba(56,189,248,0.45);">
+              <div class="panel-title">☁️ 4G / 5G 雲端專屬網址（免開電腦、手機相機直接掃描）</div>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=8&data=https://michael7412541.github.io/leetcode-practice/mobile.html"
+                  alt="Mobile App QR Code"
+                  style="width:140px;height:140px;border-radius:12px;background:#fff;padding:4px;" />
+                <div style="flex:1;min-width:220px;font-size:13.5px;line-height:1.75;color:var(--text-muted);">
+                  <div>📱 <strong>手機遊戲闖關版：</strong><br>
+                    <a href="https://michael7412541.github.io/leetcode-practice/mobile.html" target="_blank" style="word-break:break-all;font-weight:700;">https://michael7412541.github.io/leetcode-practice/mobile.html</a>
+                  </div>
+                  <div style="margin-top:6px;">📟 <strong>平板／電腦戰情版：</strong><br>
+                    <a href="https://michael7412541.github.io/leetcode-practice/" target="_blank" style="word-break:break-all;font-weight:700;">https://michael7412541.github.io/leetcode-practice/</a>
+                  </div>
+                  <div style="margin-top:8px;font-size:12px;color:#86efac;">
+                    ✨ 用手機相機掃描左側 QR Code 開啟後，點選「加入主畫面」即可安裝為全螢幕獨立 App！
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">📶 區域網路 Wi-Fi 雙向同步模式（選用）</div>
+              <ol style="padding-left:20px;line-height:1.8;font-size:14px;color:var(--text-muted);">
+                <li>在資料夾 <code style="color:#fff;">e:\leetcode practice</code> 雙擊執行 <strong style="color:var(--accent);">start_server.bat</strong>（或執行 <code>python server.py</code>）。</li>
+                <li>確認手機與電腦連上<strong>同一個 Wi-Fi</strong>，用手機瀏覽器開啟下方顯示的區域網路網址：
+                  <div id="lan-url-box" style="margin:10px 0;padding:12px;background:#0b101d;border:1px solid var(--border);border-radius:10px;color:var(--accent);font-family:Consolas,monospace;font-weight:700;">
+                    啟動 start_server.bat 後，此處會自動顯示 http://&lt;你的電腦IP&gt;:8765/mobile.html
+                  </div>
+                </li>
+                <li>透過 <code>start_server.bat</code> 連線時，你在手機闖關獲得的 XP、閃卡熟練度與電腦版錯題進度會<strong>自動雙向同步儲存</strong>至 <code>progress_state.json</code>！</li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">💾 進度資料備份與跨裝置匯入 / 匯出</div>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+                即使不開伺服器直接開啟網頁，所有紀錄也會保存在瀏覽器本機，並可隨時匯出 JSON 備份。
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="export-json-btn">⬇ 下載進度備份 (.json)</button>
+                <label class="btn" style="cursor:pointer;">
+                  ⬆ 匯入進度檔案 (.json)
+                  <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Custom Problem Modal -->
+  <div class="modal-backdrop" id="add-prob-modal">
+    <div class="modal">
+      <h3 style="font-size:18px;">➕ 新增 LeetCode 練習 / 錯題紀錄</h3>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:10px;">
+        <input id="new-prob-id" type="number" class="input" placeholder="題號 (如 974)" />
+        <input id="new-prob-title" type="text" class="input" placeholder="題目英文名稱 (如 Subarray Sums Divisible by K)" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <select id="new-prob-diff">
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <select id="new-prob-status">
+          <option value="attempted">🔥 待攻略</option>
+          <option value="review">🔄 需複習</option>
+          <option value="conquered">✅ 已擊破</option>
+        </select>
+        <select id="new-prob-err">
+          <option value="Wrong Answer">Wrong Answer</option>
+          <option value="Time Limit Exceeded">Time Limit Exceeded</option>
+          <option value="Runtime Error">Runtime Error</option>
+          <option value="Accepted">Accepted</option>
+        </select>
+      </div>
+      <input id="new-prob-cat" type="text" class="input" placeholder="核心觀念分類 (如 Prefix Sum + 同餘)" />
+      <textarea id="new-prob-cause" rows="2" placeholder="卡關或錯誤原因紀錄..."></textarea>
+      <textarea id="new-prob-tip" rows="2" placeholder="純 C 解題關鍵 / 下次防呆提醒..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn" id="close-add-prob-btn">取消</button>
+        <button class="btn btn-primary" id="save-add-prob-btn">儲存紀錄 (+20 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/leetcode_data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    (function () {
+      const DATA = window.LEETCODE_INITIAL_DATA;
+      let currentSkillTier = "advanced";
+
+      // Navigation
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("view-" + btn.dataset.view).classList.add("active");
+          if (btn.dataset.view === "mobile") {
+            const ifr = document.getElementById("mobile-preview-iframe");
+            if (ifr && ifr.contentWindow && ifr.contentWindow.AlgoStore) {
+              ifr.contentWindow.location.reload();
+            }
+          }
+        });
+      });
+
+      // Skill Tier Tabs
+      document.querySelectorAll(".skill-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".skill-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSkillTier = btn.dataset.tier;
+          renderSkills();
+        });
+      });
+
+      function renderWeaknesses() {
+        const box = document.getElementById("weakness-container");
+        box.innerHTML = DATA.weaknesses.map((w) => `
+          <div class="weak-item ${w.severity}">
+            <div class="weak-head">
+              <h4>${w.title}</h4>
+              <span style="font-size:11.5px;color:#fca5a5;">關聯題：${w.affectedProblems.join(", ")}</span>
+            </div>
+            <div class="weak-desc">${w.summary}</div>
+            <div class="weak-rx">💡 <strong>改善對策：</strong>${w.prescription}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderSkills() {
+        const list = DATA.topicSkills[currentSkillTier] || [];
+        const box = document.getElementById("skills-bars-container");
+        box.innerHTML = list.map((s) => {
+          const pct = Math.min(100, Math.round((s.count / s.target) * 100));
+          return `
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span><strong>${s.name}</strong> <span style="color:var(--text-muted);font-size:11px;">(${s.tag})</span></span>
+                <span><strong>${s.count}</strong> / 目標 ${s.target} 題</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderProblems() {
+        const q = document.getElementById("prob-search").value.trim().toLowerCase();
+        const st = document.getElementById("prob-status-filter").value;
+        const wk = document.getElementById("prob-week-filter").value;
+        const er = document.getElementById("prob-err-filter").value;
+
+        const all = AlgoStore.getProblems();
+        const filtered = all.filter((p) => {
+          if (st !== "all" && p.status !== st) return false;
+          if (wk !== "all" && String(p.week) !== wk) return false;
+          if (er !== "all" && !String(p.lastResult).includes(er)) return false;
+          if (q) {
+            const hay = `${p.id} ${p.title} ${p.category} ${p.rootCause} ${p.cTip}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById("problems-grid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">沒有符合篩選條件的題目紀錄</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => {
+          const url = `https://leetcode.com/problems/${p.slug}/`;
+          const statusBadge = p.status === "conquered"
+            ? `<span class="pill pill-Easy">✅ 已擊破</span>`
+            : p.status === "review"
+            ? `<span class="pill pill-Medium">🔄 需複習</span>`
+            : `<span class="pill pill-Hard">🔥 待攻略</span>`;
+
+          return `
+            <div class="prob-card ${p.status === "conquered" ? "conquered" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <a href="${url}" target="_blank" style="font-size:15.5px;font-weight:700;color:var(--text-main);">
+                    #${p.id}. ${p.title} ↗
+                  </a>
+                  <div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="pill pill-${p.difficulty}">${p.difficulty}</span>
+                    ${statusBadge}
+                    <span class="pill pill-err">${p.lastResult} (${p.attempts} 次)</span>
+                    <span style="font-size:11px;color:var(--text-muted);align-self:center;">Week ${p.week || 1} · ${p.category}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prob-box">
+                <strong style="color:#fca5a5;">❌ 過去卡關根因：</strong>${p.rootCause || "尚未填寫"}
+              </div>
+              <div class="prob-tip">
+                <strong>🛠️ 純 C 破關錦囊：</strong>${p.cTip || "尚未填寫"}
+              </div>
+
+              <div>
+                <input type="text" class="input prob-note-input" data-id="${p.id}"
+                  style="width:100%;font-size:12px;"
+                  placeholder="✏️ 寫下你的復盤心得或關鍵複雜度..."
+                  value="${(p.userNote || "").replace(/"/g, "&quot;")}" />
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;">
+                <a href="${url}" target="_blank" class="btn btn-sm">前往 LeetCode 解題</a>
+                <div style="display:flex;gap:6px;">
+                  ${p.status !== "review" ? `<button class="btn btn-sm status-act" data-id="${p.id}" data-st="review">標記需複習</button>` : ""}
+                  ${p.status !== "conquered"
+                    ? `<button class="btn btn-sm btn-success status-act" data-id="${p.id}" data-st="conquered">✓ 標記已擊破 (+50 XP)</button>`
+                    : `<button class="btn btn-sm status-act" data-id="${p.id}" data-st="attempted">重置狀態</button>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".status-act").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AlgoStore.updateProblem(btn.dataset.id, { status: btn.dataset.st });
+          });
+        });
+        grid.querySelectorAll(".prob-note-input").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            AlgoStore.updateProblem(inp.dataset.id, { userNote: inp.value });
+          });
+        });
+      }
+
+      function renderRoadmap() {
+        const st = AlgoStore.getState();
+        const box = document.getElementById("roadmap-container");
+        box.innerHTML = DATA.studyPlan.map((w) => {
+          const doneCount = w.days.filter((d) => st.completedDays[d.day]).length;
+          return `
+            <div class="week-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h3 style="font-size:18px;color:var(--accent);">${w.theme}</h3>
+                  <p style="font-size:13px;color:var(--text-muted);margin-top:3px;">🎯 週目標：${w.goal}</p>
+                </div>
+                <span class="pill pill-Easy" style="font-size:12.5px;padding:4px 12px;">已完成 ${doneCount} / 7 天</span>
+              </div>
+              <div>
+                ${w.days.map((d) => {
+                  const isDone = !!st.completedDays[d.day];
+                  const targetProb = AlgoStore.getProblems().find((p) => p.id === d.problemId);
+                  const probLink = targetProb ? `https://leetcode.com/problems/${targetProb.slug}/` : "https://leetcode.com/problemset/";
+                  return `
+                    <div class="day-row ${isDone ? "done" : ""}">
+                      <button class="day-check" data-day="${d.day}">${isDone ? "✓" : ""}</button>
+                      <div>
+                        <div style="font-weight:700;font-size:14.5px;">
+                          Day ${d.day}｜${d.title}
+                        </div>
+                        <div class="day-slots">
+                          <div class="slot-chip"><strong style="color:#38bdf8;">00–10m 熱身：</strong>${d.warmup}</div>
+                          <div class="slot-chip"><strong style="color:#fbbf24;">10–45m 主戰場：</strong>${d.mainTask}</div>
+                          <div class="slot-chip"><strong style="color:#4ade80;">45–60m 復盤：</strong>${d.review}</div>
+                        </div>
+                      </div>
+                      <a href="${probLink}" target="_blank" class="btn btn-sm">開題 #${d.problemId} ↗</a>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.querySelectorAll(".day-check").forEach((btn) => {
+          btn.addEventListener("click", () => AlgoStore.toggleDay(btn.dataset.day));
+        });
+      }
+
+      function renderTemplates() {
+        const box = document.getElementById("templates-container");
+        box.innerHTML = DATA.cTemplates.map((t) => `
+          <div class="panel">
+            <div class="panel-title">
+              <div>
+                <span>${t.title}</span>
+                <span class="pill pill-Easy" style="margin-left:8px;">${t.badge}</span>
+              </div>
+              <button class="btn btn-sm copy-tpl-btn" data-id="${t.id}">📋 複製 C 模板</button>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-muted);">${t.whenToUse}</p>
+            <pre class="code-block" id="code-${t.id}"></pre>
+          </div>
+        `).join("");
+
+        DATA.cTemplates.forEach((t) => {
+          document.getElementById("code-" + t.id).textContent = t.code;
+        });
+
+        box.querySelectorAll(".copy-tpl-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tpl = DATA.cTemplates.find((x) => x.id === btn.dataset.id);
+            if (tpl && navigator.clipboard) {
+              navigator.clipboard.writeText(tpl.code);
+              btn.textContent = "✅ 已複製！";
+              setTimeout(() => { btn.textContent = "📋 複製 C 模板"; }, 1500);
+            }
+          });
+        });
+      }
+
+      function renderSummaryAndLogs() {
+        const st = AlgoStore.getState();
+        const lv = AlgoStore.getLevelInfo();
+        const probs = AlgoStore.getProblems();
+
+        const baseAttemptedIds = new Set(DATA.problems.filter((p) => p.status === "attempted").map((p) => p.id));
+        const conqueredFromAttempted = probs.filter((p) => baseAttemptedIds.has(p.id) && p.status === "conquered").length;
+        const customConquered = (st.customProblems || []).filter((p) => p.status === "conquered").length;
+        const stillAttempted = probs.filter((p) => p.status === "attempted").length;
+
+        document.getElementById("ui-rank-title").textContent = `Lv.${lv.level} ${lv.title.split(" ")[0]}`;
+        document.getElementById("ui-streak").textContent = st.streak || 1;
+        document.getElementById("ui-xp").textContent = lv.xp;
+        document.getElementById("ui-xp-next").textContent = `${lv.currentLevelXp} / 100`;
+        document.getElementById("ui-xp-fill").style.width = `${lv.currentLevelXp}%`;
+
+        document.getElementById("kpi-solved").textContent = DATA.profile.totalSolved + conqueredFromAttempted + customConquered;
+        document.getElementById("kpi-remaining").textContent = stillAttempted;
+        document.getElementById("kpi-conquered-sub").textContent = `已擊破 ${conqueredFromAttempted} 題舊宿敵 · 目標 4 週全數清零`;
+        document.getElementById("nav-remaining-badge").textContent = `${stillAttempted} 待破`;
+
+        const daysDone = Object.values(st.completedDays || {}).filter(Boolean).length;
+        document.getElementById("kpi-plan-done").textContent = daysDone;
+
+        const masteredCnt = Object.values(st.masteredCards || {}).filter((v) => v === 2).length;
+        document.getElementById("kpi-cards-mastered").textContent = `手機觀念閃卡已精通 ${masteredCnt} / ${DATA.flashcards.length} 張`;
+
+        const logBox = document.getElementById("study-logs-container");
+        logBox.innerHTML = (st.studyLogs || []).slice(0, 12).map((l) => `
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;">
+            <span><strong>${l.date}</strong> · ${l.note}</span>
+            <span style="color:var(--green);white-space:nowrap;font-weight:700;">+${l.minutes} min</span>
+          </div>
+        `).join("");
+      }
+
+      // Filters
+      ["prob-search", "prob-status-filter", "prob-week-filter", "prob-err-filter"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderProblems);
+        document.getElementById(id).addEventListener("change", renderProblems);
+      });
+
+      // Add Problem Modal
+      const modal = document.getElementById("add-prob-modal");
+      document.getElementById("open-add-prob-btn").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("close-add-prob-btn").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("save-add-prob-btn").addEventListener("click", () => {
+        const title = document.getElementById("new-prob-title").value.trim();
+        if (!title) return alert("請輸入題目名稱");
+        AlgoStore.addCustomProblem({
+          id: document.getElementById("new-prob-id").value || Math.floor(Math.random() * 9000 + 1000),
+          title,
+          difficulty: document.getElementById("new-prob-diff").value,
+          status: document.getElementById("new-prob-status").value,
+          lastResult: document.getElementById("new-prob-err").value,
+          category: document.getElementById("new-prob-cat").value || "自主練習",
+          rootCause: document.getElementById("new-prob-cause").value,
+          cTip: document.getElementById("new-prob-tip").value
+        });
+        modal.classList.remove("open");
+      });
+
+      // Quick Study Log
+      document.getElementById("quick-log-btn").addEventListener("click", () => {
+        const note = prompt("輸入今日 1 小時讀書摘要（例如：完成 #3718 並背熟 uthash 模板）：", "完成每日 60 分鐘演算法實戰與錯題復盤");
+        if (note) AlgoStore.logStudySession(60, note);
+      });
+
+      // 60-Min Structured Timer Logic
+      let timerSeconds = 10 * 60;
+      let currentStageMins = 10;
+      let timerInterval = null;
+
+      function fmtTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.5);
+        } catch (_) {}
+      }
+
+      document.querySelectorAll(".stage-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById("timer-start-btn").textContent = "開始計時";
+          document.querySelectorAll(".stage-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentStageMins = Number(tab.dataset.mins);
+          timerSeconds = currentStageMins * 60;
+          document.getElementById("timer-display").textContent = fmtTime(timerSeconds);
+          document.getElementById("timer-hint").textContent = tab.dataset.hint;
+        });
+      });
+
+      document.getElementById("timer-start-btn").addEventListener("click", (e) => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = "繼續計時";
+        } else {
+          e.target.textContent = "暫停";
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              document.getElementById("timer-display").textContent = fmtTime(timerSeconds);
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              e.target.textContent = "開始計時";
+              playChime();
+              AlgoStore.addXP(15);
+              alert(`🎉 完成 ${currentStageMins} 分鐘階段訓練！獲得 +15 XP！`);
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById("timer-reset-btn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timer-start-btn").textContent = "開始計時";
+        timerSeconds = currentStageMins * 60;
+        document.getElementById("timer-display").textContent = fmtTime(timerSeconds);
+      });
+
+      document.getElementById("timer-done-btn").addEventListener("click", () => {
+        AlgoStore.logStudySession(60, "完成黃金 60 分鐘（10m熱身 + 35m實戰 + 15m復盤）");
+        playChime();
+      });
+
+      // Backup Export / Import
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const blob = new Blob([AlgoStore.exportJSON()], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `leetcode_progress_${AlgoStore.todayStr()}.json`;
+        a.click();
+      });
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            AlgoStore.importJSON(reader.result);
+            alert("✅ 進度匯入成功！");
+          } catch (err) {
+            alert("JSON 格式錯誤：" + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Detect LAN info if served by server.py
+      if (location.protocol.startsWith("http")) {
+        fetch("/api/info").then((r) => r.json()).then((info) => {
+          if (info && info.mobileUrl) {
+            document.getElementById("lan-url-box").innerHTML =
+              `📱 手機 Wi-Fi 連線網址：<a href="${info.mobileUrl}" target="_blank">${info.mobileUrl}</a>`;
+          }
+        }).catch(() => {});
+      }
+
+      // Initial Render & Subscribe
+      function renderAll() {
+        renderSummaryAndLogs();
+        renderWeaknesses();
+        renderSkills();
+        renderProblems();
+        renderRoadmap();
+      }
+      renderTemplates();
+      renderAll();
+      AlgoStore.subscribe(renderAll);
+    })();
+  </script>
+</body>
+</html>
