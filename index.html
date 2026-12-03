@@ -58,11 +58,9 @@
       justify-content: space-between;
       align-items: center;
     }
-    @media (max-width: 760px) {
-      .mobile-bar { display: flex; }
-    }
+    @media (max-width: 760px) { .mobile-bar { display: flex; } }
 
-    /* Top Navigation Bar */
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -77,274 +75,148 @@
       justify-content: space-between;
       gap: 8px 16px;
     }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      white-space: nowrap;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; white-space: nowrap; }
     .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      background: var(--lc-amber);
-      color: #141414;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
+      width: 24px; height: 24px; border-radius: 5px;
+      background: var(--lc-amber); color: #141414;
+      font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+      display: grid; place-items: center;
     }
     .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      min-height: 50px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: flex; align-items: center; gap: 2px;
+      min-height: 50px; overflow-x: auto; scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      height: 50px;
-      padding: 0 10px;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      height: 50px; padding: 0 10px;
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      color: var(--text-secondary); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
     .nav-tab:hover { color: var(--text-primary); }
-    .nav-tab.active {
-      color: var(--text-primary);
-      border-bottom-color: var(--lc-amber);
-      font-weight: 600;
-    }
+    .nav-tab.active { color: var(--text-primary); border-bottom-color: var(--lc-amber); font-weight: 600; }
     .count-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      color: var(--lc-amber);
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px;
+      border-radius: 4px; background: var(--bg-elevated); color: var(--lc-amber);
     }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .toolbar-timer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 6px;
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 6px;
     }
-    @media (max-width: 1040px) {
-      .toolbar-timer { display: none; }
-    }
+    @media (max-width: 1080px) { .toolbar-timer { display: none; } }
     .stage-seg {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 3px 6px;
-      border-radius: 4px;
-      cursor: pointer;
+      background: transparent; border: none; color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 11.5px; padding: 3px 6px;
+      border-radius: 4px; cursor: pointer;
     }
-    .stage-seg.active {
-      background: var(--bg-elevated);
-      color: var(--lc-amber);
-      font-weight: 600;
-    }
-    .timer-readout {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 0 6px;
-      min-width: 52px;
-      text-align: center;
-    }
+    .stage-seg.active { background: var(--bg-elevated); color: var(--lc-amber); font-weight: 600; }
+    .timer-readout { font-family: var(--font-mono); font-size: 13px; font-weight: 600; padding: 0 6px; min-width: 52px; text-align: center; }
     .icon-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 5px; padding: 4px 8px; font-size: 12px; cursor: pointer;
     }
     .icon-btn:hover { background: var(--bg-hover); }
-    .icon-btn.amber {
-      background: var(--lc-amber-dim);
-      border-color: rgba(255, 161, 22, 0.35);
-      color: var(--lc-amber);
-    }
-    .theme-select {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .icon-btn.amber { background: var(--lc-amber-dim); border-color: rgba(255, 161, 22, 0.35); color: var(--lc-amber); }
+    .theme-select { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
     .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 12.5px;
+      display: flex; align-items: center; gap: 8px; padding: 4px 10px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 6px; font-size: 12.5px;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
     .view { display: none; }
     .view.active { display: block; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      padding: 7px 13px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: var(--text-primary); padding: 7px 13px; border-radius: 6px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
     }
     .btn:hover { background: var(--bg-hover); }
-    .btn-amber {
-      background: var(--lc-amber);
-      border-color: var(--lc-amber);
-      color: #141414;
-      font-weight: 600;
-    }
+    .btn-amber { background: var(--lc-amber); border-color: var(--lc-amber); color: #141414; font-weight: 600; }
     .btn-amber:hover { background: #ffb03a; }
-    .btn-ac {
-      background: rgba(44, 187, 93, 0.14);
-      border-color: rgba(44, 187, 93, 0.4);
-      color: var(--lc-ac);
-    }
+    .btn-ac { background: rgba(44, 187, 93, 0.14); border-color: rgba(44, 187, 93, 0.4); color: var(--lc-ac); }
     .btn-sm { padding: 4px 9px; font-size: 12px; }
 
-    /* Interactive Problem Reference Chip (Click anywhere to preview problem spec!) */
     .prob-ref-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      padding: 3px 8px;
-      font-size: 12px;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: border-color 0.12s, background 0.12s;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: 5px; padding: 3px 8px; font-size: 12px; cursor: pointer;
     }
-    .prob-ref-chip:hover {
-      border-color: var(--lc-amber);
-      background: var(--bg-hover);
-    }
-    .prob-ref-chip .num {
-      font-family: var(--font-mono);
-      color: var(--lc-amber);
-      font-weight: 600;
-    }
+    .prob-ref-chip:hover { border-color: var(--lc-amber); background: var(--bg-hover); }
+    .prob-ref-chip .num { font-family: var(--font-mono); color: var(--lc-amber); font-weight: 600; }
 
-    .surface {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
+    .surface { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; }
     .surface-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .surface-head h3 { font-size: 14.5px; font-weight: 600; }
     .surface-body { padding: 18px; }
 
-    /* Overview */
-    .overview-top {
+    /* Honest Rating Calibration Banner */
+    .elo-hero {
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
       margin-bottom: 16px;
     }
-    @media (max-width: 920px) { .overview-top { grid-template-columns: 1fr; } }
+    @media (max-width: 940px) { .elo-hero { grid-template-columns: 1fr; } }
 
-    .solved-panel { display: flex; align-items: center; gap: 22px; }
-    .ring-wrap { position: relative; width: 124px; height: 124px; flex-shrink: 0; }
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .elo-scale-bar {
+      position: relative;
+      height: 10px;
+      background: #171717;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      margin: 22px 0 26px;
     }
-    .ring-num { font-family: var(--font-mono); font-size: 26px; font-weight: 700; line-height: 1.1; }
-    .ring-cap { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-    .diff-stack { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .diff-row-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .elo-scale-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--lc-amber);
+      transition: width 0.3s ease;
+    }
+    .elo-marker {
+      position: absolute;
+      top: 14px;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .elo-marker::before {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 6px;
+      background: var(--border-strong);
+      margin: -6px auto 2px;
+    }
+
+    .solved-panel { display: flex; align-items: center; gap: 20px; }
+    .ring-wrap { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-num { font-family: var(--font-mono); font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .ring-cap { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .diff-stack { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+    .diff-row-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
     .diff-track { height: 6px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
     .diff-fill { height: 100%; border-radius: 99px; }
 
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-      margin-top: 18px;
-      padding-top: 14px;
-      gap: 8px;
-    }
-    .stat-cell { display: flex; flex-direction: column; gap: 2px; }
-    .stat-cell span { font-size: 11.5px; color: var(--text-secondary); }
-    .stat-cell strong { font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
-
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px 18px;
-    }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 18px; }
     .topic-item-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
     .topic-bar { height: 5px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
     .topic-bar-fill { height: 100%; background: var(--lc-amber); border-radius: 99px; }
 
-    .overview-bottom {
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 16px;
-    }
+    .overview-bottom { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 16px; margin-top: 16px; }
     @media (max-width: 920px) { .overview-bottom { grid-template-columns: 1fr; } }
 
     .weak-row { padding: 16px 18px; border-bottom: 1px solid var(--border); }
@@ -353,41 +225,93 @@
     .weak-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
     .weak-summary { font-size: 13px; color: var(--text-secondary); margin-bottom: 9px; line-height: 1.6; }
     .weak-fix {
-      font-size: 12.5px;
-      color: var(--text-primary);
-      background: var(--bg-canvas);
-      border-left: 2px solid var(--lc-ac);
-      padding: 8px 12px;
-      border-radius: 0 4px 4px 0;
+      font-size: 12.5px; color: var(--text-primary); background: var(--bg-canvas);
+      border-left: 2px solid var(--lc-ac); padding: 8px 12px; border-radius: 0 4px 4px 0;
     }
 
-    /* Problem Table */
-    .toolbar-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-    .field {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+    /* Progressive Anti-Spoiler Hint Accordion */
+    .hints-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .hint-step-btn {
+      text-align: left;
+      background: #1f2023;
+      border: 1px dashed var(--border-strong);
       border-radius: 6px;
-      padding: 7px 11px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--lc-amber);
+      cursor: pointer;
+    }
+    .hint-step-btn:hover { background: #27292d; }
+    .hint-revealed {
+      background: #1c2220;
+      border: 1px solid rgba(44, 187, 93, 0.35);
+      border-radius: 6px;
+      padding: 10px 13px;
       font-size: 13px;
-      outline: none;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Plan Switcher Card */
+    .plan-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) { .plan-switcher { grid-template-columns: 1fr; } }
+    .plan-mode-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .plan-mode-card:hover { background: var(--bg-elevated); }
+    .plan-mode-card.active {
+      border-color: var(--lc-amber);
+      background: rgba(255, 161, 22, 0.06);
+    }
+
+    /* Assessment Grid */
+    .assess-row {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+    .assess-row:last-child { border-bottom: none; }
+    @media (max-width: 860px) { .assess-row { grid-template-columns: 1fr; } }
+    .grade-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .grade-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .grade-btn.sel-solo_1 { background: rgba(44, 187, 93, 0.2); border-color: var(--lc-ac); color: #86efac; font-weight: 600; }
+    .grade-btn.sel-solo_multi { background: rgba(0, 184, 163, 0.18); border-color: var(--lc-easy); color: #5eead4; font-weight: 600; }
+    .grade-btn.sel-hinted { background: rgba(255, 192, 30, 0.18); border-color: var(--lc-medium); color: #fde047; font-weight: 600; }
+    .grade-btn.sel-peeked { background: rgba(255, 55, 95, 0.18); border-color: var(--lc-hard); color: #fda4af; font-weight: 600; }
+
+    /* Table */
+    .toolbar-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .field {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 11px; font-size: 13px; outline: none;
     }
     .field:focus { border-color: var(--lc-amber); }
-
     .lc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     .lc-table th {
-      text-align: left;
-      font-weight: 500;
-      font-size: 12px;
-      color: var(--text-secondary);
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-surface);
+      text-align: left; font-weight: 500; font-size: 12px; color: var(--text-secondary);
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
     }
     .lc-row { border-bottom: 1px solid var(--border); cursor: pointer; }
     .lc-row:nth-child(4n+1) { background: var(--bg-surface); }
@@ -406,136 +330,57 @@
 
     .detail-row { display: none; background: #181818; border-bottom: 1px solid var(--border); }
     .detail-row.open { display: table-row; }
-    .detail-box {
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .detail-box { padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 780px) { .detail-box { grid-template-columns: 1fr; } }
 
     .spec-banner {
-      grid-column: 1 / -1;
-      background: #202225;
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--lc-amber);
-      border-radius: 6px;
-      padding: 13px 16px;
-      font-size: 13.5px;
-      line-height: 1.65;
+      grid-column: 1 / -1; background: #202225; border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--lc-amber); border-radius: 6px; padding: 13px 16px;
+      font-size: 13.5px; line-height: 1.65;
     }
     .spec-example {
-      margin-top: 8px;
-      padding: 8px 11px;
-      background: #161719;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: #d1d5db;
+      margin-top: 8px; padding: 8px 11px; background: #161719;
+      border-radius: 5px; font-family: var(--font-mono); font-size: 12px; color: #d1d5db;
     }
-    .detail-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.65;
-    }
+    .detail-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px; line-height: 1.65; }
     .detail-label { font-size: 11.5px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
 
     /* Roadmap */
     .week-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .schedule-row {
-      display: grid;
-      grid-template-columns: 34px 82px 1fr auto;
-      gap: 14px;
-      align-items: start;
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 34px 82px 1fr auto;
+      gap: 14px; align-items: start; padding: 15px 18px; border-bottom: 1px solid var(--border);
     }
     .schedule-row:last-child { border-bottom: none; }
     .schedule-row.done { opacity: 0.55; }
     @media (max-width: 780px) { .schedule-row { grid-template-columns: 30px 1fr; } }
-
     .check-sq {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border-strong);
-      background: transparent;
-      color: #111;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      margin-top: 2px;
+      width: 20px; height: 20px; border-radius: 4px; border: 1.5px solid var(--border-strong);
+      background: transparent; color: #111; font-weight: 700; font-size: 12px; cursor: pointer; margin-top: 2px;
     }
     .schedule-row.done .check-sq { background: var(--lc-ac); border-color: var(--lc-ac); }
-
     .day-prob-brief {
-      margin-top: 6px;
-      padding: 8px 11px;
-      background: #1e1e1e;
-      border-left: 2px solid var(--lc-amber);
-      border-radius: 0 5px 5px 0;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      margin-top: 6px; padding: 8px 11px; background: #1e1e1e;
+      border-left: 2px solid var(--lc-amber); border-radius: 0 5px 5px 0;
+      font-size: 12.5px; color: var(--text-secondary);
     }
-    .phase-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 9px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
+    .phase-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 9px; font-size: 12.5px; color: var(--text-secondary); }
     @media (max-width: 820px) { .phase-list { grid-template-columns: 1fr; } }
-    .phase-cell {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 8px 10px;
-    }
+    .phase-cell { background: var(--bg-canvas); border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
 
     /* Mobile Preview */
-    .mobile-layout {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
+    .mobile-layout { display: grid; grid-template-columns: 390px 1fr; gap: 22px; align-items: start; }
     @media (max-width: 920px) { .mobile-layout { grid-template-columns: 1fr; } }
-    .device-shell {
-      background: #141414;
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      overflow: hidden;
-      height: 730px;
-    }
+    .device-shell { background: #141414; border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; height: 730px; }
     .device-shell iframe { width: 100%; height: 100%; border: none; }
 
     /* Modals */
-    .modal-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      display: none;
-      place-items: center;
-      z-index: 95;
-      padding: 16px;
-    }
+    .modal-mask { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); display: none; place-items: center; z-index: 95; padding: 16px; }
     .modal-mask.open { display: grid; }
     .modal-dialog {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 20px;
-      width: 100%;
-      max-width: 600px;
-      max-height: 88vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: 20px; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
     }
   </style>
 </head>
@@ -553,11 +398,15 @@
       </div>
       <nav class="nav-tabs">
         <button class="nav-tab active" data-view="overview">總覽分析</button>
+        <button class="nav-tab" data-view="assess">
+          <span>無AI實力盲測</span>
+          <span class="count-tag" id="nav-elo-tag">1420</span>
+        </button>
+        <button class="nav-tab" data-view="roadmap">雙軌28日課表</button>
         <button class="nav-tab" data-view="problems">
-          <span>錯題本</span>
+          <span>母題與錯題庫</span>
           <span class="count-tag" id="nav-rem-count">20</span>
         </button>
-        <button class="nav-tab" data-view="roadmap">28日課表</button>
         <button class="nav-tab" data-view="templates">C 模板庫</button>
         <button class="nav-tab" data-view="mobile">行動端連線</button>
       </nav>
@@ -566,8 +415,8 @@
     <div class="topbar-right">
       <div class="toolbar-timer" title="每日 60 分鐘三段式配速計時器（10m 熱身 / 35m 實戰 / 15m 復盤）">
         <button class="stage-seg active" data-mins="10" title="10 分鐘觀念熱身">10m</button>
-        <button class="stage-seg" data-mins="35" title="35 分鐘限時實戰">35m</button>
-        <button class="stage-seg" data-mins="15" title="15 分鐘復盤筆記">15m</button>
+        <button class="stage-seg" data-mins="35" title="35 分鐘無 AI 限時實戰">35m</button>
+        <button class="stage-seg" data-mins="15" title="15 分鐘復盤默寫">15m</button>
         <span class="timer-readout" id="timer-display">10:00</span>
         <button class="icon-btn amber" id="timer-start-btn">開始</button>
         <button class="icon-btn" id="timer-reset-btn">重置</button>
@@ -589,11 +438,54 @@
   <main class="container">
     <!-- VIEW 1: OVERVIEW -->
     <section class="view active" id="view-overview">
-      <div class="overview-top">
+      <div class="elo-hero">
+        <!-- Honest Real Skill Calibration Card -->
+        <div class="surface surface-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);">扣除過往 AI 輔助後 · 目前預估「無 AI 獨立實戰分」</div>
+              <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px;">
+                <span class="mono" style="font-size:34px;font-weight:700;color:var(--lc-amber);" id="ov-elo-num">1420</span>
+                <span style="font-size:13px;color:var(--text-primary);font-weight:500;" id="ov-elo-tier">基礎打底期</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm" id="jump-assess-btn">前往 10 題盲測校準</button>
+              <button class="btn btn-sm btn-amber" id="jump-foundation-btn">開始階梯打底課表</button>
+            </div>
+          </div>
+
+          <div class="elo-scale-bar">
+            <div class="elo-scale-fill" id="ov-elo-bar" style="width:28%;"></div>
+            <div class="elo-marker" style="left:0%;">1200 起步</div>
+            <div class="elo-marker" style="left:24%;">1420 現況</div>
+            <div class="elo-marker" style="left:39%;color:var(--lc-easy);">1550 軟韌線</div>
+            <div class="elo-marker" style="left:56%;">1700 進階</div>
+            <div class="elo-marker" style="left:72%;color:var(--lc-amber);">1850 Google線</div>
+            <div class="elo-marker" style="left:100%;">2100</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;">
+            <div>
+              <span style="color:var(--text-secondary);">距一線軟韌面試 (1550)</span><br>
+              <strong class="mono" style="font-size:14.5px;color:var(--lc-easy);" id="ov-gap-fw">還差 130 分</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-secondary);">距 Google 穩健線 (1850)</span><br>
+              <strong class="mono" style="font-size:14.5px;color:var(--lc-amber);" id="ov-gap-gg">還差 430 分</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-secondary);">盲測完成度 / 打底課表</span><br>
+              <strong class="mono" style="font-size:14.5px;" id="ov-calib-stat">0/10 題 · 0/28 天</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Historical Stats -->
         <div class="surface surface-body">
           <div class="solved-panel">
             <div class="ring-wrap">
-              <svg width="124" height="124" viewBox="0 0 124 124">
+              <svg width="112" height="112" viewBox="0 0 124 124">
                 <circle cx="62" cy="62" r="52" fill="none" stroke="#333333" stroke-width="8" />
                 <circle cx="62" cy="62" r="52" fill="none" stroke="#00b8a3" stroke-width="8"
                   stroke-dasharray="118 327" stroke-dashoffset="0" transform="rotate(-90 62 62)" stroke-linecap="round" />
@@ -604,7 +496,7 @@
               </svg>
               <div class="ring-center">
                 <span class="ring-num" id="ov-solved">374</span>
-                <span class="ring-cap">已解題數</span>
+                <span class="ring-cap">帳面題數</span>
               </div>
             </div>
 
@@ -633,46 +525,33 @@
             </div>
           </div>
 
-          <div class="stat-strip">
-            <div class="stat-cell">
-              <span>通過率</span>
-              <strong>44.2%</strong>
-            </div>
-            <div class="stat-cell">
-              <span>待清錯題</span>
-              <strong style="color:var(--lc-hard);" id="ov-attempting">20</strong>
-            </div>
-            <div class="stat-cell">
-              <span>課表進度</span>
-              <strong id="ov-days">0/28</strong>
-            </div>
-            <div class="stat-cell">
-              <span>連續天數</span>
-              <strong style="color:var(--lc-amber);" id="ov-streak">1d</strong>
-            </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-size:12px;">
+            <div><span style="color:var(--text-secondary);">歷史通過率</span><br><strong class="mono" style="font-size:14px;">44.2%</strong></div>
+            <div><span style="color:var(--text-secondary);">待清舊錯題</span><br><strong class="mono" style="font-size:14px;color:var(--lc-hard);" id="ov-attempting">20</strong></div>
+            <div><span style="color:var(--text-secondary);">連續學習</span><br><strong class="mono" style="font-size:14px;color:var(--lc-amber);" id="ov-streak">1d</strong></div>
           </div>
         </div>
+      </div>
 
-        <div class="surface">
-          <div class="surface-head">
-            <h3>演算法主題分佈與補強目標</h3>
-            <div style="display:flex;gap:4px;">
-              <button class="btn btn-sm tier-btn btn-amber" data-tier="advanced">進階 Advanced</button>
-              <button class="btn btn-sm tier-btn" data-tier="intermediate">中階 Intermediate</button>
-              <button class="btn btn-sm tier-btn" data-tier="fundamental">基礎 Fundamental</button>
-            </div>
+      <!-- Topic Matrix -->
+      <div class="surface">
+        <div class="surface-head">
+          <h3>演算法主題分佈與補強重點</h3>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-sm tier-btn btn-amber" data-tier="fundamental">基礎 Fundamental</button>
+            <button class="btn btn-sm tier-btn" data-tier="intermediate">中階 Intermediate</button>
+            <button class="btn btn-sm tier-btn" data-tier="advanced">進階 Advanced</button>
           </div>
-          <div class="surface-body">
-            <div class="topic-grid" id="topic-matrix"></div>
-          </div>
+        </div>
+        <div class="surface-body">
+          <div class="topic-grid" id="topic-matrix"></div>
         </div>
       </div>
 
       <div class="overview-bottom">
         <div class="surface">
           <div class="surface-head">
-            <h3>五大核心弱點診斷</h3>
-            <span style="font-size:12px;color:var(--text-secondary);">點擊任意題目標籤可立即查看該題完整題意與範例</span>
+            <h3>核心課題診斷與戒斷 AI 處方（點擊題目標籤可看完整題意與分階提示）</h3>
           </div>
           <div id="weakness-list"></div>
         </div>
@@ -687,28 +566,64 @@
       </div>
     </section>
 
-    <!-- VIEW 2: PROBLEM TABLE (MISTAKE LOG) -->
+    <!-- VIEW 2: NO-AI SKILL ASSESSMENT (10 BENCHMARK PROBLEMS) -->
+    <section class="view" id="view-assess">
+      <div class="surface" style="margin-bottom:16px;">
+        <div class="surface-head">
+          <div>
+            <h3>無 AI 真實實力定位測驗（10 道核心母題基準測試 · 1200 → 1660 分）</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-top:3px;">
+              測驗方式：關掉所有 AI 工具與過往提交紀錄，開題計時 25 分鐘獨立作答，再誠實點選右側表現，系統會即時校正你的真實分數！
+            </p>
+          </div>
+          <div class="mono" style="font-size:15px;color:var(--lc-amber);font-weight:700;" id="assess-live-elo">目前預估：1420 分</div>
+        </div>
+        <div id="assess-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DUAL 28-DAY ROADMAP -->
+    <section class="view" id="view-roadmap">
+      <div class="plan-switcher">
+        <button type="button" class="plan-mode-card active" id="mode-foundation-btn">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:15px;color:var(--lc-amber);">課表 A｜階梯打底母題課表（戒斷 AI 推薦首選）</strong>
+            <span class="mono" style="font-size:12px;color:var(--lc-ac);" id="prog-foundation-txt">0 / 28 天</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+            從 1200 分經典母題一階一階往上爬（雙指標 → 前綴和 uthash → 二分搜 → 網格 DFS/BFS → 基礎 DP），搭配三階防爆雷提示與週末盲寫驗收，不再越級打怪！
+          </p>
+        </button>
+
+        <button type="button" class="plan-mode-card" id="mode-boss-btn">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:15px;">課表 B｜20 題未完舊錯題清零課表（進階第二階段）</strong>
+            <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="prog-boss-txt">0 / 28 天</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+            針對你帳號內殘留的 20 道 1500～2469 分未過關硬骨頭（含樹狀陣列、置換環、負數分桶等）。建議先走完「課表 A」打穩底子後再切換挑戰！
+          </p>
+        </button>
+      </div>
+
+      <div class="week-tabs" id="week-tabs"></div>
+      <div class="surface" id="week-schedule-box"></div>
+    </section>
+
+    <!-- VIEW 4: PROBLEM BANK (FOUNDATION + BOSSES) -->
     <section class="view" id="view-problems">
       <div class="toolbar-filters">
-        <input type="text" id="prob-search" class="field" placeholder="搜尋題號、中英文題名或題目內容..." style="width:260px;" />
+        <input type="text" id="prob-search" class="field" placeholder="搜尋題號、中英文題名或題目內容..." style="width:250px;" />
+        <select id="prob-group-filter" class="field">
+          <option value="all">題庫分類：全部（母題 + 舊錯題）</option>
+          <option value="foundation">經典打底母題（1200–1660 分）</option>
+          <option value="boss">帳號舊錯題（Attempted 宿敵）</option>
+        </select>
         <select id="prob-status-filter" class="field">
           <option value="all">狀態：全部</option>
           <option value="attempted">待攻略 (Attempted)</option>
-          <option value="review">需複習 (Multi-try AC)</option>
-          <option value="conquered">已擊破 (Solved)</option>
-        </select>
-        <select id="prob-week-filter" class="field">
-          <option value="all">排程：全部週次</option>
-          <option value="1">Week 1 — C 容器與邊界</option>
-          <option value="2">Week 2 — 前綴和與置換環</option>
-          <option value="3">Week 3 — 樹狀陣列與削峰</option>
-          <option value="4">Week 4 — 位元與 Hard 題</option>
-        </select>
-        <select id="prob-err-filter" class="field">
-          <option value="all">錯誤類型：全部</option>
-          <option value="Wrong Answer">Wrong Answer</option>
-          <option value="Time Limit Exceeded">Time Limit Exceeded</option>
-          <option value="Runtime Error">Runtime Error</option>
+          <option value="review">打底母題 / 需複習</option>
+          <option value="conquered">已獨立擊破</option>
         </select>
         <button class="btn btn-amber" style="margin-left:auto;" id="open-modal-btn">新增題目紀錄</button>
       </div>
@@ -718,11 +633,10 @@
           <thead>
             <tr>
               <th style="width:88px;">狀態</th>
-              <th>題目名稱與題意摘要（點擊列展開範例與純 C 診斷）</th>
-              <th style="width:76px;">難度</th>
-              <th style="width:168px;">歷史提交</th>
+              <th>題目名稱與題意說明（點擊展開三階段防爆雷提示）</th>
+              <th style="width:74px;">難度</th>
+              <th style="width:82px;">難度分</th>
               <th style="width:176px;">核心觀念</th>
-              <th style="width:64px;">週次</th>
             </tr>
           </thead>
           <tbody id="problems-tbody"></tbody>
@@ -730,24 +644,16 @@
       </div>
     </section>
 
-    <!-- VIEW 3: 28-DAY ROADMAP -->
-    <section class="view" id="view-roadmap">
-      <div class="week-tabs" id="week-tabs"></div>
-      <div class="surface" id="week-schedule-box"></div>
-    </section>
-
-    <!-- VIEW 4: C TEMPLATES -->
+    <!-- VIEW 5: C TEMPLATES -->
     <section class="view" id="view-templates">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h2 style="font-size:17px;font-weight:600;">純 C 實戰標準模板庫</h2>
-          <p style="font-size:13px;color:var(--text-secondary);">右上角選單可切換 Sublime Monokai 或 LeetCode Dark 配色</p>
-        </div>
+      <div style="margin-bottom:14px;">
+        <h2 style="font-size:17px;font-weight:600;">純 C 實戰標準模板庫</h2>
+        <p style="font-size:13px;color:var(--text-secondary);">右上角選單可切換 Sublime Monokai 或 LeetCode Dark 配色；看完模板記得關掉畫面自己默寫一次！</p>
       </div>
       <div id="templates-list" style="display:flex;flex-direction:column;gap:18px;"></div>
     </section>
 
-    <!-- VIEW 5: MOBILE & SYNC -->
+    <!-- VIEW 6: MOBILE & SYNC -->
     <section class="view" id="view-mobile">
       <div class="mobile-layout">
         <div class="device-shell">
@@ -769,9 +675,6 @@
                 </div>
                 <div style="margin-top:8px;">桌面端工作台：<br>
                   <a href="https://michael7412541.github.io/leetcode-practice/" target="_blank" class="mono" style="color:var(--text-primary);font-size:12.5px;word-break:break-all;">https://michael7412541.github.io/leetcode-practice/</a>
-                </div>
-                <div style="margin-top:8px;font-size:12.5px;">
-                  於手機 Safari 或 Chrome 開啟後選擇「加入主畫面」，即可作為獨立全螢幕 App 離線使用。
                 </div>
               </div>
             </div>
@@ -799,7 +702,7 @@
     </section>
   </main>
 
-  <!-- Quick Problem Spec Sheet Modal (Triggered when clicking any #Problem chip!) -->
+  <!-- Quick Problem Spec + 3-Stage Anti-Spoiler Hints Modal -->
   <div class="modal-mask" id="spec-modal">
     <div class="modal-dialog" id="spec-modal-body"></div>
   </div>
@@ -812,7 +715,7 @@
         <input id="m-id" type="number" class="field" placeholder="題號" />
         <input id="m-title" type="text" class="field" placeholder="英文題名" />
       </div>
-      <input id="m-title-zh" type="text" class="field" placeholder="中文題名摘要（例：和為 K 的子陣列個數）" />
+      <input id="m-title-zh" type="text" class="field" placeholder="中文題名摘要" />
       <textarea id="m-stmt" rows="2" class="field" placeholder="題目在問什麼（輸入輸出說明）"></textarea>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <select id="m-diff" class="field">
@@ -823,17 +726,12 @@
         <select id="m-status" class="field">
           <option value="attempted">待攻略</option>
           <option value="review">需複習</option>
-          <option value="conquered">已擊破</option>
+          <option value="conquered">已獨立擊破</option>
         </select>
-        <select id="m-err" class="field">
-          <option value="Wrong Answer">Wrong Answer</option>
-          <option value="Time Limit Exceeded">Time Limit Exceeded</option>
-          <option value="Runtime Error">Runtime Error</option>
-          <option value="Accepted">Accepted</option>
-        </select>
+        <input id="m-elo" type="number" class="field" placeholder="難度分 (例 1450)" value="1450" />
       </div>
-      <input id="m-cat" type="text" class="field" placeholder="核心觀念分類（例：Prefix Sum + Hash）" />
-      <textarea id="m-cause" rows="2" class="field" placeholder="錯誤原因紀錄"></textarea>
+      <input id="m-cat" type="text" class="field" placeholder="核心觀念分類" />
+      <textarea id="m-cause" rows="2" class="field" placeholder="卡關或筆記"></textarea>
       <textarea id="m-tip" rows="2" class="field" placeholder="純 C 解法備忘"></textarea>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
         <button class="btn" id="close-modal-btn">取消</button>
@@ -848,15 +746,45 @@
   <script>
     (function () {
       const DATA = window.LEETCODE_INITIAL_DATA;
-      let activeTier = "advanced";
+      let activeTier = "fundamental";
       let activeWeek = 1;
-      const expandedIds = new Set(["3718"]); // Expand first row by default so layout is immediately clear!
+      const expandedIds = new Set();
 
       function findProb(id) {
         return AlgoStore.getProblems().find((p) => Number(p.id) === Number(id));
       }
 
-      // Open Problem Quick Spec Sheet Modal
+      function switchView(viewName) {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === viewName));
+        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + viewName));
+        window.scrollTo({ top: 0 });
+      }
+
+      function buildProgressiveHintsHtml(p, prefix) {
+        const hints = p.hints && p.hints.length ? p.hints : [
+          `【提示 1：觀念方向】本題核心屬於「${p.category}」。`,
+          `【提示 2：過去盲點】${p.rootCause || "先列出極端邊界測資"}`,
+          `【提示 3：純 C 解法】${p.cTip || ""}`
+        ];
+        const labels = [
+          "卡關滿 15 分鐘 → 點此展開【提示 1：演算法方向（不破梗）】",
+          "卡關滿 25 分鐘 → 點此展開【提示 2：推導步驟（不看 Code）】",
+          "卡關滿 35 分鐘 → 點此展開【提示 3：純 C 實作細節（看完請關掉自己默寫）】"
+        ];
+        return `
+          <div class="hints-wrap">
+            ${hints.map((h, idx) => `
+              <div>
+                <button type="button" class="hint-step-btn" onclick="this.style.display='none';document.getElementById('${prefix}-h-${idx}').style.display='block';event.stopPropagation();">
+                  ${labels[idx] || `點此展開提示 ${idx + 1}`}
+                </button>
+                <div id="${prefix}-h-${idx}" class="hint-revealed" style="display:none;">${h}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
       const specModal = document.getElementById("spec-modal");
       specModal.addEventListener("click", (e) => {
         if (e.target === specModal) specModal.classList.remove("open");
@@ -873,8 +801,9 @@
                 <span class="mono" style="color:var(--lc-amber);font-weight:700;font-size:15px;">#${p.id}</span>
                 <h3 style="font-size:16.5px;font-weight:700;">${p.titleZh || p.title}</h3>
                 <span class="diff-${p.difficulty} mono" style="font-size:12px;">${p.difficulty}</span>
+                ${p.elo ? `<span class="count-tag">~${p.elo} 分</span>` : ""}
               </div>
-              <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${p.title} · 歷史紀錄：${p.lastResult} (${p.attempts} 次)</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${p.title} · 分類：${p.category}</div>
             </div>
             <button class="btn btn-sm" onclick="document.getElementById('spec-modal').classList.remove('open')">關閉</button>
           </div>
@@ -886,18 +815,13 @@
             ${p.constraints ? `<div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">範圍限制：${p.constraints}</div>` : ""}
           </div>
 
-          <div class="detail-card">
-            <div class="detail-label" style="color:var(--lc-hard);">你過去卡關的原因</div>
-            <div>${p.rootCause || "尚未填寫"}</div>
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">戒斷 AI 三階段提示（依卡關時間逐層點開，不直接爆雷答案）</div>
+            ${buildProgressiveHintsHtml(p, "modal-" + p.id)}
           </div>
 
-          <div class="detail-card">
-            <div class="detail-label" style="color:var(--lc-ac);">純 C 正確破關思路</div>
-            <div>${p.cTip || "尚未填寫"}</div>
-          </div>
-
-          <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <a href="${url}" target="_blank" class="btn btn-amber">前往 LeetCode #${p.id} 原題頁面</a>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <a href="${url}" target="_blank" class="btn btn-amber">前往 LeetCode #${p.id} 開始無 AI 實戰</a>
           </div>
         `;
         specModal.classList.add("open");
@@ -909,7 +833,6 @@
         return `<button type="button" class="prob-ref-chip" onclick="openProblemSpec(${p.id})"><span class="num">#${p.id}</span><span>${p.titleZh || p.title}</span></button>`;
       }
 
-      // Theme selector sync
       const themeSelect = document.getElementById("code-theme-select");
       themeSelect.value = CodeTheme.getTheme();
       themeSelect.addEventListener("change", () => {
@@ -920,14 +843,13 @@
         }
       });
 
-      // Top Navigation
       document.querySelectorAll(".nav-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
-          document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-          tab.classList.add("active");
-          document.getElementById("view-" + tab.dataset.view).classList.add("active");
-        });
+        tab.addEventListener("click", () => switchView(tab.dataset.view));
+      });
+      document.getElementById("jump-assess-btn").addEventListener("click", () => switchView("assess"));
+      document.getElementById("jump-foundation-btn").addEventListener("click", () => {
+        AlgoStore.setActivePlan("foundation");
+        switchView("roadmap");
       });
 
       document.querySelectorAll(".tier-btn").forEach((btn) => {
@@ -963,41 +885,181 @@
               ${(w.problemIds || []).map((id) => renderProbChip(id)).join("")}
             </div>
             <p class="weak-summary">${w.summary}</p>
-            <div class="weak-fix">改善策略：${w.prescription}</div>
+            <div class="weak-fix">執行策略：${w.prescription}</div>
           </div>
         `).join("");
       }
 
+      // Render 10-Problem No-AI Assessment
+      function renderAssessment() {
+        const st = AlgoStore.getState();
+        const assess = st.assessment || {};
+        const eloInfo = AlgoStore.getEstimatedElo();
+        document.getElementById("assess-live-elo").textContent = `目前校準分數：${eloInfo.elo} 分（已測 ${eloInfo.testedCount}/${eloInfo.totalBench} 題）`;
+
+        const box = document.getElementById("assess-list");
+        box.innerHTML = (DATA.assessmentIds || []).map((id, idx) => {
+          const p = findProb(id);
+          if (!p) return "";
+          const cur = assess[id] || "";
+          const url = `https://leetcode.com/problems/${p.slug}/`;
+          return `
+            <div class="assess-row">
+              <div>
+                <div class="mono" style="font-size:12px;color:var(--text-muted);">關卡 ${String(idx + 1).padStart(2, "0")}</div>
+                <div class="mono" style="font-size:15px;font-weight:700;color:var(--lc-amber);margin-top:2px;">${p.elo} 分</div>
+                <div class="diff-${p.difficulty} mono" style="font-size:11.5px;margin-top:2px;">${p.difficulty}</div>
+              </div>
+
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:14.5px;">#${p.id} ${p.titleZh}</strong>
+                  <span style="font-size:12px;color:var(--text-muted);">(${p.title} · ${p.category})</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.55;">
+                  ${p.statement}
+                </div>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="${url}" target="_blank" class="btn btn-sm btn-amber">前往 LeetCode 盲測</a>
+                  <button type="button" class="btn btn-sm" onclick="openProblemSpec(${p.id})">看範例 / 分階提示</button>
+                </div>
+              </div>
+
+              <div class="grade-group">
+                <button type="button" class="grade-btn ${cur === "solo_1" ? "sel-solo_1" : ""}" data-id="${p.id}" data-g="solo_1">25m內零提示一次AC</button>
+                <button type="button" class="grade-btn ${cur === "solo_multi" ? "sel-solo_multi" : ""}" data-id="${p.id}" data-g="solo_multi">零提示多試幾次AC</button>
+                <button type="button" class="grade-btn ${cur === "hinted" ? "sel-hinted" : ""}" data-id="${p.id}" data-g="hinted">看方向提示自己寫出</button>
+                <button type="button" class="grade-btn ${cur === "peeked" ? "sel-peeked" : ""}" data-id="${p.id}" data-g="peeked">卡住需看Code(待重寫)</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.querySelectorAll(".grade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AlgoStore.recordAssessment(btn.dataset.id, btn.dataset.g);
+          });
+        });
+      }
+
+      // Dual Plan Switcher & Roadmap
+      document.getElementById("mode-foundation-btn").addEventListener("click", () => {
+        activeWeek = 1;
+        AlgoStore.setActivePlan("foundation");
+      });
+      document.getElementById("mode-boss-btn").addEventListener("click", () => {
+        activeWeek = 1;
+        AlgoStore.setActivePlan("boss");
+      });
+
+      function renderRoadmap() {
+        const st = AlgoStore.getState();
+        const mode = st.activePlan || "foundation";
+        const planArr = mode === "boss" ? DATA.studyPlan : DATA.foundationPlan;
+        const doneMap = mode === "boss" ? (st.completedDays || {}) : (st.foundationDays || {});
+
+        const fCount = Object.values(st.foundationDays || {}).filter(Boolean).length;
+        const bCount = Object.values(st.completedDays || {}).filter(Boolean).length;
+        document.getElementById("prog-foundation-txt").textContent = `${fCount} / 28 天`;
+        document.getElementById("prog-boss-txt").textContent = `${bCount} / 28 天`;
+        document.getElementById("mode-foundation-btn").classList.toggle("active", mode === "foundation");
+        document.getElementById("mode-boss-btn").classList.toggle("active", mode === "boss");
+
+        document.getElementById("week-tabs").innerHTML = planArr.map((w) => {
+          const done = w.days.filter((d) => doneMap[d.day]).length;
+          return `
+            <button class="btn ${w.week === activeWeek ? "btn-amber" : ""} wk-tab" data-wk="${w.week}">
+              Week ${w.week} (${done}/7)
+            </button>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".wk-tab").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeWeek = Number(b.dataset.wk);
+            renderRoadmap();
+          });
+        });
+
+        const wObj = planArr.find((x) => x.week === activeWeek) || planArr[0];
+        document.getElementById("week-schedule-box").innerHTML = `
+          <div class="surface-head">
+            <div>
+              <h3>${wObj.theme}</h3>
+              <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${wObj.goal}</p>
+            </div>
+          </div>
+          <div>
+            ${wObj.days.map((d) => {
+              const isDone = !!doneMap[d.day];
+              const target = findProb(d.problemId);
+              const link = target ? `https://leetcode.com/problems/${target.slug}/` : "https://leetcode.com/problemset/";
+              return `
+                <div class="schedule-row ${isDone ? "done" : ""}">
+                  <button class="check-sq" data-day="${d.day}">${isDone ? "✓" : ""}</button>
+                  <div class="mono" style="font-size:12.5px;color:var(--lc-amber);padding-top:2px;">
+                    Day ${String(d.day).padStart(2, "0")}
+                    ${target && target.elo ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">~${target.elo}分</div>` : ""}
+                  </div>
+                  <div>
+                    <div style="font-weight:600;font-size:14.5px;">${d.title}</div>
+                    ${target ? `
+                      <div class="day-prob-brief">
+                        <strong style="color:var(--text-primary);">#${target.id} ${target.titleZh} (${target.title})：</strong>${target.statement}
+                      </div>
+                    ` : ""}
+                    <div class="phase-list">
+                      <div class="phase-cell"><strong style="color:var(--text-primary);">00–10m 熱身</strong><br>${d.warmup}</div>
+                      <div class="phase-cell"><strong style="color:var(--lc-amber);">10–45m 無AI實戰</strong><br>${d.mainTask}</div>
+                      <div class="phase-cell"><strong style="color:var(--lc-ac);">45–60m 復盤默寫</strong><br>${d.review}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${target ? `<button type="button" class="btn btn-sm" onclick="openProblemSpec(${target.id})">題意與三階提示</button>` : ""}
+                    <a href="${link}" target="_blank" class="btn btn-sm btn-amber" style="justify-content:center;">開 LeetCode</a>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        document.querySelectorAll(".check-sq").forEach((btn) => {
+          btn.addEventListener("click", () => AlgoStore.togglePlanDay(mode, btn.dataset.day));
+        });
+      }
+
+      // Problem Bank Table
       function renderProblems() {
         const q = document.getElementById("prob-search").value.trim().toLowerCase();
+        const grp = document.getElementById("prob-group-filter").value;
         const st = document.getElementById("prob-status-filter").value;
-        const wk = document.getElementById("prob-week-filter").value;
-        const er = document.getElementById("prob-err-filter").value;
 
-        const filtered = AlgoStore.getProblems().filter((p) => {
-          if (st !== "all" && p.status !== st) return false;
-          if (wk !== "all" && String(p.week) !== wk) return false;
-          if (er !== "all" && !String(p.lastResult).includes(er)) return false;
-          if (q) {
-            const hay = `${p.id} ${p.title} ${p.titleZh || ""} ${p.statement || ""} ${p.category} ${p.rootCause} ${p.cTip}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+        const filtered = AlgoStore.getProblems()
+          .filter((p) => {
+            if (grp !== "all" && (p.group || "boss") !== grp) return false;
+            if (st !== "all" && p.status !== st) return false;
+            if (q) {
+              const hay = `${p.id} ${p.title} ${p.titleZh || ""} ${p.statement || ""} ${p.category}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (a.elo || 1500) - (b.elo || 1500)); // Sort from easiest Elo to hardest!
 
         const tbody = document.getElementById("problems-tbody");
         if (!filtered.length) {
-          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-secondary);">沒有符合條件的題目</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-secondary);">沒有符合條件的題目</td></tr>`;
           return;
         }
 
         tbody.innerHTML = filtered.map((p) => {
           const url = `https://leetcode.com/problems/${p.slug}/`;
-          const stLabel = p.status === "conquered" ? "已擊破" : p.status === "review" ? "需複習" : "待攻略";
+          const stLabel = p.status === "conquered" ? "已獨立擊破" : p.group === "foundation" ? "打底母題" : p.status === "review" ? "需複習" : "待攻略";
           const isOpen = expandedIds.has(String(p.id));
           return `
             <tr class="lc-row" data-row-id="${p.id}">
-              <td style="font-size:12.5px;white-space:nowrap;"><span class="status-dot st-${p.status}"></span>${stLabel}</td>
+              <td style="font-size:12px;white-space:nowrap;"><span class="status-dot st-${p.status}"></span>${stLabel}</td>
               <td>
                 <div>
                   <span class="mono" style="color:var(--lc-amber);font-weight:600;margin-right:6px;">#${p.id}</span>
@@ -1007,35 +1069,29 @@
                 ${p.statement ? `<div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.5;">題意：${p.statement}</div>` : ""}
               </td>
               <td class="diff-${p.difficulty} mono" style="font-size:12.5px;">${p.difficulty}</td>
-              <td class="mono" style="font-size:12px;color:var(--text-secondary);">${p.lastResult} (${p.attempts})</td>
+              <td class="mono" style="font-size:12.5px;color:var(--lc-amber);">${p.elo ? `~${p.elo}` : "-"}</td>
               <td style="font-size:12.5px;color:var(--text-secondary);">${p.category}</td>
-              <td class="mono" style="font-size:12px;color:var(--text-muted);">W${p.week || 1}</td>
             </tr>
             <tr class="detail-row ${isOpen ? "open" : ""}" id="detail-${p.id}">
-              <td colspan="6">
+              <td colspan="5">
                 <div class="detail-box">
                   <div class="spec-banner">
                     <div style="font-size:12px;font-weight:600;color:var(--lc-amber);margin-bottom:4px;">完整題目說明與範例測資</div>
-                    <div>${p.statement || "尚無題目說明"}</div>
+                    <div>${p.statement || ""}</div>
                     ${p.example ? `<div class="spec-example">${p.example}</div>` : ""}
-                    ${p.constraints ? `<div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">資料範圍 (Constraints)：${p.constraints}</div>` : ""}
+                    ${p.constraints ? `<div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">資料範圍：${p.constraints}</div>` : ""}
                   </div>
-                  <div class="detail-card">
-                    <div class="detail-label" style="color:var(--lc-hard);">你過去卡關的原因</div>
-                    <div>${p.rootCause || "尚未填寫"}</div>
+                  <div style="grid-column:1/-1;">
+                    <div class="detail-label">三階段防爆雷提示（先自己想 15 分鐘再點開第 1 層！）</div>
+                    ${buildProgressiveHintsHtml(p, "row-" + p.id)}
                   </div>
-                  <div class="detail-card">
-                    <div class="detail-label" style="color:var(--lc-ac);">純 C 實作關鍵解法</div>
-                    <div>${p.cTip || "尚未填寫"}</div>
-                  </div>
-                  <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                  <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;">
                     <input type="text" class="field note-input" data-id="${p.id}" style="flex:1;min-width:220px;"
-                      placeholder="記錄你的個人復盤筆記或複雜度..." value="${(p.userNote || "").replace(/"/g, "&quot;")}" />
-                    <a href="${url}" target="_blank" class="btn btn-sm btn-amber">開啟 LeetCode #${p.id} 原題</a>
-                    ${p.status !== "review" ? `<button class="btn btn-sm st-btn" data-id="${p.id}" data-st="review">標記需複習</button>` : ""}
+                      placeholder="記錄你的獨立解題心得或隔日重寫日期..." value="${(p.userNote || "").replace(/"/g, "&quot;")}" />
+                    <a href="${url}" target="_blank" class="btn btn-sm btn-amber">開啟 LeetCode #${p.id}</a>
                     ${p.status !== "conquered"
-                      ? `<button class="btn btn-sm btn-ac st-btn" data-id="${p.id}" data-st="conquered">標記已通過</button>`
-                      : `<button class="btn btn-sm st-btn" data-id="${p.id}" data-st="attempted">還原待攻略</button>`}
+                      ? `<button class="btn btn-sm btn-ac st-btn" data-id="${p.id}" data-st="conquered">標記已獨立AC</button>`
+                      : `<button class="btn btn-sm st-btn" data-id="${p.id}" data-st="review">改為需複習</button>`}
                   </div>
                 </div>
               </td>
@@ -1070,71 +1126,9 @@
         });
       }
 
-      function renderRoadmap() {
-        const st = AlgoStore.getState();
-        document.getElementById("week-tabs").innerHTML = DATA.studyPlan.map((w) => {
-          const done = w.days.filter((d) => st.completedDays[d.day]).length;
-          return `
-            <button class="btn ${w.week === activeWeek ? "btn-amber" : ""} wk-tab" data-wk="${w.week}">
-              Week ${w.week} (${done}/7)
-            </button>
-          `;
-        }).join("");
-
-        document.querySelectorAll(".wk-tab").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeWeek = Number(b.dataset.wk);
-            renderRoadmap();
-          });
-        });
-
-        const wObj = DATA.studyPlan.find((x) => x.week === activeWeek) || DATA.studyPlan[0];
-        document.getElementById("week-schedule-box").innerHTML = `
-          <div class="surface-head">
-            <div>
-              <h3>${wObj.theme}</h3>
-              <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${wObj.goal}</p>
-            </div>
-          </div>
-          <div>
-            ${wObj.days.map((d) => {
-              const isDone = !!st.completedDays[d.day];
-              const target = findProb(d.problemId);
-              const link = target ? `https://leetcode.com/problems/${target.slug}/` : "https://leetcode.com/problemset/";
-              return `
-                <div class="schedule-row ${isDone ? "done" : ""}">
-                  <button class="check-sq" data-day="${d.day}">${isDone ? "✓" : ""}</button>
-                  <div class="mono" style="font-size:12.5px;color:var(--lc-amber);padding-top:2px;">Day ${String(d.day).padStart(2, "0")}</div>
-                  <div>
-                    <div style="font-weight:600;font-size:14.5px;">${d.title}</div>
-                    ${target ? `
-                      <div class="day-prob-brief">
-                        <strong style="color:var(--text-primary);">#${target.id} ${target.titleZh} (${target.title})：</strong>${target.statement}
-                      </div>
-                    ` : ""}
-                    <div class="phase-list">
-                      <div class="phase-cell"><strong style="color:var(--text-primary);">00–10m 熱身</strong><br>${d.warmup}</div>
-                      <div class="phase-cell"><strong style="color:var(--lc-amber);">10–45m 實戰</strong><br>${d.mainTask}</div>
-                      <div class="phase-cell"><strong style="color:var(--lc-ac);">45–60m 復盤</strong><br>${d.review}</div>
-                    </div>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:6px;">
-                    ${target ? `<button type="button" class="btn btn-sm" onclick="openProblemSpec(${target.id})">看題意與範例</button>` : ""}
-                    <a href="${link}" target="_blank" class="btn btn-sm btn-amber" style="justify-content:center;">開 LeetCode</a>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-
-        document.querySelectorAll(".check-sq").forEach((btn) => {
-          btn.addEventListener("click", () => AlgoStore.toggleDay(btn.dataset.day));
-        });
-      }
-
       const TEMPLATE_FILES = {
         "tpl-uthash": "uthash_map.c",
+        "tpl-bs": "binary_search_lower_bound.c",
         "tpl-bit": "fenwick_tree.c",
         "tpl-cycle": "cycle_decomposition.c",
         "tpl-defense": "pre_submit_guards.c"
@@ -1171,18 +1165,28 @@
       function renderMetrics() {
         const st = AlgoStore.getState();
         const lv = AlgoStore.getLevelInfo();
+        const elo = AlgoStore.getEstimatedElo();
         const probs = AlgoStore.getProblems();
+
         const baseAttempted = new Set(DATA.problems.filter((p) => p.status === "attempted").map((p) => p.id));
-        const newlySolved = probs.filter((p) => baseAttempted.has(p.id) && p.status === "conquered").length
-          + (st.customProblems || []).filter((p) => p.status === "conquered").length;
+        const newlySolved = probs.filter((p) => baseAttempted.has(p.id) && p.status === "conquered").length;
         const rem = probs.filter((p) => p.status === "attempted").length;
-        const doneDays = Object.values(st.completedDays || {}).filter(Boolean).length;
+        const fDays = Object.values(st.foundationDays || {}).filter(Boolean).length;
 
         document.getElementById("hdr-level").textContent = `Lv.${lv.level}`;
+        document.getElementById("nav-elo-tag").textContent = elo.elo;
+        document.getElementById("ov-elo-num").textContent = elo.elo;
+        document.getElementById("ov-elo-tier").textContent = elo.tierLabel;
+
+        const scalePct = Math.max(2, Math.min(100, Math.round(((elo.elo - 1200) / (2100 - 1200)) * 100)));
+        document.getElementById("ov-elo-bar").style.width = `${scalePct}%`;
+        document.getElementById("ov-gap-fw").textContent = elo.gapToFirmware > 0 ? `還差 ${elo.gapToFirmware} 分` : "已達標！";
+        document.getElementById("ov-gap-gg").textContent = elo.gapToGoogle > 0 ? `還差 ${elo.gapToGoogle} 分` : "已達標！";
+        document.getElementById("ov-calib-stat").textContent = `${elo.testedCount}/${elo.totalBench} 題 · 打底 ${fDays}/28 天`;
+
         document.getElementById("ov-solved").textContent = DATA.profile.totalSolved + newlySolved;
         document.getElementById("ov-attempting").textContent = rem;
-        document.getElementById("nav-rem-count").textContent = rem;
-        document.getElementById("ov-days").textContent = `${doneDays}/28`;
+        document.getElementById("nav-rem-count").textContent = probs.length;
         document.getElementById("ov-streak").textContent = `${st.streak || 1}d`;
 
         document.getElementById("logs-list").innerHTML = (st.studyLogs || []).slice(0, 10).map((l) => `
@@ -1196,7 +1200,7 @@
         `).join("");
       }
 
-      ["prob-search", "prob-status-filter", "prob-week-filter", "prob-err-filter"].forEach((id) => {
+      ["prob-search", "prob-group-filter", "prob-status-filter"].forEach((id) => {
         document.getElementById(id).addEventListener("input", renderProblems);
         document.getElementById(id).addEventListener("change", renderProblems);
       });
@@ -1214,7 +1218,7 @@
           statement: document.getElementById("m-stmt").value.trim(),
           difficulty: document.getElementById("m-diff").value,
           status: document.getElementById("m-status").value,
-          lastResult: document.getElementById("m-err").value,
+          elo: Number(document.getElementById("m-elo").value) || 1450,
           category: document.getElementById("m-cat").value || "自主練習",
           rootCause: document.getElementById("m-cause").value,
           cTip: document.getElementById("m-tip").value
@@ -1223,7 +1227,7 @@
       });
 
       document.getElementById("log-session-btn").addEventListener("click", () => {
-        const note = prompt("輸入今日 60 分鐘練習重點：", "完成 60 分鐘限時解題與錯題復盤");
+        const note = prompt("輸入今日 60 分鐘無 AI 練習重點：", "完成母題階梯無 AI 獨立實作與盲寫復盤");
         if (note) AlgoStore.logStudySession(60, note);
       });
 
@@ -1231,15 +1235,11 @@
       let stageMins = 10;
       let secs = 600;
       let timerId = null;
-
-      function fmt(s) {
-        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-      }
+      function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
 
       document.querySelectorAll(".stage-seg").forEach((seg) => {
         seg.addEventListener("click", () => {
-          clearInterval(timerId);
-          timerId = null;
+          clearInterval(timerId); timerId = null;
           document.getElementById("timer-start-btn").textContent = "開始";
           document.querySelectorAll(".stage-seg").forEach((x) => x.classList.remove("active"));
           seg.classList.add("active");
@@ -1251,9 +1251,7 @@
 
       document.getElementById("timer-start-btn").addEventListener("click", (e) => {
         if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-          e.target.textContent = "繼續";
+          clearInterval(timerId); timerId = null; e.target.textContent = "繼續";
         } else {
           e.target.textContent = "暫停";
           timerId = setInterval(() => {
@@ -1261,9 +1259,7 @@
               secs--;
               document.getElementById("timer-display").textContent = fmt(secs);
             } else {
-              clearInterval(timerId);
-              timerId = null;
-              e.target.textContent = "開始";
+              clearInterval(timerId); timerId = null; e.target.textContent = "開始";
               AlgoStore.addXP(15);
             }
           }, 1000);
@@ -1271,15 +1267,14 @@
       });
 
       document.getElementById("timer-reset-btn").addEventListener("click", () => {
-        clearInterval(timerId);
-        timerId = null;
+        clearInterval(timerId); timerId = null;
         document.getElementById("timer-start-btn").textContent = "開始";
         secs = stageMins * 60;
         document.getElementById("timer-display").textContent = fmt(secs);
       });
 
       document.getElementById("timer-done-btn").addEventListener("click", () => {
-        AlgoStore.logStudySession(60, "完成每日 60 分鐘三段式配速訓練");
+        AlgoStore.logStudySession(60, "完成每日 60 分鐘三段式無 AI 配速訓練");
       });
 
       document.getElementById("export-btn").addEventListener("click", () => {
@@ -1312,8 +1307,9 @@
         renderMetrics();
         renderTopics();
         renderWeaknesses();
-        renderProblems();
+        renderAssessment();
         renderRoadmap();
+        renderProblems();
       }
       renderTemplates();
       renderAll();

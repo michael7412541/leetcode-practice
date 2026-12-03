@@ -1,5 +1,7 @@
-// Baseline dataset for LeetCode account: michael7412541
-// Includes complete Chinese problem statements, concrete I/O examples, constraints, root causes & C strategies
+// Complete dataset for michael7412541:
+// 1) Calibrated No-AI Skill Assessment (10 classic benchmark problems, 1200 -> 1660 Elo)
+// 2) Plan A: 28-Day Foundation Mother-Problem Ladder (anti-AI 3-stage progressive hints, 1200 -> 1650 Elo)
+// 3) Plan B: 28-Day Unsolved Attempted Bosses Plan (20 real unsolved problems + 4 review problems)
 window.LEETCODE_INITIAL_DATA = {
   profile: {
     username: "michael7412541",
@@ -17,92 +19,578 @@ window.LEETCODE_INITIAL_DATA = {
     attemptingCount: 20,
     totalSubmissions: 1276,
     acceptanceRate: 44.2,
-    activeDaysPastYear: 180,
-    submissionsPastYear: 843,
-    maxStreak: 12,
+    honestBaselineElo: 1420,
     primaryLanguage: "C (100%)",
-    syncedAt: "2026-11-28"
+    syncedAt: "2026-12-04"
   },
+
+  // 10 Benchmark Problems for No-AI Real Skill Calibration (spanning 1200 -> 1660 Elo)
+  assessmentIds: [121, 206, 20, 209, 153, 200, 198, 560, 739, 207],
 
   topicSkills: {
     fundamental: [
-      { name: "Array 陣列", count: 197, target: 220, tag: "主力強項" },
+      { name: "Array 陣列", count: 197, target: 220, tag: "獨立實戰打底" },
       { name: "String 字串", count: 65, target: 80, tag: "注意結尾與越界" },
       { name: "Sorting 排序", count: 42, target: 55, tag: "注意比較器溢位" },
-      { name: "Stack 堆疊", count: 40, target: 50, tag: "穩定" },
-      { name: "Two Pointers 雙指標", count: 38, target: 55, tag: "注意短路邊界" },
-      { name: "Linked List 鏈結串列", count: 35, target: 45, tag: "搭配查表刪除" },
-      { name: "Matrix 矩陣", count: 32, target: 40, tag: "穩定" },
+      { name: "Stack 堆疊", count: 40, target: 50, tag: "手刻陣列 Stack" },
+      { name: "Two Pointers 雙指標", count: 38, target: 55, tag: "打底首選核心" },
+      { name: "Linked List 鏈結串列", count: 35, target: 45, tag: "軟韌面試必考" },
+      { name: "Matrix 矩陣", count: 32, target: 40, tag: "搭配網格 DFS" },
       { name: "Simulation 模擬", count: 14, target: 25, tag: "待補強" }
     ],
     intermediate: [
-      { name: "DFS 深度優先搜尋", count: 67, target: 80, tag: "主力強項" },
+      { name: "DFS 深度優先搜尋", count: 67, target: 80, tag: "需盲寫網格母題" },
       { name: "Tree / Binary Tree 樹", count: 55, target: 70, tag: "注意編號溢位" },
-      { name: "Hash Table 雜湊表", count: 55, target: 85, tag: "需熟練 uthash" },
-      { name: "BFS 廣度優先搜尋", count: 50, target: 65, tag: "穩定" },
+      { name: "Hash Table 雜湊表", count: 55, target: 85, tag: "必練 uthash" },
+      { name: "BFS 廣度優先搜尋", count: 50, target: 65, tag: "手刻環狀佇列" },
       { name: "Math / Modulo 同餘數學", count: 47, target: 65, tag: "負數取模易錯" },
-      { name: "Binary Search 二分搜尋", count: 39, target: 60, tag: "補強二分答案" },
+      { name: "Binary Search 二分搜尋", count: 39, target: 60, tag: "必練二分答案" },
       { name: "Greedy 貪婪法", count: 27, target: 45, tag: "需驗證反例" }
     ],
     advanced: [
-      { name: "Dynamic Programming 動態規劃", count: 58, target: 80, tag: "注意 0 元素邊界" },
+      { name: "Dynamic Programming 動態規劃", count: 58, target: 80, tag: "先熟練一維母題" },
       { name: "Union-Find 並查集", count: 15, target: 25, tag: "穩定" },
-      { name: "Monotonic Stack 單調堆疊", count: 14, target: 25, tag: "穩定" },
+      { name: "Monotonic Stack 單調堆疊", count: 14, target: 25, tag: "練熟 #739 母題" },
       { name: "Backtracking 回溯法", count: 13, target: 25, tag: "可加強" },
       { name: "Divide and Conquer 分治", count: 12, target: 20, tag: "可加強" },
-      { name: "Monotonic Queue 單調佇列", count: 4, target: 15, tag: "題量偏少" },
-      { name: "Topological Sort 拓撲排序", count: 4, target: 12, tag: "題量偏少" },
-      { name: "Shortest Path 最短路徑", count: 3, target: 15, tag: "核心弱點" },
-      { name: "Fenwick / Segment Tree 樹狀陣列", count: 0, target: 10, tag: "急需建立模板" }
+      { name: "Monotonic Queue 單調佇列", count: 4, target: 15, tag: "進階階段再碰" },
+      { name: "Topological Sort 拓撲排序", count: 4, target: 12, tag: "練熟 #207 母題" },
+      { name: "Shortest Path 最短路徑", count: 3, target: 15, tag: "第二個月補強" },
+      { name: "Fenwick / Segment Tree 樹狀陣列", count: 0, target: 10, tag: "進階階段再碰" }
     ]
   },
 
   weaknesses: [
     {
+      id: "w0",
+      title: "0. 「查 AI 看懂解答 ≠ 獨立推導」造成的母題斷層（目前最優先課題）",
+      severity: "critical",
+      problemIds: [209, 560, 875, 200, 198],
+      summary: "過去卡關時直接看 AI 給出的完整程式碼，跳過了「從題目關鍵字聯想到演算法模型」的推導過程，導致帳面雖有 374 題，遇到 1400–1600 分題目仍容易大腦空白；直接硬寫 1800+ 舊錯題更會寸步難行。",
+      prescription: "暫緩高難度舊錯題！改走「階梯打底課表」，對每道經典母題嚴格執行：前 15 分鐘純自己想 → 卡住只點開第 1 層方向提示 → 若看過第 3 層細節，隔天必須關掉提示白紙重寫一次。"
+    },
+    {
       id: "w1",
       title: "1. 純 C 缺內建容器導致退化 O(N²) 超時 (TLE)",
       severity: "critical",
-      problemIds: [307, 2333, 3217, 3756, 220],
-      summary: "遇到需要動態區間加總（如 #307 單點更新區間和）、大值域快速查找（如 #3217 刪除鏈結串列節點、#220 鄰近值判斷）或 10^9 次操作（#2333 最小差值平方和）時，因 C 無 STL 容器而改寫雙層迴圈硬掃導致 TLE。",
-      prescription: "熟練 LeetCode C 內建的 <uthash.h> 雜湊表、背熟 15 行 Fenwick Tree（樹狀陣列），並養成看到 K <= 10^9 就改用「值域開桶整批轉移」的習慣。"
+      problemIds: [3217, 560, 307, 2333, 220],
+      summary: "遇到需要快速查找（如 #3217 刪除串列節點、#560 前綴和查表）或動態區間和（#307）時，因 C 無 STL 容器而改寫雙層迴圈硬掃導致 TLE。",
+      prescription: "先在 #560 母題練熟 LeetCode C 內建的 <uthash.h> 與值域 <= 10^5 靜態布林查表，打穩後再進攻樹狀陣列。"
     },
     {
       id: "w2",
       title: "2. 靜態陣列開太小與雙指標越界讀取 (RE / ASan)",
       severity: "high",
-      problemIds: [3718, 443, 1573],
-      summary: "宣告靜態陣列時未對齊題目最大上界（如 #3718 宣告 int hash[100] 卻存取索引 100 越界），或在雙指標掃描字串時（#443 字串壓縮）先讀取 s[i+1] 才判斷 i+1 < n 觸發 AddressSanitizer 記憶體越界。",
-      prescription: "看清 Constraints 最大值 M 後一律宣告 arr[M + 5]；所有陣列存取務必將 i + 1 < n 寫在 && 最左邊利用短路求值保護。"
+      problemIds: [3718, 443, 3],
+      summary: "宣告靜態陣列未加緩衝（如 #3718 宣告 int hash[100] 存取索引 100 越界），或雙指標掃描時（#443 字串壓縮）先讀取 s[i+1] 才判斷 i+1 < n 觸發記憶體越界。",
+      prescription: "看清 Constraints 最大值 M 後一律宣告 arr[M + 5]；所有陣列存取務必將 i + 1 < n 寫在 && 最左邊。"
     },
     {
       id: "w3",
       title: "3. 整數溢位與極端邊界測資漏判（0、負數、INT_MIN）",
       severity: "high",
-      problemIds: [862, 662, 494, 29, 1573],
-      summary: "前綴和未用 long long（#862）、完全二元樹節點編號 2*i 在深樹溢位（#662）、背包 DP 漏算數字 0 會使方案翻倍（#494）、全 '0' 字串漏特判（#1573），以及兩數相除時 INT_MIN 轉正溢位（#29）。",
-      prescription: "累加與乘法取模一律轉 long long；按 Submit 前強制手測 4 組極端輸入：全 0、含負數/INT_MIN、單一元素、最大 N。"
+      problemIds: [494, 1573, 662, 29],
+      summary: "背包 DP 漏算數字 0 會使方案翻倍（#494）、全 '0' 字串漏特判（#1573）、樹編號溢位（#662）以及 INT_MIN 轉正溢位（#29）。",
+      prescription: "累加與乘法取模一律轉 long long；送出前強制手測 4 組極端輸入：全 0、含負數、單元素、最大 N。"
     },
     {
       id: "w4",
-      title: "4. 前綴狀態雜湊映射 ＆ 排序置換環分解不熟",
+      title: "4. 前綴狀態映射 ＆ 結構體排序不熟",
       severity: "medium",
-      problemIds: [525, 1477, 1497, 3551],
-      summary: "子陣列條件題未轉為「前綴和首次出現位置」（#525 0與1等量最長子陣列）、C 語言負數取模未轉正餘數（#1497 陣列配對整除 k），以及求最少交換次數排序時（#3551）誤用貪心選擇而非找置換環。",
-      prescription: "建立「前綴狀態查表」反射動作；負數模運算固定寫 ((x % k) + k) % k；求最少交換次數一律用 qsort 結構體 + Visited 找置換環。"
-    },
-    {
-      id: "w5",
-      title: "5. 位元運算無號轉型與字典序第 K 小組合計數",
-      severity: "medium",
-      problemIds: [201, 137, 3518, 5],
-      summary: "對區間 Bitwise AND 共同前綴性質不熟（#201）、C 有號整數左移第 31 位元觸發 UB（#137），以及求字典序第 K 小迴文排列時（#3518）誤用字元位移輪轉而非多項式排列組合計數。",
-      prescription: "位元位移永遠使用無號數 1U << b；掌握區間 AND 消去最低位 1 技巧，以及第 K 小構造題的逐位試填計數框架。"
+      problemIds: [525, 974, 1497, 3551],
+      summary: "子陣列題未轉為前綴和查表（#525）、C 負數取模未轉正餘數（#974 / #1497），以及自訂排序比較器與置換環不熟（#3551）。",
+      prescription: "順著階梯課表 Week 2：先做 #303 → #560 → #525 → #974 → #1497，一階一階把前綴和家族徹底打通。"
     }
   ],
 
   problems: [
+    // ================= CLASSIC FOUNDATION MOTHER-PROBLEMS (打底母題庫) =================
+    {
+      id: 121,
+      group: "foundation",
+      elo: 1200,
+      title: "Best Time to Buy and Sell Stock",
+      titleZh: "買賣股票的最佳時機（單次交易母題）",
+      slug: "best-time-to-buy-and-sell-stock",
+      difficulty: "Easy",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 1,
+      category: "一維歷史最小值維護",
+      statement: "給定陣列 prices，prices[i] 代表第 i 天的股價。你只能選擇「某一天買入」並在「未來的某一天賣出」最多交易一次，請回傳能獲得的最大利潤；若無法獲利則回傳 0。",
+      example: "輸入：prices = [7, 1, 5, 3, 6, 4]  →  輸出：5（第 2 天價格 1 買入、第 5 天價格 6 賣出，獲利 6 - 1 = 5）",
+      constraints: "1 <= prices.length <= 10^5，0 <= prices[i] <= 10^4",
+      hints: [
+        "【提示 1：演算法方向】如果今天（第 i 天）要賣出股票，你希望是在過去哪一天買入的？不需要雙層迴圈！",
+        "【提示 2：推導步驟】從左到右掃描陣列，用一個變數 minPrice 隨時記錄「到目前為止看過的最低股價」，每天計算 prices[i] - minPrice 更新最大利潤 maxProfit。",
+        "【提示 3：純 C 寫法】初始化 int minPrice = prices[0], maxProfit = 0; 單層迴圈 O(N) 跑完即可，注意若 prices[i] < minPrice 就更新 minPrice。"
+      ],
+      rootCause: "打底定位第 1 題：檢驗能否不靠雙層迴圈 O(N²)，直接用單變數維護左前綴最優狀態（這正是後續 #1477 雙區間題的最小核心原型！）。",
+      cTip: "維護 `minPrice` 與 `maxProfit`，單趟迴圈 O(N) 時間、O(1) 空間完成。"
+    },
+    {
+      id: 283,
+      group: "foundation",
+      elo: 1210,
+      title: "Move Zeroes",
+      titleZh: "移動零（快慢雙指標原地覆寫母題）",
+      slug: "move-zeroes",
+      difficulty: "Easy",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 1,
+      category: "快慢雙指標 (In-place)",
+      statement: "給定一個整數陣列 nums，請在「不複製新陣列（原地 in-place）」的前提下，將所有 0 移到陣列最後面，同時保持所有非零元素的原本相對順序。",
+      example: "輸入：nums = [0, 1, 0, 3, 12]  →  原地修改為：[1, 3, 12, 0, 0]",
+      constraints: "1 <= nums.length <= 10^4，-2^31 <= nums[i] <= 2^31 - 1",
+      hints: [
+        "【提示 1：演算法方向】想像你有兩個指標：一個負責往前找非零數字（read），另一個指向下一個該填入非零數字的空位（write）。",
+        "【提示 2：推導步驟】read 從 0 掃到 n-1：只要 nums[read] != 0，就把它寫入 nums[write] 並將 write++；全部掃完後，把 write 到 n-1 剩下的位置全部補 0（或在掃描時直接交換）。",
+        "【提示 3：純 C 寫法】`int write = 0; for (int read = 0; read < numsSize; read++) if (nums[read] != 0) nums[write++] = nums[read]; while (write < numsSize) nums[write++] = 0;`"
+      ],
+      rootCause: "所有陣列原地修改（如 #26 去重、#27 移除元素、#443 字串壓縮）的祖師爺母題。",
+      cTip: "牢記 `write` 永遠代表「已處理好的合法區間長度」，最後補零最直覺不易錯。"
+    },
+    {
+      id: 206,
+      group: "foundation",
+      elo: 1230,
+      title: "Reverse Linked List",
+      titleZh: "反轉單向鏈結串列（C 三指標母題）",
+      slug: "reverse-linked-list",
+      difficulty: "Easy",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "C 指標操作基本功",
+      statement: "給定單向鏈結串列的頭節點 head，請將整條串列原地反轉，並回傳反轉後的新頭節點。",
+      example: "輸入：head = [1 -> 2 -> 3 -> 4 -> 5]  →  輸出：[5 -> 4 -> 3 -> 2 -> 1]",
+      constraints: "節點數範圍 [0, 5000]（注意空串列 head == NULL 的邊界！）",
+      hints: [
+        "【提示 1：演算法方向】把 cur->next 改指向前一個節點 prev 之前，誰會斷掉找不到？先把下一個節點存起來！",
+        "【提示 2：推導步驟】準備三個指標 `prev = NULL`, `cur = head`。當 `cur != NULL` 時：1) `next = cur->next`；2) `cur->next = prev`；3) `prev = cur`；4) `cur = next`。最後回傳誰？回傳 `prev`！",
+        "【提示 3：純 C 寫法】不需額外特判空串列，當 head 為 NULL 時迴圈不執行直接 return prev (即 NULL)，4 行迴圈一氣呵成。"
+      ],
+      rootCause: "台灣軟韌／IC 廠白板題出場率第 1 名！必須練到閉著眼睛 2 分鐘內零塗改寫完。",
+      cTip: "口訣：存下家 (`next = cur->next`) → 轉頭指上家 (`cur->next = prev`) → 兩人齊步走 (`prev = cur; cur = next`)。"
+    },
+    {
+      id: 20,
+      group: "foundation",
+      elo: 1260,
+      title: "Valid Parentheses",
+      titleZh: "有效的括號（純 C 手刻陣列 Stack 母題）",
+      slug: "valid-parentheses",
+      difficulty: "Easy",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "陣列模擬 Stack",
+      statement: "給定只包含 '('、')'、'{'、'}'、'['、']' 的字串 s，判斷括號是否有效配對且順序正確。",
+      example: "輸入：s = \"([{}])\"  →  輸出：true；輸入：s = \"(]\" 或 s = \"]\"  →  輸出：false",
+      constraints: "1 <= s.length <= 10^4",
+      hints: [
+        "【提示 1：演算法方向】最近打開的左括號必須最先被關閉（後進先出 LIFO），在 C 語言怎麼用 1 個陣列 + 1 個整數 `top` 做出 Stack？",
+        "【提示 2：推導步驟】遇到左括號推入 stack[top++]；遇到右括號先檢查 `top == 0`（空堆疊直接回傳 false！），再檢查 `stack[--top]` 是否對應。全部跑完還要檢查什麼？`top == 0`！",
+        "【提示 3：純 C 寫法】開 `char stack[10005]; int top = 0;`，特別小心全左括號 `\"(((\"`（跑完 top != 0）與全右括號 `\")\"`（top == 0 時不能讀 stack[-1]）兩種邊界！"
+      ],
+      rootCause: "純 C 沒有 std::stack，所有單調堆疊題（如 #739）都建立在這套 `stack[top++]` / `stack[--top]` 手感上。",
+      cTip: "彈出前必檢查 `if (top == 0) return false;`，迴圈結束必回傳 `return top == 0;`。"
+    },
+    {
+      id: 167,
+      group: "foundation",
+      elo: 1280,
+      title: "Two Sum II - Input Array Is Sorted",
+      titleZh: "兩數之和 II — 輸入為已排序陣列（相向雙指標母題）",
+      slug: "two-sum-ii-input-array-is-sorted",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 1,
+      category: "左右夾擠雙指標",
+      statement: "給定一個「已由小到大排好序」的整數陣列 numbers 與目標值 target，請在只用 O(1) 額外空間的前提下，找出相加等於 target 的兩個數，並回傳它們「從 1 開始計算 (1-indexed)」的兩個位置。",
+      example: "輸入：numbers = [2, 7, 11, 15], target = 9  →  輸出：[1, 2]（2 + 7 = 9）",
+      constraints: "2 <= numbers.length <= 3 * 10^4，-1000 <= numbers[i] <= 1000，保證恰有一組解",
+      hints: [
+        "【提示 1：演算法方向】陣列已經排好序了！如果拿最左邊最小的數 + 最右邊最大的數，總和太大該動誰？總和太小該動誰？",
+        "【提示 2：推導步驟】設 `L = 0, R = n - 1`；當 `L < R` 時算 `sum = numbers[L] + numbers[R]`：若 `sum > target` 則 `R--`；若 `sum < target` 則 `L++`；相等則回傳 `{L + 1, R + 1}`。",
+        "【提示 3：純 C 寫法】記得 LeetCode C 回傳陣列需 `int* ans = malloc(2 * sizeof(int)); *returnSize = 2; ans[0] = L + 1; ans[1] = R + 1; return ans;`"
+      ],
+      rootCause: "相向雙指標（3Sum、盛最多水的容器 #11）的基礎原型，訓練利用單調性每次排除一整排不可能組合的直覺。",
+      cTip: "C 語言回傳動態陣列別忘了設 `*returnSize = 2;`！"
+    },
+    {
+      id: 303,
+      group: "foundation",
+      elo: 1240,
+      title: "Range Sum Query - Immutable",
+      titleZh: "靜態區間和查詢（一維前綴和入門母題）",
+      slug: "range-sum-query-immutable",
+      difficulty: "Easy",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "一維前綴和 (Prefix Sum)",
+      statement: "給定一個不會修改的整數陣列 nums，請設計資料結構支援高達 10^4 次的 sumRange(left, right) 查詢，每次在 O(1) 時間內回傳閉區間 nums[left..right] 的總和。",
+      example: "輸入：nums = [-2, 0, 3, -5, 2, -1]  →  sumRange(0, 2) 回傳 1；sumRange(2, 5) 回傳 -1",
+      constraints: "1 <= nums.length <= 10^4，最多查詢 10^4 次",
+      hints: [
+        "【提示 1：演算法方向】如果預先算好「前 i 個數字的總和」，怎麼用一次減法算出第 left 到第 right 個數字的和？",
+        "【提示 2：推導步驟】開長度 `n + 1` 的前綴陣列 `pref`（設 `pref[0] = 0`，`pref[i + 1] = pref[i] + nums[i]`），這樣查詢 `[left, right]` 就永遠是 `pref[right + 1] - pref[left]`，完全不用特判 `left == 0`！",
+        "【提示 3：純 C 寫法】養成 `pref` 長度開 `n + 1`、`pref[0] = 0` 的習慣，能幫你避開 90% 前綴和題目的 `left - 1 < 0` 越界錯誤！"
+      ],
+      rootCause: "前綴和家族（#560、#525、#974、#1477、#862）的地基：必須把 `pref[R+1] - pref[L]` 練成反射動作。",
+      cTip: "永遠使用 `n + 1` 長度且 `pref[0] = 0` 的 1-indexed 前綴和陣列！"
+    },
+    {
+      id: 704,
+      group: "foundation",
+      elo: 1250,
+      title: "Binary Search & First/Last Position (#34)",
+      titleZh: "標準二分搜尋與左右邊界查找",
+      slug: "find-first-and-last-position-of-element-in-sorted-array",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "二分搜尋邊界模板",
+      statement: "給定已排序（可能含重複數字）的整數陣列 nums 與目標值 target，請在 O(log N) 時間內找出 target 在陣列中的「第一個出現位置」與「最後一個出現位置」；若不存在則回傳 [-1, -1]。",
+      example: "輸入：nums = [5, 7, 7, 8, 8, 10], target = 8  →  輸出：[3, 4]",
+      constraints: "0 <= nums.length <= 10^5（注意空陣列 n == 0！）",
+      hints: [
+        "【提示 1：演算法方向】寫一個萬用函式 `lowerBound(nums, n, x)`：找出「第一個 >= x 的索引」，那要怎麼同時求出 target 的起點與終點？",
+        "【提示 2：推導步驟】target 的起點就是 `L = lowerBound(nums, n, target)`；若 `L == n || nums[L] != target` 代表沒找到回傳 `[-1, -1]`；否則終點就是「第一個 >= target + 1 的位置再減 1」，即 `R = lowerBound(nums, n, target + 1) - 1`！",
+        "【提示 3：純 C 寫法】閉區間寫法：`int l = 0, r = n - 1; while (l <= r) { int m = l + (r - l) / 2; if (nums[m] >= x) r = m - 1; else l = m + 1; } return l;` —— 只背這一種寫法，一輩子不會死迴圈！"
+      ],
+      rootCause: "二分搜最怕每次臨時湊 `l < r` 或 `l <= r` 導致無窮迴圈，固定一套閉區間 `lowerBound` 即可通殺所有二分題。",
+      cTip: "只記一套閉區間 `while (l <= r)` 找第一個滿足條件的 `l`，絕不混用多種邊界！"
+    },
+    {
+      id: 209,
+      group: "foundation",
+      elo: 1380,
+      title: "Minimum Size Subarray Sum",
+      titleZh: "總和 >= Target 的最短連續子陣列（滑動視窗母題）",
+      slug: "minimum-size-subarray-sum",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 1,
+      category: "同向雙指標滑動視窗",
+      statement: "給定一個「全部皆為正整數」的陣列 nums 與正整數 target，請找出元素總和「大於等於 target」的最短連續子陣列長度；若整個陣列加起來都不到 target 則回傳 0。",
+      example: "輸入：target = 7, nums = [2, 3, 1, 2, 4, 3]  →  輸出：2（子陣列 [4, 3] 長度為 2 最短）",
+      constraints: "1 <= nums.length <= 10^5，1 <= nums[i] <= 10^4，1 <= target <= 10^9",
+      hints: [
+        "【提示 1：演算法方向】因為所有數字都是正數，視窗右邊界 R 往右擴時總和一定變大；一旦總和 >= target，接下來該移動哪一邊來嘗試縮短長度？",
+        "【提示 2：推導步驟】外層 `for (int R = 0; R < n; R++)` 把 `nums[R]` 加進 `sum`；內層用 `while (sum >= target)`（注意是 while 不是 if！）更新最短長度 `R - L + 1`，並把 `nums[L++]` 扣掉縮左界。",
+        "【提示 3：純 C 寫法】初始化 `int ans = n + 1;` 最後判斷 `return ans > n ? 0 : ans;`。想一想：這題學會後，跟舊錯題 #1477 是不是只差多記一個左邊歷史最短陣列！"
+      ],
+      rootCause: "滑動視窗最核心母題（攻克 #1477 前必備階梯），檢驗 `for R` 搭 `while L` 的 O(N) 模板。",
+      cTip: "所有同向滑動視窗都是固定結構：外層 `R` 每次右移一格納入元素，內層 `while` 持續移動 `L` 直到條件不再滿足（或維持合法）。"
+    },
+    {
+      id: 3,
+      group: "foundation",
+      elo: 1400,
+      title: "Longest Substring Without Repeating Characters",
+      titleZh: "無重複字元的最長子字串（視窗 + 計數表母題）",
+      slug: "longest-substring-without-repeating-characters",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 1,
+      category: "滑動視窗 + ASCII 頻率表",
+      statement: "給定一個字串 s（可包含英文字母、數字、符號與空白），請找出其中「不含任何重複字元」的最長連續子字串長度。",
+      example: "輸入：s = \"abcabcbb\"  →  輸出：3（\"abc\" 長度 3）；輸入：s = \"pwwkew\"  →  輸出：3（\"wke\" 長度 3）",
+      constraints: "0 <= s.length <= 5 * 10^4，由標準 ASCII 字元組成",
+      hints: [
+        "【提示 1：演算法方向】在 C 語言處理 ASCII 字元完全不用雜湊表，開一個多大的 int 陣列就能當 O(1) 字典？",
+        "【提示 2：推導步驟】開 `int cnt[128] = {0};`！右指標 R 加入字元 `c = (unsigned char)s[R]` 讓 `cnt[c]++`；只要 `cnt[c] > 1`（代表剛剛造成重複了），就持續把 `cnt[(unsigned char)s[L++]]--` 直到 `cnt[c] == 1`，再更新最大長度 `R - L + 1`。",
+        "【提示 3：純 C 寫法】將 `char` 當陣列索引時轉成 `(unsigned char)` 是純 C 好習慣（防止擴展 ASCII 負數索引越界）。"
+      ],
+      rootCause: "把「求最短滑動視窗 (#209)」與「求最長滑動視窗 (#3)」兩套內層 while 條件對比練熟，視窗題就全通了。",
+      cTip: "求最長：內層 `while (視窗不合法) 縮左界`，出 while 後視窗保證合法，此時更新 `maxLen`！"
+    },
+    {
+      id: 153,
+      group: "foundation",
+      elo: 1440,
+      title: "Find Minimum in Rotated Sorted Array",
+      titleZh: "尋找旋轉排序陣列中的最小值（二段性二分母題）",
+      slug: "find-minimum-in-rotated-sorted-array",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "二段性二分搜尋",
+      statement: "原本遞增排序且無重複元素的陣列（如 [0,1,2,4,5,6,7]）經過若干次旋轉變成了兩段遞增（如 [4,5,6,7,0,1,2]）。請在 O(log N) 時間內找出陣列中的最小元素。",
+      example: "輸入：nums = [3, 4, 5, 1, 2]  →  輸出：1",
+      constraints: "1 <= nums.length <= 5000，元素互不相同",
+      hints: [
+        "【提示 1：演算法方向】拿中間值 `nums[mid]` 跟「陣列最後一個元素 `nums[n - 1]`」比大小，能立刻判斷 `mid` 落在左半高山區還是右半低谷區嗎？",
+        "【提示 2：推導步驟】右半低谷區（含最小值本身）的所有數字都 `<= nums[n - 1]`，左半高山區都 `> nums[n - 1]`！所以這題本質就是用二分搜尋找「第一個 <= nums[n - 1] 的位置」！",
+        "【提示 3：純 C 寫法】直接套同一套閉區間模板：`int last = nums[n - 1], l = 0, r = n - 1; while (l <= r) { int m = l + (r - l) / 2; if (nums[m] <= last) r = m - 1; else l = m + 1; } return nums[l];`"
+      ],
+      rootCause: "訓練「不是找特定數字，而是找某個布林性質從 false 變成 true 的分界點」——這是進階二分搜的核心靈魂。",
+      cTip: "比較基準選固定的 `nums[n - 1]` 最穩，連完全沒旋轉的遞增陣列也能一次算對！"
+    },
+    {
+      id: 875,
+      group: "foundation",
+      elo: 1520,
+      title: "Koko Eating Bananas",
+      titleZh: "愛吃香蕉的珂珂（對答案二分搜尋母題）",
+      slug: "koko-eating-bananas",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "對答案二分搜尋",
+      statement: "有 n 堆香蕉 piles[i]，警衛會在 h 小時後回來。珂珂決定每小時吃 k 根香蕉（若某堆不足 k 根則吃完該堆後該小時不再吃別堆）。請找出能讓她在 h 小時內吃完所有香蕉的「最小整數速度 k」。",
+      example: "輸入：piles = [3, 6, 7, 11], h = 8  →  輸出：4（速度 4 需耗時 1 + 2 + 2 + 3 = 8 小時剛好來得及）",
+      constraints: "1 <= piles.length <= 10^4，piles.length <= h <= 10^9，1 <= piles[i] <= 10^9",
+      hints: [
+        "【提示 1：演算法方向】速度 k 越快，總耗時越少（具單調性）！最小可能速度是 1，最大需要超過 `max(piles)` 嗎？不需要！所以直接對速度 `k` 在 `[1, maxPile]` 二分搜尋！",
+        "【提示 2：推導步驟】寫一個檢查函式 `canFinish(piles, n, h, speed)`：每堆耗時無條件進位公式為 `(piles[i] + speed - 1) / speed`，加總看是否 `<= h`。",
+        "【提示 3：純 C 寫法】大坑提醒：當 `speed = 1` 時，總耗時最高可達 `10^4 * 10^9 = 10^13`，超過 32-bit int！累加耗時變數 `hours` 務必宣告為 `long long`！"
+      ],
+      rootCause: "所有「求最小化最大值／最大化最小值」（包含舊錯題 #2333 另一種解法）的標準母題。",
+      cTip: "正整數無條件進位除法公式 `(a + b - 1) / b`（或 `(long long)` 防加法溢位）必背，別用 `ceil((double)a / b)` 避免浮點誤差！"
+    },
+    {
+      id: 102,
+      group: "foundation",
+      elo: 1360,
+      title: "Binary Tree Level Order Traversal",
+      titleZh: "二元樹的層序走訪（純 C 手刻陣列 Queue BFS 母題）",
+      slug: "binary-tree-level-order-traversal",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "樹與圖的 BFS 層序模板",
+      statement: "給定二元樹根節點 root，請依「由上而下、每層由左而右」的層序（Level Order）將節點值逐層分組回傳為二維陣列。",
+      example: "輸入：root = [3, 9, 20, null, null, 15, 7]  →  輸出：[[3], [9, 20], [15, 7]]",
+      constraints: "樹中節點數範圍 [0, 2000]",
+      hints: [
+        "【提示 1：演算法方向】在 C 語言寫 BFS 最簡單的方法：已知總節點數最多 2000，每個節點只會入隊一次，直接開 `struct TreeNode* q[2005]; int head = 0, tail = 0;` 就夠用了！",
+        "【提示 2：推導步驟】怎麼知道「這一層有幾個節點」？在每輪 `while (head < tail)` 一開始，先記錄 `int levelSize = tail - head;`，然後跑 `for (int i = 0; i < levelSize; i++)` 剛好把這一層全部彈完並把下一層推入 `q[tail++]`！",
+        "【提示 3：純 C 寫法】注意 LeetCode C 二維回傳需同時填寫 `*returnSize`（總層數）與 `(*returnColumnSizes)[level] = levelSize`；記得特判 `if (!root) { *returnSize = 0; return NULL; }`。"
+      ],
+      rootCause: "熟練 `head / tail` 陣列佇列與 `levelSize = tail - head` 分層法，所有 BFS 最短步數題與 #662 樹寬度題都能秒寫骨架。",
+      cTip: "節點上限已知時，線性陣列 `q[MAXN]` 配 `head`、`tail` 是 C 語言寫 BFS 最快最穩的寫法。"
+    },
+    {
+      id: 200,
+      group: "foundation",
+      elo: 1480,
+      title: "Number of Islands",
+      titleZh: "島嶼數量（2D 網格 DFS / BFS 連通塊母題）",
+      slug: "number-of-islands",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "2D 網格四方向 DFS",
+      statement: "給定一個由 '1'（陸地）與 '0'（水）組成的 m x n 二維字元網格 grid，上下左右相連的陸地視為同一座島嶼，請計算網格中共有幾座島嶼。",
+      example: "輸入：4x5 網格左上三塊相連 '1'、中間一塊 '1'、右下兩塊 '1'  →  輸出：3",
+      constraints: "1 <= m, n <= 300，grid[r][c] 為 '0' 或 '1'",
+      hints: [
+        "【提示 1：演算法方向】雙層迴圈掃過每一格：每當發現一塊還沒走過的陸地 `'1'`，島嶼數 `+1`，接著怎麼把跟它相連的整座島一次標記掉避免重複算？",
+        "【提示 2：推導步驟】寫一個遞迴函式 `dfs(grid, m, n, r, c)`：先檢查越界 `r < 0 || r >= m || c < 0 || c >= n` 或 `grid[r][c] != '1'` 則直接 `return`；否則把 `grid[r][c] = '0'`（沉島標記已走過！），再遞迴呼叫上下左右四格。",
+        "【提示 3：純 C 寫法】注意 LeetCode C 給的參數 `gridColSize` 是陣列指標，行數 `int m = gridSize, n = gridColSize[0];`！"
+      ],
+      rootCause: "Google 與外商最常考的矩陣圖論起手式，必須能在 10 分鐘內零失誤寫出邊界檢查與四方向陣列 `dr[4], dc[4]`。",
+      cTip: "進入 `dfs` 第一行立刻做越界與狀態判斷，第二行立刻改值標記 visited，絕不會無限遞迴 Stack Overflow！"
+    },
+    {
+      id: 994,
+      group: "foundation",
+      elo: 1510,
+      title: "Rotting Oranges",
+      titleZh: "腐爛的橘子（多源頭同步 BFS 最短時間母題）",
+      slug: "rotting-oranges",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 3,
+      category: "多源 BFS 最短擴散步數",
+      statement: "在 m x n 網格中，0 代表空格、1 代表新鮮橘子、2 代表腐爛橘子。每經過 1 分鐘，所有腐爛橘子上下左右相鄰的新鮮橘子都會腐爛。求最少幾分鐘後網格內不再有新鮮橘子；若永遠有橘子不會腐爛則回傳 -1。",
+      example: "輸入：grid = [[2,1,1],[1,1,0],[0,1,1]]  →  輸出：4",
+      constraints: "1 <= m, n <= 10",
+      hints: [
+        "【提示 1：演算法方向】一開始可能同時有「好幾顆」爛橘子一起往外擴散！這不能用 DFS，要用 BFS：怎麼讓多個起點同時在第 0 分鐘出發？",
+        "【提示 2：推導步驟】一開始掃全圖：把「所有初始值為 2 的座標」全部一起塞進 Queue，同時統計新鮮橘子總數 `fresh`（若一開始 `fresh == 0` 直接回傳 `0`！）。之後每跑完一層 `levelSize` 代表過了 1 分鐘。",
+        "【提示 3：純 C 寫法】把鄰居推入 Queue 的當下就要立刻把 `grid[nr][nc] = 2` 並 `fresh--`（絕不能等彈出時才改，否則同一顆橘子會被重複塞進 Queue 好幾次！）。"
+      ],
+      rootCause: "單源與多源 BFS 的標準分水嶺，牢記「入隊即標記 visited」與特判初始 `fresh == 0`。",
+      cTip: "BFS 鐵律：推入 `q[tail++]` 的同一瞬間修改狀態標記，防止重複入隊爆記憶體！"
+    },
+    {
+      id: 560,
+      group: "foundation",
+      elo: 1560,
+      title: "Subarray Sum Equals K",
+      titleZh: "和為 K 的連續子陣列個數（前綴和 + uthash 必修母題）",
+      slug: "subarray-sum-equals-k",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "前綴和 + uthash 計數表",
+      statement: "給定一個「可能包含負數與 0」的整數陣列 nums 與整數 k，請統計陣列中共有多少個「元素總和恰好等於 k」的連續子陣列。",
+      example: "輸入：nums = [1, 1, 1], k = 2  →  輸出：2（前兩個 [1,1] 與後兩個 [1,1]）；輸入：nums = [1, -1, 0], k = 0  →  輸出：3",
+      constraints: "1 <= nums.length <= 2 * 10^4，-1000 <= nums[i] <= 1000，-10^7 <= k <= 10^7",
+      hints: [
+        "【提示 1：演算法方向】因為有負數和 0，不能用滑動視窗！若目前累加到位置 i 的前綴和為 `sum`，我們想找過去有幾個位置 j 滿足 `sum - pref[j] == k`，移項後代表要在雜湊表查哪個數字出現過幾次？",
+        "【提示 2：推導步驟】代表要查 `sum - k` 過去出現過幾次！步驟：1) 先在雜湊表存入 `{key: 0, count: 1}`（代表空前綴）；2) 每走到 i 更新 `sum += nums[i]`，先查 `sum - k` 的次數加進 `ans`，再把 `sum` 的出現次數 `+1`（先查再存才不會在 k=0 時把自己算進去！）。",
+        "【提示 3：純 C 寫法】直接打開本工作台「C 模板庫」複製 `uthash_map.c` 結構練習一次！練熟這題後，#525、#974、#1497 全都是同一套邏輯！"
+      ],
+      rootCause: "這題是你突破純 C 容器瓶頸與前綴和家族的最關鍵母題！值得反覆默寫 3 次直到完全不用看模板。",
+      cTip: "一定記得初始化 `put(0, 1)`，且迴圈內順序永遠是「1. 累加 sum → 2. 查 sum - k 累加答案 → 3. 把當前 sum 次數 +1」。"
+    },
+    {
+      id: 974,
+      group: "foundation",
+      elo: 1610,
+      title: "Subarray Sums Divisible by K",
+      titleZh: "和可被 K 整除的連續子陣列個數（負數同餘母題）",
+      slug: "subarray-sums-divisible-by-k",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "前綴同餘 + 正餘數轉換",
+      statement: "給定一個可含負數的整數陣列 nums 與正整數 k，請回傳元素總和「能被 k 整除」的非空連續子陣列總數。",
+      example: "輸入：nums = [4, 5, 0, -2, -3, 1], k = 5  →  輸出：7",
+      constraints: "1 <= nums.length <= 3 * 10^4，-10^4 <= nums[i] <= 10^4，2 <= k <= 10^4",
+      hints: [
+        "【提示 1：演算法方向】兩個前綴和 `pref[R]` 與 `pref[L]` 相減能被 `k` 整除，代表這兩個前綴和除以 `k` 的什麼東西完全相等？",
+        "【提示 2：推導步驟】代表它們模 `k` 的「正餘數」相同！因為 `k <= 10^4` 很小，連 uthash 都不用，直接開 `int cnt[10005] = {0}; cnt[0] = 1;`！",
+        "【提示 3：純 C 寫法】因為 `nums[i]` 有負數，C 語言取正餘數必寫：`rem = ((sum % k) + k) % k; ans += cnt[rem]; cnt[rem]++;` —— 這招學會就能直接回去秒殺舊錯題 #1497！"
+      ],
+      rootCause: "銜接 #560 與舊錯題 #1497 的完美橋樑，把 C 負數同餘公式刻進骨子裡。",
+      cTip: "餘數範圍固定在 `0..k-1`，直接開陣列 `cnt[k]` 比雜湊表更快！"
+    },
+    {
+      id: 739,
+      group: "foundation",
+      elo: 1590,
+      title: "Daily Temperatures",
+      titleZh: "每日溫度 — 下一個更高溫在幾天後（單調堆疊母題）",
+      slug: "daily-temperatures",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 2,
+      category: "單調遞減堆疊 (Monotonic Stack)",
+      statement: "給定整數陣列 temperatures 代表每天氣溫，請回傳陣列 answer，其中 answer[i] 代表第 i 天之後「至少要等幾天才會出現更高的氣溫」；若之後都不會升溫則填 0。",
+      example: "輸入：temperatures = [73, 74, 75, 71, 69, 72, 76, 73]  →  輸出：[1, 1, 4, 2, 1, 1, 0, 0]",
+      constraints: "1 <= temperatures.length <= 10^5，30 <= temperatures[i] <= 100",
+      hints: [
+        "【提示 1：演算法方向】把「還沒找到更暖日子的天數索引 idx」暫存在 Stack 裡；當今天溫度 `T[i]` 比堆疊頂端那天的溫度還要高時，發生了什麼事？",
+        "【提示 2：推導步驟】代表堆疊頂端那天 `prevIdx` 等到答案了！用 `while (top > 0 && T[i] > T[stack[top - 1]])` 持續彈出 `prev = stack[--top]`，填上 `ans[prev] = i - prev`；結算完再把今天的索引 `i` 推入 `stack[top++]`。",
+        "【提示 3：純 C 寫法】用 `calloc(n, sizeof(int))` 配置 `ans`，沒被彈出的位置天生就是 0，完全不用事後補 0！"
+      ],
+      rootCause: "凡是看到「找右邊/左邊第一個更大或更小的元素」，100% 都是這個 8 行單調堆疊模板！",
+      cTip: "Stack 裡面永遠存「索引 `i`」而不是存數值本身，這樣既能算距離 `i - prev` 又能查原陣列 `T[idx]`！"
+    },
+    {
+      id: 198,
+      group: "foundation",
+      elo: 1490,
+      title: "House Robber",
+      titleZh: "打家劫舍 — 不相鄰元素最大總和（一維 DP 母題）",
+      slug: "house-robber",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 4,
+      category: "一維動態規劃（選與不選）",
+      statement: "一排房屋各自有現金 nums[i]，但相鄰的兩間房屋若同時被偷就會觸發警報。請計算在不觸發警報的前提下，今晚最多能偷到多少金額。",
+      example: "輸入：nums = [2, 7, 9, 3, 1]  →  輸出：12（偷第 1、3、5 間：2 + 9 + 1 = 12）",
+      constraints: "1 <= nums.length <= 100，0 <= nums[i] <= 400",
+      hints: [
+        "【提示 1：演算法方向】走到第 i 間房子時只有兩種決定：「不偷第 i 間」跟「偷第 i 間」，這兩種決定的最大金額分別跟前幾間有什麼關係？",
+        "【提示 2：推導步驟】定義 `dp[i]` 為考慮前 i 間的最大收益：不偷第 i 間可得 `dp[i-1]`；偷第 i 間則第 i-1 間不能偷，可得 `dp[i-2] + nums[i]`。轉移式：`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`！",
+        "【提示 3：純 C 寫法】只需要兩個變數 `prev2 = 0, prev1 = 0` 滾動更新：`int cur = prev1 > prev2 + nums[i] ? prev1 : prev2 + nums[i]; prev2 = prev1; prev1 = cur;`，連陣列都不用開！"
+      ],
+      rootCause: "所有「選或不選」動態規劃的起點，把狀態定義與邊界想清楚比背公式重要十倍。",
+      cTip: "用 `prev2 = 0, prev1 = 0` 起步，連 `n == 1` 都自動正確不越界！"
+    },
+    {
+      id: 322,
+      group: "foundation",
+      elo: 1530,
+      title: "Coin Change",
+      titleZh: "零錢兌換 — 湊出金額的最少硬幣數（完全背包母題）",
+      slug: "coin-change",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 4,
+      category: "一維背包 DP 與 INF 防溢位",
+      statement: "給定不同面額的硬幣陣列 coins 與總金額 amount（每種硬幣數量無限），請計算湊出恰好 amount 所需的「最少硬幣個數」；若湊不出來則回傳 -1。",
+      example: "輸入：coins = [1, 2, 5], amount = 11  →  輸出：3（5 + 5 + 1 = 11）",
+      constraints: "1 <= coins.length <= 12，1 <= coins[i] <= 2^31 - 1，0 <= amount <= 10^4",
+      hints: [
+        "【提示 1：演算法方向】注意 greedy 先拿最大面額是錯的（例如硬幣 [1, 3, 4] 湊 6，貪心拿 4+1+1=3 顆，正解是 3+3=2 顆）！必須對每個金額 `x = 1..amount` 算最少幾顆。",
+        "【提示 2：推導步驟】設 `dp[0] = 0`，其餘 `dp[1..amount]` 初始化為 `amount + 1`（代表無限大 INF，為什麼不設 `INT_MAX`？因為 `INT_MAX + 1` 在 C 會溢位變負數！）。對每個金額 `x` 嘗試每種硬幣 `c <= x`：`dp[x] = min(dp[x], dp[x - c] + 1)`。",
+        "【提示 3：純 C 寫法】回傳時判斷 `dp[amount] > amount ? -1 : dp[amount]`，乾淨避開 `INT_MAX + 1` 溢位陷阱！"
+      ],
+      rootCause: "訓練背包 DP 初始化與 C 語言 `INF = amount + 1`（或 `0x3f3f3f3f`）防加法溢位的重要母題。",
+      cTip: "在 C 寫最短路或求最小值 DP 時，千萬別用 `INT_MAX` 直接 `+ 1`！"
+    },
+    {
+      id: 207,
+      group: "foundation",
+      elo: 1660,
+      title: "Course Schedule",
+      titleZh: "課程表 — 先修課有向圖環檢測（拓撲排序母題）",
+      slug: "course-schedule",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "經典母題",
+      week: 4,
+      category: "Kahn's BFS 拓撲排序",
+      statement: "總共有 numCourses 門課（編號 0 到 n-1），prerequisites[i] = [a, b] 代表修課 a 之前必須先修完課 b（即邊 b -> a）。請判斷是否有可能修完所有課程（亦即有向圖中沒有循環依賴死結）。",
+      example: "輸入：numCourses = 2, prerequisites = [[1, 0], [0, 1]]  →  輸出：false（互相卡死成環）",
+      constraints: "1 <= numCourses <= 2000，0 <= prerequisites.length <= 5000",
+      hints: [
+        "【提示 1：演算法方向】哪些課「現在馬上就能修」？就是沒有任何先修課卡住它、也就是「入度 (in-degree) == 0」的課！",
+        "【提示 2：推導步驟】Kahn 演算法：1) 建圖並統計每門課 `indeg[a]++`；2) 把所有 `indeg[u] == 0` 的課放進 Queue；3) 每次彈出 `u` 代表修完 1 門課 (`taken++`)，並把所有後續課 `v` 的 `indeg[v]--`，一旦減成 0 就推入 Queue；4) 最後看 `taken == numCourses`！",
+        "【提示 3：純 C 寫法】在純 C 建稀疏有向圖最快的方法是「鏈式前向星」：`int head[2005], to[5005], nxt[5005]` 三個靜態陣列（初始化 `head` 為 -1），完全不用 `realloc` 動態二維指標陣列！"
+      ],
+      rootCause: "檢驗你之前解過的 #210 是否已真正內化為不看 AI 也能獨立手刻 C 鄰接表的真功夫。",
+      cTip: "純 C 寫圖論必學 `head / to / nxt` 靜態陣列鄰接表：5 行建圖、零記憶體洩漏、常數飛快！"
+    },
+
+    // ================= ORIGINAL 20 UNSOLVED ATTEMPTED BOSSES + 4 REVIEW =================
     {
       id: 3718,
+      group: "boss",
+      elo: 1228,
       title: "Smallest Missing Multiple of K",
       titleZh: "最小缺失的 K 倍數",
       slug: "smallest-missing-multiple-of-k",
@@ -116,11 +604,18 @@ window.LEETCODE_INITIAL_DATA = {
       statement: "給定一個正整數陣列 nums 與正整數 k，請找出「沒有出現在 nums 當中」的最小 k 的正倍數（即 k, 2k, 3k... 之中第一個不在陣列裡的數）。",
       example: "輸入：nums = [8, 2, 3, 4, 6], k = 2  →  輸出：10（因為 2, 4, 6, 8 都出現過了，最小缺失的 2 倍數是 10）",
       constraints: "1 <= nums.length <= 100，1 <= nums[i] <= 100，1 <= k <= 100",
+      hints: [
+        "【提示 1：演算法方向】陣列最多只有 100 個數字，所以第 1..101 個 k 的倍數中一定至少缺一個！用布林陣列記錄哪些倍數出現過即可。",
+        "【提示 2：推導步驟】若 `nums[i] % k == 0`，令商 `q = nums[i] / k`。注意當 `nums[i] = 100, k = 1` 時 `q` 等於 `100`，陣列至少要開多大才不會越界？",
+        "【提示 3：純 C 寫法】宣告 `bool seen[105] = {false};`，當 `nums[i] % k == 0 && nums[i] / k <= 101` 時設 `seen[nums[i] / k] = true;`，最後從 `m = 1` 掃到 `101` 若 `!seen[m]` 回傳 `m * k`。"
+      ],
       rootCause: "你在提交中宣告了 int hash[100] 並直接寫 hash[nums[i]/k] = 1；當測資出現 nums = [36, 100, ...], k = 1 時，nums[i]/k 等於 100，直接超過 hash[0..99] 合法範圍導致 Runtime Error。",
-      cTip: "因為陣列最多只有 n <= 100 個數，答案最晚一定在 (n + 1) * k 內出現！宣告 bool seen[105] = {false}; 只在 nums[i] % k == 0 且 nums[i] / k <= 101 時標記 seen[nums[i] / k] = true，再從 m = 1 掃到 101 找第一個 false 回傳 m * k。"
+      cTip: "看清上限 100 後開 `bool seen[105] = {false};`，永遠預留 +5 緩衝空間。"
     },
     {
       id: 3471,
+      group: "boss",
+      elo: 1308,
       title: "Find the Largest Almost Missing Integer",
       titleZh: "找出最大的幾乎缺失整數",
       slug: "find-the-largest-almost-missing-integer",
@@ -134,11 +629,18 @@ window.LEETCODE_INITIAL_DATA = {
       statement: "給定整數陣列 nums 與視窗大小 k。如果某個整數 x「恰好只出現在 1 個長度為 k 的連續子陣列」中（同一子陣列內出現多次仍算該子陣列包含 x），稱 x 為幾乎缺失整數。請回傳最大的幾乎缺失整數，若不存在則回傳 -1。",
       example: "輸入：nums = [3, 9, 2, 1, 7], k = 3  →  輸出：7（長度 3 的子陣列有 [3,9,2]、[9,2,1]、[2,1,7]，其中 3 和 7 各只出現在 1 個子陣列裡，較大者為 7）",
       constraints: "1 <= nums.length <= 50，0 <= nums[i] <= 50，1 <= k <= nums.length",
-      rootCause: "漏掉了 k == 1 與 k == n 兩個極端狀況！當 1 < k < n 時只有首尾元素可能只被 1 個視窗蓋到，但 k == n 時整個陣列只有 1 個視窗（所有元素的最大者即為答案），k == 1 時則是找全陣列只出現 1 次的最大數。",
-      cTip: "直接直接暴力枚舉每個長度 k 的視窗 [i, i+k-1]（因為 n <= 50 極小！），對每個視窗先用區域布林表去重後將 coverCount[val]++，最後從 50 往下找第一個 coverCount[val] == 1 的數，完全不用怕分類特判漏掉！"
+      hints: [
+        "【提示 1：演算法方向】先看 Constraints：陣列長度與數值都只有 `<= 50`！與其猜特例容易漏掉 `k=1` 或 `k=n`，不如直接把每個長度 k 的子陣列真的掃一遍！",
+        "【提示 2：推導步驟】對每個視窗起點 `i = 0 .. n - k`：先用一個小陣列 `bool inWin[55] = {false}` 標記這個視窗出現過哪些數字，再把出現過的數字 `winCount[v]++`。",
+        "【提示 3：純 C 寫法】全部視窗統計完後，從 `v = 50` 遞減到 `0`，第一個滿足 `winCount[v] == 1` 的 `v` 直接 `return v;`，找不到回傳 `-1`。"
+      ],
+      rootCause: "漏掉了 k == 1 與 k == n 兩個極端狀況！用猜結論代替小範圍暴力統計反而踩坑。",
+      cTip: "當 N <= 50 時，直接枚舉視窗去重計數 O(N*k) 既短又 100% 免疫邊界特例漏判！"
     },
     {
       id: 599,
+      group: "boss",
+      elo: 1290,
       title: "Minimum Index Sum of Two Lists",
       titleZh: "兩個清單的最小索引總和",
       slug: "minimum-index-sum-of-two-lists",
@@ -149,14 +651,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2025-05-28",
       week: 1,
       category: "字串雜湊與並列最小值",
-      statement: "給定兩個字串陣列 list1 與 list2（例如兩個人喜歡的餐廳名單），請找出同時出現在兩份名單中、且「兩邊索引相加 i + j 最小」的所有共同字串。若有多個字串並列最小索引和，必須全部回傳。",
-      example: "輸入：list1 = [\"Shogun\",\"Tapioca\",\"Burger King\",\"KFC\"], list2 = [\"KFC\",\"Shogun\",\"Burger King\"]  →  輸出：[\"Shogun\"]（共同字串中 Shogun 索引和 0+1=1 最小）",
+      statement: "給定兩個字串陣列 list1 與 list2，請找出同時出現在兩份名單中、且「兩邊索引相加 i + j 最小」的所有共同字串。若有多個字串並列最小索引和，必須全部回傳。",
+      example: "輸入：list1 = [\"Shogun\",\"Tapioca\",\"Burger King\",\"KFC\"], list2 = [\"KFC\",\"Shogun\",\"Burger King\"]  →  輸出：[\"Shogun\"]",
       constraints: "1 <= list1.length, list2.length <= 1000，字串長度 1..30，各自無重複字串",
-      rootCause: "遇到更小的索引和 sum < minSum 時，未將輸出陣列計數器 *returnSize 歸零重新收集，或字串比對 strcmp 條件寫錯。",
-      cTip: "當 i + j < minSum 時：更新 minSum = i + j，並設 *returnSize = 0 後寫入 ans[(*returnSize)++] = list1[i]；當 i + j == minSum 時：直接追加 ans[(*returnSize)++] = list1[i]。也可藉此題練習 uthash 的字串鍵 HASH_ADD_KEYPTR！"
+      hints: [
+        "【提示 1：演算法方向】長度只有 1000，雙迴圈 `strcmp` 或用 `uthash` 存字串都能過；關鍵在於當你遇到「更小的索引和」時，之前收集的並列答案該怎麼處理？",
+        "【提示 2：推導步驟】設 `minSum = INT_MAX, cnt = 0`：當 `strcmp(list1[i], list2[j]) == 0` 時，若 `i + j < minSum`，更新 `minSum = i + j` 並將 `cnt = 0` 重新記錄 `ans[cnt++] = list1[i]`；若 `i + j == minSum`，直接追加 `ans[cnt++] = list1[i]`。",
+        "【提示 3：純 C 寫法】最後記得 `*returnSize = cnt; return ans;`。"
+      ],
+      rootCause: "遇到更小的索引和 sum < minSum 時，未將輸出陣列計數器 *returnSize 歸零重新收集。",
+      cTip: "維護並列極值的固定套路：`val < best` 重置 `cnt = 0` 再塞入；`val == best` 直接 `cnt++` 追加。"
     },
     {
       id: 3217,
+      group: "boss",
+      elo: 1342,
       title: "Delete Nodes From Linked List Present in Array",
       titleZh: "從鏈結串列移除存在於陣列中的節點",
       slug: "delete-nodes-from-linked-list-present-in-array",
@@ -170,11 +679,18 @@ window.LEETCODE_INITIAL_DATA = {
       statement: "給定一個整數陣列 nums 以及一個單向鏈結串列的頭節點 head，請將鏈結串列中「所有節點值 val 出現在 nums 裡」的節點全部刪除，並回傳修改後的頭節點。",
       example: "輸入：nums = [1, 2, 3], head = [1 -> 2 -> 3 -> 4 -> 5]  →  輸出：[4 -> 5]",
       constraints: "1 <= nums.length <= 10^5，1 <= nums[i] <= 10^5，鏈結串列節點數 <= 10^5，1 <= Node.val <= 10^5",
-      rootCause: "對鏈結串列的每個節點都跑迴圈掃描 nums 檢查是否存在，時間複雜度退化為 O(N * M) = 10^10 次運算導致 TLE。",
-      cTip: "觀察範圍：節點值與 nums[i] 都不超過 10^5！在 C 語言直接開 bool remove[100005] = {false}; 花 O(N) 把 nums 標記完，再建立 struct ListNode dummy = {0, head}; 單趟 O(M) 掃過串列即可在數毫秒內 AC！"
+      hints: [
+        "【提示 1：演算法方向】為什麼之前會 TLE？因為每走到一個節點就去掃描 10^5 長度的 nums！看看 Constraints：`nums[i]` 最大只有多少？",
+        "【提示 2：推導步驟】`nums[i] <= 100000`！開一個 `bool bad[100005] = {false};` 把 `nums` 裡的數字全標成 `true`，查詢瞬間變 O(1)！接著若頭節點本身也要刪怎麼辦？加一個假頭 `Dummy Node`！",
+        "【提示 3：純 C 寫法】`struct ListNode dummy = {0, head}; struct ListNode* cur = &dummy; while (cur->next) { if (bad[cur->next->val]) cur->next = cur->next->next; else cur = cur->next; } return dummy.next;`"
+      ],
+      rootCause: "對鏈結串列的每個節點都跑迴圈掃描 nums 導致 O(N * M) = 10^10 次運算 TLE。",
+      cTip: "布林陣列 `bool bad[100005]` + `Dummy Head`（注意刪節點時 `cur` 留在原地不前進！），10 行秒殺。"
     },
     {
       id: 1497,
+      group: "boss",
+      elo: 1787,
       title: "Check If Array Pairs Are Divisible by k",
       titleZh: "檢查陣列是否能兩兩配對被 K 整除",
       slug: "check-if-array-pairs-are-divisible-by-k",
@@ -186,13 +702,20 @@ window.LEETCODE_INITIAL_DATA = {
       week: 1,
       category: "C 負數同餘取模",
       statement: "給定一個長度為偶數 n 的整數陣列 arr（可能包含負數！）與正整數 k，請判斷是否能將陣列恰好分成 n/2 組配對，使得「每一對的兩個數字相加都能被 k 整除」。",
-      example: "輸入：arr = [1, 2, 3, 4, 5, 10, 6, 7, 8, 9], k = 5  →  輸出：true（可配成 (1,9), (2,8), (3,7), (4,6), (5,10)）",
+      example: "輸入：arr = [1, 2, 3, 4, 5, 10, 6, 7, 8, 9], k = 5  →  輸出：true",
       constraints: "1 <= arr.length <= 10^5（偶數），-10^9 <= arr[i] <= 10^9，1 <= k <= 10^5",
-      rootCause: "C 語言對負數做 % 運算會保留負號（例如 -3 % 5 得到 -3 而非 +2），導致餘數配對與陣列索引出錯；此外餘數為 0 的元素只能自己跟自己配，個數必須是偶數。",
-      cTip: "先把每個數轉成標準正餘數：int r = ((arr[i] % k) + k) % k; 統計 freq[r] 後檢查：1) freq[0] % 2 == 0；2) 對所有 1 <= r < k 皆滿足 freq[r] == freq[k - r]。"
+      hints: [
+        "【提示 1：演算法方向】兩數相加能被 k 整除，代表一個數模 k 餘 `r`，另一個數模 k 必須餘 `k - r`（若餘 `0` 則必須跟另一個餘 `0` 配對）。",
+        "【提示 2：推導步驟】大坑：`arr[i]` 有負數！在 C 語言用 `((arr[i] % k) + k) % k` 轉成 `0..k-1` 正餘數並統計 `freq[r]`。",
+        "【提示 3：純 C 寫法】檢查兩件事：1) `if (freq[0] % 2 != 0) return false;`；2) `for (int r = 1; r < k; r++) if (freq[r] != freq[k - r]) return false;`（這連 k 為偶數時 `r == k/2` 必須偶數個也一併涵蓋：若奇數個可額外加 `if (k % 2 == 0 && freq[k/2] % 2 != 0) return false;`！）。"
+      ],
+      rootCause: "C 語言負數取模保留負號導致越界與配對錯誤，以及漏判餘數 0 與 k/2 必須出現偶數次。",
+      cTip: "正餘數公式 + 檢查 `freq[0] % 2 == 0`、偶數 k 時 `freq[k/2] % 2 == 0`，以及 `freq[r] == freq[k - r]`！"
     },
     {
       id: 5,
+      group: "boss",
+      elo: 1380,
       title: "Longest Palindromic Substring",
       titleZh: "最長迴文子字串",
       slug: "longest-palindromic-substring",
@@ -203,14 +726,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-07-01",
       week: 1,
       category: "雙指標中心擴展與字串結尾",
-      statement: "給定一個字串 s，請找出並回傳 s 當中長度最長的「迴文連續子字串」（正著讀與反著讀完全相同的子字串）。",
-      example: "輸入：s = \"babad\"  →  輸出：\"bab\"（\"aba\" 亦為合法答案）；輸入：s = \"cbbd\"  →  輸出：\"bb\"",
+      statement: "給定一個字串 s，請找出並回傳 s 當中長度最長的「迴文連續子字串」。",
+      example: "輸入：s = \"babad\"  →  輸出：\"bab\"；輸入：s = \"cbbd\"  →  輸出：\"bb\"",
       constraints: "1 <= s.length <= 1000，僅含英文字母與數字",
-      rootCause: "只考慮奇數長度迴文而漏掉偶數長度中心（如 \"cbbd\" 的 \"bb\"），或 C 語言動態配置回傳字串時忘記補上結尾空字元 '\\0'。",
-      cTip: "對每個位置 i 同時向左右擴展兩次：expand(s, n, i, i)（奇數中心）與 expand(s, n, i, i + 1)（偶數中心），記錄最佳起點 bestStart 與 maxLen，最後 malloc(maxLen + 1)、memcpy 並設定 ans[maxLen] = '\\0'。"
+      hints: [
+        "【提示 1：演算法方向】與其寫二維 DP，不如枚舉每個位置當作「迴文正中心」往左右兩邊同時擴展直到字元不同為止！",
+        "【提示 2：推導步驟】迴文分奇數長度（如 `\"aba\"` 中心在 `'b'`）與偶數長度（如 `\"abba\"` 中心在兩個 `'b'` 之間），所以每個 `i` 都要呼叫兩次擴展：`expand(i, i)` 與 `expand(i, i + 1)`。",
+        "【提示 3：純 C 寫法】最後 `char* res = malloc(bestLen + 1); memcpy(res, s + bestStart, bestLen); res[bestLen] = '\\0'; return res;` —— 絕不能漏掉 `res[bestLen] = '\\0'`！"
+      ],
+      rootCause: "漏判偶數長度中心，或 C 動態字串漏補結尾空字元 '\\0'。",
+      cTip: "奇偶雙中心擴展 O(N²) 對 N <= 1000 只需 3ms，記得 `malloc(len + 1)` 補 `'\\0'`。"
     },
     {
       id: 525,
+      group: "boss",
+      elo: 1620,
       title: "Contiguous Array",
       titleZh: "0 與 1 數量相等的最長連續子陣列",
       slug: "contiguous-array",
@@ -221,14 +751,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2025-05-16",
       week: 2,
       category: "前綴和 + 首次位置偏移表",
-      statement: "給定一個只包含 0 與 1 的二元陣列 nums，請找出其中「0 的數量與 1 的數量完全相等」的最長連續子陣列長度。",
-      example: "輸入：nums = [0, 1, 0]  →  輸出：2（子陣列 [0, 1] 或 [1, 0] 長度為 2）",
+      statement: "給定只包含 0 與 1 的陣列 nums，找出「0 的數量與 1 的數量完全相等」的最長連續子陣列長度。",
+      example: "輸入：nums = [0, 1, 0]  →  輸出：2",
       constraints: "1 <= nums.length <= 10^5，nums[i] 為 0 或 1",
-      rootCause: "把 0 視為 -1、1 視為 +1 後，前綴和落在 [-n, n]；在陣列索引加上 +n 偏移時，忘記預設 firstPos[0 + n] = -1，導致從 index 0 一路累加為 0 的整段合法區間算錯。",
-      cTip: "配置長度 2*n + 1 的陣列 first，全部初始化為 -2（代表未出現），先設 first[n] = -1；掃描時若 first[sum + n] != -2 就更新 maxLen = max(maxLen, i - first[sum + n])，否則才寫入 first[sum + n] = i。"
+      hints: [
+        "【提示 1：演算法方向】把所有的 `0` 看成 `-1`、`1` 看成 `+1`，那麼「0 和 1 數量相等」的子陣列總和會等於多少？等於 `0`！",
+        "【提示 2：推導步驟】兩個位置 `j` 與 `i` 的前綴和如果相等，中間那段總和就是 `0`！為了讓 `i - j` 越長越好，每個前綴和我們只需要記住它「第一次出現的索引」。",
+        "【提示 3：純 C 寫法】前綴和範圍是 `[-n, n]`，開 `int first[2 * n + 1]` 全部填 `-2`，務必設定 `first[0 + n] = -1;`（代表出發前和為 0 在索引 -1）！"
+      ],
+      rootCause: "前綴偏移表忘記初始化 first[0 + n] = -1，導致從頭開始的合法區間算錯。",
+      cTip: "先練完母題 #560 再寫這題，你會發現只是把「計數」換成「記第一次出現索引」！"
     },
     {
       id: 1477,
+      group: "boss",
+      elo: 1851,
       title: "Find Two Non-overlapping Sub-arrays Each With Target Sum",
       titleZh: "找兩個和為目標值且不重疊的最短子陣列",
       slug: "find-two-non-overlapping-sub-arrays-each-with-target-sum",
@@ -239,14 +776,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-09-27",
       week: 2,
       category: "滑動視窗 + 前綴最佳長度 DP",
-      statement: "給定一個「正整數」陣列 arr 與目標值 target，請找出兩段「互不重疊」且各自元素總和都等於 target 的連續子陣列，並回傳這兩段子陣列的「總長度最小值」。若找不到兩段則回傳 -1。",
-      example: "輸入：arr = [3, 2, 2, 4, 3], target = 3  →  輸出：2（選 [3] 與最後的 [3]，長度 1 + 1 = 2）",
+      statement: "給定正整數陣列 arr 與目標值 target，找出兩段「互不重疊」且各自元素總和都等於 target 的連續子陣列，回傳兩段「總長度最小值」；找不到則回傳 -1。",
+      example: "輸入：arr = [3, 2, 2, 4, 3], target = 3  →  輸出：2",
       constraints: "1 <= arr.length <= 10^5，1 <= arr[i] <= 1000，1 <= target <= 10^8",
-      rootCause: "直接貪心先挑全域最短的一段再挑第二段會錯！例如一段長度 2 的區間剛好橫跨在兩段長度 3 的區間中間，選了長度 2 反而無法選出不重疊的第二段。",
-      cTip: "因為 arr[i] 全是正數，用雙指標滑動視窗 [L, R] 找所有和為 target 的區間！同時維護陣列 best[i] = 在索引 i（含）之前出現過的最短合法子陣列長度；每當 [L, R] 命中 target，就用 (R - L + 1) + best[L - 1] 更新全域最小答案！"
+      hints: [
+        "【提示 1：演算法方向】這題就是「母題 #209 正數滑動視窗」+「母題 #121 買賣股票維護左邊歷史最小值」的合體！",
+        "【提示 2：推導步驟】用滑動視窗 `[L, R]` 找所有 `sum == target` 的區間；同時開陣列 `best[i]` 記錄 `0..i` 範圍內最短合法子陣列長度。每當 `[L, R]` 命中 target，若 `L > 0 && best[L - 1] < INF`，就用 `(R - L + 1) + best[L - 1]` 更新答案！",
+        "【提示 3：純 C 寫法】每一步 `R` 結束前別忘了繼承左邊最佳解：`best[R] = (R > 0 ? best[R - 1] : INF)`，若有命中再跟 `R - L + 1` 取較小值。"
+      ],
+      rootCause: "貪心先挑全域最短的一段可能會切斷更優的兩段組合。",
+      cTip: "先熟練 #209 與 #121 後再回頭寫這題，難度瞬間減半！"
     },
     {
       id: 3551,
+      group: "boss",
+      elo: 1507,
       title: "Minimum Swaps to Sort by Digit Sum",
       titleZh: "按各位數字和排序的最少交換次數",
       slug: "minimum-swaps-to-sort-by-digit-sum",
@@ -257,14 +801,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-10-17",
       week: 2,
       category: "結構體排序 + 置換環分解",
-      statement: "給定一個「互不相同」的正整數陣列 nums。目標排序規則為：先依每個數字的「十進位各位數字總和 (Digit Sum)」由小到大排；若數位和相同，則「原本數值較小者」排前面。每次操作可任意交換陣列中兩個位置的元素，求排成目標順序所需的「最少交換次數」。",
-      example: "輸入：nums = [37, 100]  →  輸出：1（37 數位和 10、100 數位和 1，目標順序為 [100, 37]，交換 1 次）",
-      constraints: "1 <= nums.length <= 10^5，1 <= nums[i] <= 10^9，所有 nums[i] 互異",
-      rootCause: "你在第 1 次提交交換 nums 時忘記同步交換輔助陣列 digit[]；第 4 次在測資 [875031872, 661889073, 850559628]（數位和 [41, 48, 48]）因同分比較與貪心交換出錯。",
-      cTip: "把 (digitSum, val, origIdx) 包成 struct Item，用 qsort 一次排好目標位置（同分比 val，記得用 (a>b)-(a<b) 防溢位！）。排好後沿著 i -> arr[i].origIdx 找有向置換環（Cycle），每個長度為 L 的環恰好需要 L - 1 次交換！"
+      statement: "給定互異正整數陣列 nums。目標順序：先按「十進位各位數字和」由小到大排；若數位和相同則「原數值較小者」排前面。每次可任意交換兩位置元素，求最少交換次數。",
+      example: "輸入：nums = [37, 100]  →  輸出：1（數位和分別為 10 與 1，交換 1 次變 [100, 37]）",
+      constraints: "1 <= nums.length <= 10^5，1 <= nums[i] <= 10^9",
+      hints: [
+        "【提示 1：演算法方向】不要邊比邊交換原陣列！先把每個數的 `(digitSum, val, 原本位置 origIdx)` 綁成一個 `struct` 用 `qsort` 直接排到最終正確位置！",
+        "【提示 2：推導步驟】排好後，若位置 `i` 上放的元素原本來自 `origIdx`，代表有一條有向邊 `i -> origIdx`。整張圖會分成若干個圈圈（Cycle），一個 3 人互坐錯位子的圈圈最少只要換 `3 - 1 = 2` 次就能全歸位！",
+        "【提示 3：純 C 寫法】參考「C 模板庫」第 3 篇 `cycle_decomposition.c`，比較器務必同時比 `dsum` 與 `val`，且用 `(a > b) - (a < b)` 寫法。"
+      ],
+      rootCause: "分開維護多個陣列忘記同步交換，且未用置換環 O(N log N) 標準模型。",
+      cTip: "結構體綁定資料排序 + 置換環 `swaps += (cycleLen - 1)`。"
     },
     {
       id: 1573,
+      group: "boss",
+      elo: 1591,
       title: "Number of Ways to Split a String",
       titleZh: "分割二元字串使三段 1 個數相等的方法數",
       slug: "number-of-ways-to-split-a-string",
@@ -275,14 +826,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2021-11-20",
       week: 2,
       category: "全 0 組合特判 + 64位元取模",
-      statement: "給定一個只含 '0' 與 '1' 的二元字串 s，請計算有多少種方法能將 s 切成三個非空子字串 s1, s2, s3（即 s = s1 + s2 + s3），使得 s1、s2、s3 裡面的字元 '1' 個數完全相同。答案對 10^9 + 7 取模。",
-      example: "輸入：s = \"10101\"  →  輸出：4（可切成 \"1|010|1\"、\"1|01|01\"、\"10|10|1\"、\"10|1|01\"）；輸入：s = \"0000\"  →  輸出：3",
-      constraints: "3 <= s.length <= 10^5，s[i] 為 '0' 或 '1'",
-      rootCause: "第 7 次提交已通過 160/164 筆測資，唯一敗在 s = \"0000\"（回傳了 0 而非 3）！另外早期提交曾因未刪除測試 printf 導致 Output Limit Exceeded。",
-      cTip: "先數總共有幾個 '1'：1) 若 ones % 3 != 0 回傳 0；2) 特例：若 ones == 0（全都是 '0'），在 n-1 個字元間隙任選 2 刀都合法，回傳 ((long long)(n - 1) * (n - 2) / 2) % 1000000007；3) 一般情況將第一刀可切位置數乘上第二刀可切位置數（記得強轉 long long）取模。"
+      statement: "將只含 '0' 與 '1' 的字串 s 切成非空三段 s1, s2, s3，使三段裡 '1' 的個數完全相同，回傳方法數模 10^9 + 7。",
+      example: "輸入：s = \"10101\"  →  輸出：4；輸入：s = \"0000\"  →  輸出：3",
+      constraints: "3 <= s.length <= 10^5",
+      hints: [
+        "【提示 1：演算法方向】先數總共有幾個 `'1'`：如果不能被 3 整除一定是 0 種；但如果總共是 `0` 個 `'1'` 呢？",
+        "【提示 2：推導步驟】1) 若 `ones == 0`，n 個字元中間的 `n - 1` 個縫隙任選 2 刀都合法，共有 `(n - 1) * (n - 2) / 2` 種；2) 若 `ones > 0`，令 `target = ones / 3`，第一刀可切在「第 target 個 1 與第 target+1 個 1 之間」，第二刀可切在「第 2*target 個 1 與第 2*target+1 個 1 之間」，兩者可切位置數相乘即可！",
+        "【提示 3：純 C 寫法】兩個超過 `10^5` 的整數相乘必爆 `int`，務必寫 `((long long)ways1 * ways2) % 1000000007`！"
+      ],
+      rootCause: "已過 160/164 筆測資，僅漏掉 s = \"0000\" 全零特判。",
+      cTip: "補上 `ones == 0` 回傳 `((long long)(n - 1) * (n - 2) / 2) % MOD` 即可直接 AC！"
     },
     {
       id: 874,
+      group: "boss",
+      elo: 1846,
       title: "Walking Robot Simulation",
       titleZh: "模擬行走機器人的最大歐氏距離平方",
       slug: "walking-robot-simulation",
@@ -293,14 +851,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-07-08",
       week: 2,
       category: "2D 座標壓縮 + 二分查障礙物",
-      statement: "機器人從原點 (0, 0) 面向北方出發。commands 陣列中：-2 代表左轉 90 度、-1 代表右轉 90 度、1..9 代表往前一步一步走 k 格。平面上有 obstacles 障礙物座標，若下一步是障礙物則停在原地等下一道指令。請回傳機器人在「整個移動過程中曾經到達過」離原點最遠的歐氏距離平方（x² + y² 的最大值，注意不是終點距離！）。",
-      example: "輸入：commands = [4, -1, 4, -2, 4], obstacles = [[2, 4]]  →  輸出：65（在 (1, 8) 時距離平方 1² + 8² = 65 最大）",
-      constraints: "1 <= commands.length <= 10^4，0 <= obstacles.length <= 10^4，座標範圍 [-3*10^4, 3*10^4]",
-      rootCause: "常見兩大誤區：1) 誤回傳最終停下來的 x²+y² 而非全程歷史最大值；2) 起點 (0,0) 若剛好有障礙物，初始站著不會卡住，但往前踏出那 1 步才需要檢查目標格是否有障礙物。",
-      cTip: "把每個障礙物 (ox, oy) 壓縮成唯一的 64-bit 整數：((long long)(ox + 30000) << 16) | (oy + 30000)，先 qsort 排好；機器人每走 1 步前用 bsearch O(log M) 查詢下一格是否撞牆，每步更新 ans = max(ans, x*x + y*y)。"
+      statement: "機器人從 (0, 0) 面北出發：-2 左轉、-1 右轉、1..9 一步步前進 k 格（遇障礙物則停在障礙物前一格）。回傳移動全程曾到達過的最大 x² + y²。",
+      example: "輸入：commands = [4, -1, 4, -2, 4], obstacles = [[2, 4]]  →  輸出：65",
+      constraints: "commands, obstacles 長度 <= 10^4，座標範圍 [-30000, 30000]",
+      hints: [
+        "【提示 1：演算法方向】方向陣列設順時針北東南西：`dx = {0, 1, 0, -1}, dy = {1, 0, -1, 0}`，右轉就是 `dir = (dir + 1) % 4`，左轉就是 `dir = (dir + 3) % 4`！",
+        "【提示 2：推導步驟】怎麼快速查 `(nx, ny)` 是不是障礙物？把每個障礙物壓成 `long long key = ((long long)(ox + 30000) << 16) | (oy + 30000)`，先 `qsort` 排好，每走一步用 `bsearch` 查！",
+        "【提示 3：純 C 寫法】注意是每走「1 小步」就檢查一次並更新 `maxDist = max(maxDist, x*x + y*y)`，而不是只算最後終點！"
+      ],
+      rootCause: "逐步判障與全程最大距離更新細節失誤。",
+      cTip: "2D 座標壓成 64-bit key + `qsort` + `bsearch` 是純 C 處理平面座標集合的萬用絕招。"
     },
     {
       id: 2333,
+      group: "boss",
+      elo: 2011,
       title: "Minimum Sum of Squared Difference",
       titleZh: "最小差值平方和",
       slug: "minimum-sum-of-squared-difference",
@@ -311,14 +876,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-10-10",
       week: 3,
       category: "值域桶計數整批削峰填谷",
-      statement: "給定兩個長度為 n 的整數陣列 nums1、nums2，以及兩個操作上限 k1、k2。你可以對 nums1 的元素共做最多 k1 次 ±1，對 nums2 的元素共做最多 k2 次 ±1。請回傳修改後 Σ(nums1[i] - nums2[i])² 的最小可能總和。",
-      example: "輸入：nums1 = [1, 4, 10, 12], nums2 = [5, 8, 6, 9], k1 = 1, k2 = 1  →  輸出：43（原本各項絕對差為 [4, 4, 4, 3]，共有 k1+k2=2 次減 1 機會，把兩個 4 改成 3，得到 3²+3²+4²+3² = 43）",
-      constraints: "1 <= n <= 10^5，0 <= nums1[i], nums2[i] <= 10^5，0 <= k1, k2 <= 10^9",
-      rootCause: "k1 + k2 高達 2 * 10^9！對 nums1 加減 1 與對 nums2 加減 1 完全等價於「總共有 K = k1 + k2 次機會把任意絕對差 d[i] 減 1」，若每次只減 1 必 TLE。",
-      cTip: "因為絕對差 d = |nums1[i] - nums2[i]| 最大只有 10^5！直接開 long long count[100005] = {0} 統計每個差值有幾個，從 d = 100000 往下掃：若 K >= count[d] 就整批壓到 count[d - 1]；若 K < count[d] 則把其中 K 個變成 d - 1 後結束，時間複雜度僅 O(N + 100000)！"
+      statement: "給定 nums1、nums2 與修改上限 k1、k2（可對兩陣列元素做 ±1），求修改後 Σ(nums1[i] - nums2[i])² 的最小總和。",
+      example: "輸入：nums1 = [1,4,10,12], nums2 = [5,8,6,9], k1 = 1, k2 = 1  →  輸出：43",
+      constraints: "1 <= n <= 10^5，0 <= nums[i] <= 10^5，0 <= k1, k2 <= 10^9",
+      hints: [
+        "【提示 1：演算法方向】平方和要最小，一定要優先削減「目前最大的絕對差值」；且 k1 與 k2 效果完全一樣，合併成總扣減次數 `long long K = (long long)k1 + k2`！",
+        "【提示 2：推導步驟】因為絕對差最大不超過 `100000`，開 `long long cnt[100005] = {0}` 數每個差值有幾個。從 `d = 100000` 遞減到 `1`：若 `K >= cnt[d]` 就整層壓到 `d - 1`（`cnt[d - 1] += cnt[d]; K -= cnt[d]; cnt[d] = 0;`）！",
+        "【提示 3：純 C 寫法】若 `K < cnt[d]`，就把其中 `K` 個降到 `d - 1`（`cnt[d] -= K; cnt[d - 1] += K; break;`），最後累加 `(long long)d * d * cnt[d]`。"
+      ],
+      rootCause: "K 高達 2*10^9，逐次減 1 必超時。",
+      cTip: "值域只有 10^5 時，開桶整層往下推只需一個 100000 次迴圈！"
     },
     {
       id: 307,
+      group: "boss",
+      elo: 1690,
       title: "Range Sum Query - Mutable",
       titleZh: "單點修改與動態區間和查詢",
       slug: "range-sum-query-mutable",
@@ -329,14 +901,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-05-23",
       week: 3,
       category: "Fenwick Tree (樹狀陣列 BIT)",
-      statement: "請實作資料結構 NumArray 支援兩種高頻率操作：1) update(index, val)：將 nums[index] 的值修改為 val；2) sumRange(left, right)：回傳子陣列 nums[left..right] 的元素總和。",
-      example: "輸入：nums = [1, 3, 5]  →  sumRange(0, 2) 回傳 9  →  update(1, 2) 把陣列改為 [1, 2, 5]  →  sumRange(0, 2) 回傳 8",
-      constraints: "1 <= nums.length <= 3 * 10^4，最多呼叫 3 * 10^4 次 update 與 sumRange",
-      rootCause: "通過了前 15/16 筆測資，最後一筆大型壓力測試因 sumRange 用迴圈重算 O(N)（或 update 重建前綴和 O(N)）導致 TLE。",
-      cTip: "這是純 C 刷題必備的「樹狀陣列 Fenwick Tree (BIT)」標準母題！只要 12 行程式碼（利用 i += i & -i 更新、i -= i & -i 查前綴和），就能讓 update 與 sumRange 雙雙降為 O(log N) 輕鬆秒殺。"
+      statement: "實作資料結構支援高頻率的單點修改 update(index, val) 與區間加總 sumRange(left, right)。",
+      example: "輸入：nums = [1, 3, 5]  →  sumRange(0,2)=9  →  update(1,2)  →  sumRange(0,2)=8",
+      constraints: "長度與呼叫次數皆 <= 3 * 10^4",
+      hints: [
+        "【提示 1：演算法方向】一般陣列修改 O(1) 但區間和 O(N)；前綴和陣列區間和 O(1) 但修改要重算後面全部 O(N)。樹狀陣列（BIT）把兩者都變成 O(log N)！",
+        "【提示 2：推導步驟】注意 `update(index, val)` 是「改成 val」，所以差值 `delta = val - obj->nums[index]`，記得同步更新 `obj->nums[index] = val` 再呼叫 `bitAdd(obj, index + 1, delta)`！",
+        "【提示 3：純 C 寫法】完整 15 行程式碼就在「C 模板庫」第 2 篇 `fenwick_tree.c`。"
+      ],
+      rootCause: "第 16 筆大測資因線性加總 O(N) TLE。",
+      cTip: "學會 15 行 BIT，純 C 遇到所有動態區間統計題都能迎刃而解。"
     },
     {
       id: 3756,
+      group: "boss",
+      elo: 1968,
       title: "Concatenate Non-Zero Digits and Multiply by Sum II",
       titleZh: "串接區間非零數字並乘上數位和 II",
       slug: "concatenate-non-zero-digits-and-multiply-by-sum-ii",
@@ -347,14 +926,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-07-08",
       week: 3,
       category: "十進位前綴雜湊 + 前綴非零計數",
-      statement: "給定一個純數字字串 s 與多筆區間查詢 queries[i] = [l, r]。對每筆查詢子字串 s[l..r]：將其中所有「非 '0' 的數字」依原順序串接成十進位整數 x（若無非零數字則 x = 0），並令 sum 為 s[l..r] 各位數字相加總和，回傳每筆查詢的 (x * sum) % (10^9 + 7)。",
-      example: "輸入：s = \"10203004\", queries = [[0, 7], [1, 3]]  →  [0,7] 非零串接 x = 1234、數位和 10，得 12340；[1,3] 子串 \"020\" 非零 x = 2、數位和 2，得 4",
-      constraints: "1 <= s.length <= 10^5，1 <= queries.length <= 10^5",
-      rootCause: "每筆查詢都重新跑迴圈掃描 s[l..r] 構造 x，遇到 10^5 筆長區間查詢變 O(Q * N) TLE。",
-      cTip: "預處理三個長度 n+1 的前綴陣列：1) nzCnt[i]（前 i 個字元有幾個非零數字）；2) digSum[i]（數位前綴和）；3) nzVal[i]（遇到非零字元 d 時 nzVal = (nzVal * 10 + d) % MOD，遇到 '0' 則不變）以及 pow10[] 表。查詢 [l, r] 時非零位數 k = nzCnt[r+1] - nzCnt[l]，子段整數即 (nzVal[r+1] - nzVal[l] * pow10[k] % MOD + MOD) % MOD，單次查詢 O(1)！"
+      statement: "給定數字字串 s 與多筆查詢 [l, r]，將子串 s[l..r] 所有非零數字依序串成整數 x 並乘上該子串數位和，回傳對 10^9+7 取模結果。",
+      example: "輸入：s = \"10203004\", query = [0, 7]  →  x = 1234, sum = 10  →  12340",
+      constraints: "字串長度與查詢數皆 <= 10^5",
+      hints: [
+        "【提示 1：演算法方向】這題就像「忽略 '0' 的字串 Rolling Hash」！例如前綴非零串為 `1234`，前段非零串為 `1`，後段有 `3` 個非零位數，那 `1234 - 1 * 10^3` 不就剛好抽出 `234` 嗎！",
+        "【提示 2：推導步驟】預處理三個長度 `n+1` 前綴陣列：`nzCnt`（非零字元數）、`digSum`（數位和）、`nzVal`（壓縮 0 後的前綴模數）以及 `pow10` 陣列。",
+        "【提示 3：純 C 寫法】模減法記得加 `MOD` 再 `% MOD`：`long long x = (nzVal[r+1] - nzVal[l] * pow10[k] % MOD + MOD) % MOD;`。"
+      ],
+      rootCause: "每次查詢重掃子字串造成 O(Q * N) TLE。",
+      cTip: "前綴壓縮 + `pow10` 位移相減，讓每筆查詢變 O(1)。"
     },
     {
       id: 201,
+      group: "boss",
+      elo: 1580,
       title: "Bitwise AND of Numbers Range",
       titleZh: "數字區間內所有整數的位元 AND",
       slug: "bitwise-and-of-numbers-range",
@@ -365,14 +951,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2025-06-29",
       week: 4,
       category: "位元共同前綴性質",
-      statement: "給定兩個非負整數 left 與 right，請回傳閉區間 [left, right] 內「每一個整數全部做位元及運算 (Bitwise AND, &)」之後的結果（即 left & (left+1) & ... & right）。",
-      example: "輸入：left = 5 (0101₂), right = 7 (0111₂)  →  輸出：4（5 & 6 & 7 = 0101₂ & 0110₂ & 0111₂ = 0100₂ = 4）",
-      constraints: "0 <= left <= right <= 2^31 - 1 (2147483647)",
-      rootCause: "若用迴圈從 left 跑到 right：1) 區間可達 21 億必 TLE；2) 當 right == INT_MAX 時 i++ 直接有號整數溢位變負數！",
-      cTip: "只要區間內某個 bit 發生過進位變化，該位元及更低位元一定出現過 0，AND 起來必為 0！所以答案就是 left 與 right 二進位的「最長共同高元前綴」：寫 while (right > left) { right &= (right - 1); } return right; 三行 O(1) 結束。"
+      statement: "回傳閉區間 [left, right] 內所有整數全部做位元 AND (&) 的結果。",
+      example: "輸入：left = 5, right = 7  →  輸出：4",
+      constraints: "0 <= left <= right <= 2^31 - 1",
+      hints: [
+        "【提示 1：演算法方向】從 `left` 數到 `right` 的過程中，只要某個位元變動過，它一定曾經變成 `0`，AND 後必為 `0`；只有最高位那段「完全沒變過的共同前綴」會留下來！",
+        "【提示 2：推導步驟】Brian Kernighan 技巧：`right & (right - 1)` 每次會消掉 `right` 最右邊的一個 `1`。只要 `right > left` 就持續消掉最低位的 `1`，當 `right <= left` 時剩下的就是共同前綴！",
+        "【提示 3：純 C 寫法】`while (right > left) { right &= (right - 1); } return right;` —— 真的只有三行！"
+      ],
+      rootCause: "迴圈逐一 AND 會 TLE 且在 INT_MAX 時 i++ 溢位。",
+      cTip: "位元經典必背題：區間 AND = 二進位共同前綴。"
     },
     {
       id: 137,
+      group: "boss",
+      elo: 1560,
       title: "Single Number II",
       titleZh: "只出現一次的數字 II（其餘皆出現三次）",
       slug: "single-number-ii",
@@ -383,14 +976,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2025-06-29",
       week: 4,
       category: "32位元逐位模 3 與無號位移",
-      statement: "給定一個整數陣列 nums（含正負數），其中除了「唯一一個目標元素只出現 1 次」之外，其他每個元素都恰好出現 3 次。請在 O(N) 時間與 O(1) 額外空間內找出該元素。",
+      statement: "整數陣列中除了一個元素只出現 1 次外，其餘每個元素皆出現 3 次，請在 O(N) 時間、O(1) 空間找出該元素。",
       example: "輸入：nums = [0, 1, 0, 1, 0, 1, 99]  →  輸出：99",
-      constraints: "1 <= nums.length <= 3 * 10^4，-2^31 <= nums[i] <= 2^31 - 1",
-      rootCause: "在 C 語言中對有號 int 寫 `1 << 31`（處理負數符號位時）屬於未定義行為 (Undefined Behavior)，會觸發負數還原錯誤或 UBSan 報錯！",
-      cTip: "用 unsigned int ans = 0; 對 b = 0..31 統計所有數字在該 bit 為 1 的個數：`((unsigned int)nums[i] >> b) & 1U`；若 cnt % 3 != 0 則 `ans |= (1U << b);`，最後 `return (int)ans;` 即可安全處理所有正負數。"
+      constraints: "1 <= nums.length <= 3 * 10^4，含正負數 (-2^31 .. 2^31 - 1)",
+      hints: [
+        "【提示 1：演算法方向】出現 3 次的數字，在二進位的每一個 bit (0..31) 貢獻的 1 個數一定是 3 的倍數！把所有數在該 bit 的 1 加總 `% 3`，剩下的就是答案的該位元！",
+        "【提示 2：推導步驟】C 語言大坑：當 `b == 31` 時寫 `1 << 31` 對有號 int 是 Undefined Behavior！",
+        "【提示 3：純 C 寫法】宣告 `unsigned int ans = 0;`，取位元寫 `((unsigned int)nums[i] >> b) & 1U`，組回答案寫 `ans |= (1U << b);`，最後 `return (int)ans;`。"
+      ],
+      rootCause: "C 有號整數左移第 31 位觸發符號位溢位 UB。",
+      cTip: "在 C 做位元遮罩永遠寫無號常數 `1U << b` 或 `1ULL << b`。"
     },
     {
       id: 29,
+      group: "boss",
+      elo: 1650,
       title: "Divide Two Integers",
       titleZh: "不使用乘除模運算實現兩數相除",
       slug: "divide-two-integers",
@@ -401,14 +1001,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2021-10-25",
       week: 4,
       category: "INT_MIN 負數空間防溢位 + 位移倍增",
-      statement: "給定被除數 dividend 與除數 divisor，在「不能使用乘法 *、除法 / 與取模 %」的前提下計算兩數相除向零截斷的整數商。若商嚴格大於 2^31 - 1 則回傳 2^31 - 1（INT_MAX）。",
-      example: "輸入：dividend = 10, divisor = 3  →  輸出：3；輸入：dividend = -2147483648, divisor = -1  →  輸出：2147483647",
-      constraints: "-2^31 <= dividend, divisor <= 2^31 - 1，divisor != 0",
-      rootCause: "累計提交 20 次的宿敵！若把負數轉正數做減法，當 dividend == INT_MIN (-2147483648) 時取負號會超出 32-bit int 上限 (+2147483647) 溢位；若一次只減一個除數遇到 21 億除以 1 則會 TLE。",
-      cTip: "兩招徹底終結：1) 先特判 if (dividend == INT_MIN && divisor == -1) return INT_MAX; 2) 把兩數「統一轉成負數」（因為 32-bit 負數範圍到 -2147483648 比正數大 1，正轉負絕對不溢位！），再用位元倍增每次試減 divisor * 2^k。"
+      statement: "不使用 *、/、% 計算 dividend / divisor 向零截斷的商，超過 INT_MAX 則回傳 INT_MAX。",
+      example: "輸入：dividend = 10, divisor = 3  →  輸出：3",
+      constraints: "-2^31 <= dividend, divisor <= 2^31 - 1",
+      hints: [
+        "【提示 1：演算法方向】唯一會讓結果爆出 32-bit int 的情況只有 `-2147483648 / -1`！先特判掉它，接著為了避免 `-2147483648` 轉正數爆掉，不如反過來把正數都轉成負數！",
+        "【提示 2：推導步驟】設 `a = dividend > 0 ? -dividend : dividend`、`b = divisor > 0 ? -divisor : divisor`（此時 a, b 皆為負數！）。當 `a <= b` 時，找最大的倍增 `val = b`（只要 `val >= INT_MIN / 2 && a <= val + val` 就讓 `val += val`、商倍增 `q += q`），從 `a` 扣掉 `val`。",
+        "【提示 3：純 C 寫法】全程只用加法與負數比較，連左移負數 UB 都避開了，最後依原兩數同號或異號決定商的正負！"
+      ],
+      rootCause: "20 次提交宿敵：INT_MIN 轉正溢位與單步減法 TLE。",
+      cTip: "「特判唯一溢位點 + 統一轉負數倍增」是純 32-bit 環境最乾淨標準解。"
     },
     {
       id: 220,
+      group: "boss",
+      elo: 1920,
       title: "Contains Duplicate III",
       titleZh: "存在索引與數值皆相近的重複元素 III",
       slug: "contains-duplicate-iii",
@@ -419,14 +1026,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-03-15",
       week: 4,
       category: "滑動視窗 + 負數向下取整分桶 (uthash)",
-      statement: "給定整數陣列 nums 以及兩個非負整數 indexDiff 與 valueDiff，請判斷是否存在兩個不同索引 i != j，同時滿足 |i - j| <= indexDiff 且 |nums[i] - nums[j]| <= valueDiff。",
-      example: "輸入：nums = [1, 2, 3, 1], indexDiff = 3, valueDiff = 0  →  輸出：true（i=0 與 j=3 差距 3 <= 3，值差 |1-1|=0 <= 0）",
-      constraints: "2 <= nums.length <= 10^5，-10^9 <= nums[i] <= 10^9，1 <= indexDiff <= nums.length，0 <= valueDiff <= 10^9",
-      rootCause: "第 1 次雙層迴圈 O(N * indexDiff) TLE；第 2 次改用桶映射時，C 語言負數除法向零取整（例如桶寬 w=5 時，-3/5 == 0 與 +3/5 == 0 被誤分進同一個桶，實際差了 6 > 4）導致 WA！",
-      cTip: "令桶寬 w = (long long)valueDiff + 1；正確的負數向下取整桶號公式為：`long long id = x >= 0 ? x / w : ((x + 1) / w) - 1;`。用 uthash 維護最近 indexDiff 個元素的桶：同桶必命中，否則檢查 id-1 與 id+1 相鄰兩桶差值是否 < w，滑出視窗時刪除舊桶，全程 O(N)！"
+      statement: "判斷是否存在 i != j 同時滿足 |i - j| <= indexDiff 且 |nums[i] - nums[j]| <= valueDiff。",
+      example: "輸入：nums = [1, 2, 3, 1], indexDiff = 3, valueDiff = 0  →  輸出：true",
+      constraints: "nums 長度 <= 10^5，數值範圍 ±10^9",
+      hints: [
+        "【提示 1：演算法方向】把數線每 `w = valueDiff + 1` 寬度切成一個桶：落進同一個桶的兩個數差距一定 `<= valueDiff`；落進相鄰桶 (`id-1`, `id+1`) 則拿出來算一次絕對差即可！",
+        "【提示 2：推導步驟】C 語言 `-3 / 5 == 0` 會跟 `+3 / 5 == 0` 撞進同一個桶！負數向下取整桶號必須寫：`x >= 0 ? x / w : ((x + 1) / w) - 1`。",
+        "【提示 3：純 C 寫法】用 `uthash` 存當前視窗最多 `indexDiff` 個桶，當 `i >= indexDiff` 時把 `nums[i - indexDiff]` 對應的桶 `HASH_DEL` 刪掉。"
+      ],
+      rootCause: "負數向零取整除法導致 `-3` 與 `+3` 誤入第 0 桶。",
+      cTip: "負數 floor 除法公式 + `uthash` 維護滑動桶。"
     },
     {
       id: 3518,
+      group: "boss",
+      elo: 2375,
       title: "Smallest Palindromic Rearrangement II",
       titleZh: "字典序第 K 小的迴文重排字串 II",
       slug: "smallest-palindromic-rearrangement-ii",
@@ -437,14 +1051,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-07-29",
       week: 4,
       category: "多項式排列計數 + 組合數溢位截斷",
-      statement: "給定一個本身已是迴文的字串 s 以及正整數 k，請將 s 的字元重新排列成所有「不重複的迴文字串」後，回傳其中「字典序第 k 小」的那一個；若不重複迴文排列總數少於 k，則回傳空字串 \"\"。",
-      example: "輸入：s = \"abba\", k = 2  →  輸出：\"baab\"（所有合法迴文重排依字典序為 1:\"abba\", 2:\"baab\"）；輸入：s = \"aa\", k = 2  →  輸出：\"\"",
-      constraints: "1 <= s.length <= 10^4，1 <= k <= 10^6，s 僅含小寫英文字母且保證可排成迴文",
-      rootCause: "你在第 5 次提交對 s=\"aa\", k=2 輸出了 \"aa\"（應為 \"\"），因為誤用了字元位置循環位移，而非計算剩餘字元的多項式排列總數。",
-      cTip: "迴文字串完全由「左半邊 s[0 .. n/2 - 1]」唯一決定！統計左半邊 a..z 各有幾個，從左到右逐位試填 c = 'a'..'z'：放入 c 後計算剩餘字元排列數 ways = L! / (c_a! c_b! ...)，計算過程中每步若 ways > k 立刻截斷為 k + 1（防止 10000 位階乘溢位！）；若 ways >= k 就確定填 c，否則 k -= ways 試下一個字母，最後鏡像複製到右半邊！"
+      statement: "給定迴文字串 s 與正整數 k，回傳 s 所有不重複迴文重排中字典序第 k 小者；若總數少於 k 則回傳 \"\"。",
+      example: "輸入：s = \"abba\", k = 2  →  輸出：\"baab\"；s = \"aa\", k = 2  →  輸出：\"\"",
+      constraints: "s 長度 <= 10^4，k <= 10^6（此為 2375 分競賽級難題，建議最後再挑戰）",
+      hints: [
+        "【提示 1：演算法方向】這題高達 2375 分，屬於競賽級難題！核心是只需排左半邊 `n/2` 個字元，中間單數個字元固定不動，右半邊鏡像複製。",
+        "【提示 2：推導步驟】左半邊每個位置從 `'a'` 到 `'z'` 試填：計算剩下字元能排出的多項式組合數 `ways`，若 `ways >= k` 代表第 k 小就以這個字母開頭；若 `ways < k` 則 `k -= ways` 換試下一個字母。",
+        "【提示 3：純 C 寫法】算組合數 `C(n, cnt[c])` 連乘時，每步只要超過 `k` 就截斷成 `k + 1`，防止大數溢位！"
+      ],
+      rootCause: "誤用字元輪轉且未處理總排列數小於 k 的情況。",
+      cTip: "此題難度遠超一般面試範圍，建議等前 3 週母題全熟後再當挑戰題玩。"
     },
     {
       id: 3691,
+      group: "boss",
+      elo: 2469,
       title: "Maximum Total Subarray Value II",
       titleZh: "挑選 K 個子陣列的最大極差總和 II",
       slug: "maximum-total-subarray-value-ii",
@@ -455,14 +1076,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-06-10",
       week: 4,
       category: "Sparse Table 區間極值 + Max-Heap 懶惰擴展",
-      statement: "給定長度 n 的整數陣列 nums 與正整數 k。定義任一非空連續子陣列 nums[l..r] 的價值為 max(nums[l..r]) - min(nums[l..r])。請選出 k 個不同的子陣列（只要起點 l 或終點 r 不同即算不同），回傳它們的價值總和最大值。",
-      example: "輸入：nums = [1, 3, 2], k = 2  →  輸出：4（最佳選 [0,1]=[1,3] 價值 2，以及 [0,2]=[1,3,2] 價值 2，總和 4）",
-      constraints: "1 <= n <= 5 * 10^4，1 <= k <= min(10^5, n*(n+1)/2)，0 <= nums[i] <= 10^9",
-      rootCause: "所有子陣列共有 n*(n+1)/2 ≈ 1.25 * 10^9 個，無法全部枚舉排序；且直接貪心縮減雙端容易漏掉同起點不同終點的高分區間。",
-      cTip: "關鍵單調性：固定左端點 l 時，當右端點 r 往左縮減為 r-1，區間價值 max - min 只會變小或持平（絕不變大）！1) 先建 O(N log N) Sparse Table 支援 O(1) 查詢任意 [l, r] 的 max - min；2) 將所有 n 個最長區間 (val(l, n-1), l, n-1) 放進手刻 Max-Heap；3) 重複 k 次彈出堆頂最大 (v, l, r) 累加至 long long ans，若 l < r 則將 (val(l, r-1), l, r-1) 推入堆中！總時間 O((N + K) log N)。"
+      statement: "子陣列價值為 max - min，從長度 n 陣列選出 k 個不同連續子陣列使總價值最大。",
+      example: "輸入：nums = [1, 3, 2], k = 2  →  輸出：4",
+      constraints: "n <= 5 * 10^4，k <= 10^5（2469 分頂尖競賽題，放最後壓軸即可）",
+      hints: [
+        "【提示 1：演算法方向】高達 2469 分的週賽壓軸題！固定左端點 `l` 時，`[l, n-1]` 的極差最大，往左縮成 `[l, r-1]` 極差單調不增。",
+        "【提示 2：推導步驟】預處理 Sparse Table O(1) 查區間極差，將所有 `[l, n-1]` 丟進 Max-Heap，重複彈出最大者 k 次並推入 `[l, r-1]`。",
+        "【提示 3：純 C 寫法】需結合二維倍增表與手刻 Heap，屬於 Guardian 級練習題，初期完全不必強求。"
+      ],
+      rootCause: "無法枚舉 O(N²) 個子陣列。",
+      cTip: "競賽壓軸題（2469 分），面試幾乎不考此等級，留到最後享受挑戰即可。"
     },
     {
       id: 494,
+      group: "boss",
+      elo: 1560,
       title: "Target Sum",
       titleZh: "目標和（加減號指派方案數）",
       slug: "target-sum",
@@ -471,16 +1099,23 @@ window.LEETCODE_INITIAL_DATA = {
       attempts: 8,
       lastResult: "Accepted (8 tries)",
       lastDate: "2026-11-18",
-      week: 1,
+      week: 4,
       category: "0/1 背包 DP 含 0 元素邊界",
-      statement: "給定非負整數陣列 nums 與整數 target。你必須在每個數字前面加上 '+' 或 '-' 號，求共有多少種不同的符號指派方式，能讓整個運算式的結果恰好等於 target。",
-      example: "輸入：nums = [1, 1, 1, 1, 1], target = 3  →  輸出：5；易錯測資：nums = [1, 0], target = 1  →  輸出：2（+1+0 與 +1-0 算兩種！）",
-      constraints: "1 <= nums.length <= 20，0 <= nums[i] <= 1000，-1000 <= target <= 1000",
-      rootCause: "化簡為子集和 P = (sum + target) / 2 的 0/1 背包後，第 2~6 次提交卡在 nums = [1, 0], target = 1（輸出 1 預期 2），因為內層迴圈寫 j > 0 而沒讓 j 跑到 0。",
-      cTip: "一維背包內層務必寫 `for (int j = P; j >= nums[i]; j--) dp[j] += dp[j - nums[i]];` —— 當 nums[i] == 0 時，j 會跑到 0 執行 `dp[0] += dp[0]` 自動乘以 2！"
+      statement: "在非負整數陣列 nums 每個數字前加 '+' 或 '-'，求運算結果等於 target 的方法數。",
+      example: "輸入：nums = [1, 1, 1, 1, 1], target = 3  →  輸出：5；nums = [1, 0], target = 1  →  輸出：2",
+      constraints: "1 <= nums.length <= 20，0 <= nums[i] <= 1000",
+      hints: [
+        "【提示 1：演算法方向】設加正號的數字總和為 `P`，加負號的總和就是 `sum - P`，相減 `P - (sum - P) = target`，所以 `P = (sum + target) / 2`！",
+        "【提示 2：推導步驟】若 `sum + target < 0` 或 `(sum + target) % 2 != 0` 直接回傳 0；否則就是從 `nums` 挑數字湊出 `P` 的 0/1 背包方法數。",
+        "【提示 3：純 C 寫法】內層寫 `for (int j = P; j >= nums[i]; j--) dp[j] += dp[j - nums[i]];` —— 務必包含 `j == 0` 才能正確處理 `nums[i] == 0`！"
+      ],
+      rootCause: "卡在 nums = [1, 0] 含 0 元素時方案數未翻倍。",
+      cTip: "背包轉化公式 `P = (sum + target) / 2` + 內層迴圈 `j >= nums[i]`。"
     },
     {
       id: 662,
+      group: "boss",
+      elo: 1640,
       title: "Maximum Width of Binary Tree",
       titleZh: "二元樹的最大寬度",
       slug: "maximum-width-of-binary-tree",
@@ -489,16 +1124,23 @@ window.LEETCODE_INITIAL_DATA = {
       attempts: 8,
       lastResult: "Accepted (8 tries)",
       lastDate: "2026-11-12",
-      week: 2,
+      week: 3,
       category: "BFS 完全二元樹編號正規化",
-      statement: "給定二元樹根節點 root，每一層的寬度定義為該層「最左非空節點」到「最右非空節點」之間的長度（中間缺失的 null 空位也要比照完全二元樹計入寬度），求所有層當中的最大寬度。",
-      example: "輸入：root = [1, 3, 2, 5, 3, null, 9]  →  輸出：4（第三層從 5 到 9 對應完全二元樹位置 [5, 3, null, 9]，寬度為 4）",
-      constraints: "樹中節點數範圍 [1, 3000]",
-      rootCause: "前 7 次嘗試遭遇 WA 與 RE：當樹退化成深達 3000 層的斜樹時，左子節點 `2 * idx`、右子節點 `2 * idx + 1` 會超過 64-bit 範圍（2^3000 溢位）！",
-      cTip: "每一層 BFS 開始時，先取該層第一個節點的編號 `unsigned long long base = q[head].idx;`，在計算下一層子節點時改用相對偏移 `(cur.idx - base) * 2` 與 `* 2 + 1`，每層歸零起點同時保持同層差值不變！"
+      statement: "求二元樹各層最左非空節點到最右非空節點的最大寬度（中間空位比照完全二元樹計入）。",
+      example: "輸入：root = [1, 3, 2, 5, 3, null, 9]  →  輸出：4",
+      constraints: "節點數 [1, 3000]",
+      hints: [
+        "【提示 1：演算法方向】先練熟母題 `#102 二元樹層序走訪`，在 Queue 裡除了存節點指標，多存一個 `unsigned long long idx` 編號！",
+        "【提示 2：推導步驟】為了防止 3000 層乘 2 溢位，每層開始時記下該層第一個節點 `base = q[head].idx`，算子節點時改存 `(cur.idx - base) * 2` 與 `* 2 + 1`。",
+        "【提示 3：純 C 寫法】該層寬度即為該層最後一個節點與第一個節點的 `idx` 差值 `+ 1`。"
+      ],
+      rootCause: "深樹節點編號 2*idx 溢位。",
+      cTip: "每層減去最左 `base` 歸零偏移量。"
     },
     {
       id: 443,
+      group: "foundation",
+      elo: 1390,
       title: "String Compression",
       titleZh: "原地字元陣列壓縮",
       slug: "string-compression",
@@ -509,14 +1151,21 @@ window.LEETCODE_INITIAL_DATA = {
       lastDate: "2026-11-08",
       week: 1,
       category: "雙指標原地讀寫與 ASan 短路邊界",
-      statement: "給定字元陣列 chars，請將連續重複的字元「原地 (in-place, O(1) 空間)」壓縮為「字元 + 重複次數」（若只出現 1 次則不寫數字，次數 >= 10 則拆成多個數字字元如 '1','2'），並回傳壓縮後的新長度。",
-      example: "輸入：chars = ['a','a','b','b','c','c','c']  →  原地改為 ['a','2','b','2','c','3'] 並回傳長度 6",
+      statement: "將字元陣列連續重複字元原地壓縮為「字元 + 次數」（1 次不寫數字），回傳壓縮後長度。",
+      example: "輸入：['a','a','b','b','c','c','c']  →  ['a','2','b','2','c','3']，回傳 6",
       constraints: "1 <= chars.length <= 2000",
-      rootCause: "第 6 次提交觸發 AddressSanitizer: heap-buffer-overflow，因為在讀到最後一個元素時先存取了 chars[read + 1] 才檢查 read + 1 < charsSize。",
-      cTip: "雙指標標準結構：外層 `while (read < n)` 鎖定組首字元 `char ch = chars[read];`，內層 `while (read < n && chars[read] == ch) { read++; cnt++; }`，完全不需要偷看 `read + 1`，乾淨零越界！"
+      hints: [
+        "【提示 1：演算法方向】不要比較 `chars[read] == chars[read + 1]`！改在每組開頭先記下 `char ch = chars[read];`，然後往右數有幾個等於 `ch`。",
+        "【提示 2：推導步驟】內層 `while (read < n && chars[read] == ch) { read++; cnt++; }`，完全不會碰到 `read + 1` 越界問題！",
+        "【提示 3：純 C 寫法】若 `cnt > 1`，可用 `char buf[12]; int len = snprintf(buf, sizeof(buf), \"%d\", cnt);` 再逐字寫入 `chars[write++]`！"
+      ],
+      rootCause: "先讀 chars[read + 1] 才判邊界觸發 ASan 越界。",
+      cTip: "鎖定組首字元 `ch` + `snprintf` 轉數字字元，簡潔安全。"
     },
     {
       id: 862,
+      group: "boss",
+      elo: 2307,
       title: "Shortest Subarray with Sum at Least K",
       titleZh: "和至少為 K 的最短連續子陣列（含負數）",
       slug: "shortest-subarray-with-sum-at-least-k",
@@ -525,71 +1174,137 @@ window.LEETCODE_INITIAL_DATA = {
       attempts: 2,
       lastResult: "Accepted (10 ms)",
       lastDate: "2026-11-22",
-      week: 3,
+      week: 4,
       category: "64位元前綴和 + 單調遞增雙端佇列",
-      statement: "給定一個「可能包含負數」的整數陣列 nums 與正整數 k，請找出元素總和「至少 >= k」的最短非空連續子陣列長度；若不存在則回傳 -1。",
-      example: "輸入：nums = [2, -1, 2], k = 3  →  輸出：3（整段總和為 3，最短長度為 3）",
-      constraints: "1 <= nums.length <= 10^5，-10^5 <= nums[i] <= 10^5，1 <= k <= 10^9",
-      rootCause: "第 1 次因 int 前綴和溢位與負數情況下佇列彈出條件失誤而 WA，第 2 次改用 long long 前綴和搭配單調雙端佇列 10ms 漂亮通過！",
-      cTip: "含負數時一般雙指標滑動視窗不成立！用 `long long pref[n+1]` 搭配手刻陣列 Deque `dq[]`：1) 若 `pref[i] - pref[dq[head]] >= k` 更新最短答案並 `head++`；2) 若 `pref[i] <= pref[dq[tail-1]]` 則 `tail--` 淘汰又大又舊的前綴。"
+      statement: "給定可含負數的整數陣列 nums 與正整數 k，找出總和 >= k 的最短非空連續子陣列長度。",
+      example: "輸入：nums = [2, -1, 2], k = 3  →  輸出：3",
+      constraints: "長度 <= 10^5，含負數（2307 分高難度題，先前若有參考 AI 建議留到最後盲測驗證）",
+      hints: [
+        "【提示 1：演算法方向】這題分數高達 2307 分！因為有負數不能像 #209 用普通滑動視窗，必須對 `long long` 前綴和陣列維護單調遞增 Deque。",
+        "【提示 2：推導步驟】隊首若滿足 `pref[i] - pref[dq[head]] >= k` 就更新答案並彈出（因為往後只會更長）；隊尾若 `pref[dq[tail-1]] >= pref[i]` 也彈出（因為 `i` 更小又更靠右，完全取代舊的）。",
+        "【提示 3：純 C 寫法】手刻 `int dq[100005]; int head = 0, tail = 0;`，等基礎母題全熟後再回來挑戰不看提示重寫。"
+      ],
+      rootCause: "先前若有查詢 AI 才寫出，建議等打底完成後再盲寫驗收是否真正吸收。",
+      cTip: "比較 #209（全正數用雙指標）與 #862（含負數用前綴和+單調佇列）的差異。"
     }
   ],
 
-  studyPlan: [
+  // ================= PLAN A (NEW DEFAULT): 階梯打底課表（戒斷 AI・經典母題 28 日） =================
+  foundationPlan: [
     {
       week: 1,
-      theme: "Week 1｜C 語言容器替換 ＆ 陣列邊界零失誤",
-      goal: "消滅 Runtime Error 越界與負數取模錯誤，熟練靜態布林查表與 uthash.h。",
+      theme: "Week 1（打底篇）｜純 C 陣列、雙指標與滑動視窗母題（1200 → 1400 分）",
+      goal: "完全戒斷直接看 AI 程式碼！把雙指標與滑動視窗 4 大母題練成肌肉記憶，順手輕鬆收掉 2 題簡單舊錯題。",
       days: [
-        { day: 1, title: "陣列開 MAX+5 防越界：重戰 #3718 最小缺失的 K 倍數", warmup: "閱讀 #3718 題意與過去 hash[100] 越界原因", mainTask: "重寫 #3718（找出陣列中最小未出現的 k 倍數），要求 1 次 AC", review: "建立看 Constraints 開陣列緩衝 +5 的固定習慣", problemId: 3718 },
-        { day: 2, title: "O(1) 布林查表消滅 TLE：重戰 #3217 刪除鏈結串列指定節點", warmup: "複習 Dummy Head 單向鏈結串列刪除寫法", mainTask: "用 bool seen[100005] 預處理 + 單趟掃描解開 #3217", review: "整理：值域 <= 10^5 開靜態表 vs 值域 > 10^6 用 uthash", problemId: 3217 },
-        { day: 3, title: "uthash 入門與並列極值：重戰 #599 兩份清單最小索引和", warmup: "在「C 模板庫」閱讀 uthash_map.c 基本結構", mainTask: "解開 #599（找出兩陣列共同字串且索引相加最小者）", review: "確認更新更小值時重置 *returnSize = 0 的標準寫法", problemId: 599 },
-        { day: 4, title: "小範圍直接統計法：重戰 #3471 最大的幾乎缺失整數", warmup: "比較「硬寫特判 k=1, k=n」與「n<=50 直接枚舉視窗計數」的穩定度", mainTask: "用視窗去重計數法一次 AC #3471", review: "記住：當 N <= 50 時，寫最直白不易漏特例的 O(N²) 反而是上策", problemId: 3471 },
-        { day: 5, title: "C 負數同餘取模鐵律：重戰 #1497 陣列配對整除 K", warmup: "手算 -3 % 5 在 C 的結果並推導 ((x % k) + k) % k", mainTask: "解開 #1497（判斷陣列能否兩兩配對使和被 k 整除）", review: "檢查餘數 0 與餘數 k/2 的偶數次配對條件", problemId: 1497 },
-        { day: 6, title: "奇偶中心擴展與 '\\0' 結尾：重戰 #5 最長迴文子字串", warmup: "複習 #443 字串壓縮的雙指標短路保護寫法", mainTask: "用中心擴展法解開 #5 Longest Palindromic Substring", review: "確認 C 字串 malloc(len + 1) 與結尾補 '\\0'", problemId: 5 },
-        { day: 7, title: "Week 1 週復盤：盲寫 #494 目標和（含 0 元素背包）", warmup: "在行動版完成一輪「C 抓蟲挑戰」8 題全對", mainTask: "不看筆記重寫 #494 Target Sum，驗證 nums=[1,0] 邊界一次過", review: "盤點 Week 1 六道舊錯題是否全數標記「已擊破」", problemId: 494 }
+        { day: 1, title: "一維狀態維護起手式：#121 買賣股票最佳時機", warmup: "閱讀三階段防爆雷規則：前 15 分鐘絕不點開任何提示", mainTask: "獨立解開 #121（體會用單變數記錄左邊歷史最小值的思想）", review: "若一次寫出，在「實力評估」將 #121 標記為獨立通過", problemId: 121 },
+        { day: 2, title: "原地快慢雙指標母題：#283 移動零", warmup: "用 5 分鐘不看筆記重看昨天 #121 邏輯", mainTask: "獨立解開 #283 Move Zeroes（區分 read 與 write 雙指標職責）", review: "記住 write 指標永遠指向下一個要寫入的合法位置", problemId: 283 },
+        { day: 3, title: "排序陣列左右夾擠母題：#167 兩數之和 II", warmup: "複習 C 語言動態配置回傳陣列與設定 *returnSize", mainTask: "獨立解開 #167 Two Sum II（O(N) 時間、O(1) 空間）", review: "確認何時用同向快慢指標 (#283)、何時用相向左右指標 (#167)", problemId: 167 },
+        { day: 4, title: "正整數最短滑動視窗母題：#209 總和 >= Target 最短子陣列", warmup: "先畫 nums=[2,3,1,2,4,3], target=7 手推視窗伸縮過程", mainTask: "挑戰不看 Code 寫出 #209（卡關超過 15m 只准點開提示 1！）", review: "若看過提示才寫出，務必約定明天前 10m 空白重寫一次", problemId: 209 },
+        { day: 5, title: "求最長滑動視窗母題：#3 無重複字元的最長子字串", warmup: "若昨天 #209 有看提示，先花 10m 空白畫面盲寫 #209", mainTask: "用 int cnt[128] 頻率表搭配滑動視窗解開 #3", review: "對比 #209（求最短：合法時縮左界）與 #3（求最長：不合法時縮左界）", problemId: 3 },
+        { day: 6, title: "驗收戰：收掉第 1 道舊錯題 #3718 最小缺失 K 倍數 + 複習 #443", warmup: "檢查 #3718 的範圍上限 100 陣列該開多大", mainTask: "完全不靠 AI，自己一次 AC 舊錯題 #3718，並重寫 #443 字串壓縮", review: "去錯題本把 #3718 標記為「已擊破」！感受靠自己過關的踏實感", problemId: 3718 },
+        { day: 7, title: "Week 1 無提示盲寫大驗收（檢驗真功夫）", warmup: "關掉所有參考視窗與筆記", mainTask: "限時 40 分鐘連續從空白畫面重寫 #209 與 #3，必須零提示 AC", review: "能隔日盲寫出來才算真正學會！完成本週打底", problemId: 209 }
       ]
     },
     {
       week: 2,
-      theme: "Week 2｜前綴狀態映射 ＆ 結構體排序置換環",
-      goal: "掌握 Prefix Sum 首次位置查表、雙區間 DP，以及最少交換次數的置換環模型。",
+      theme: "Week 2（打底篇）｜鏈結串列、堆疊與前綴和雜湊家族（1230 → 1610 分）",
+      goal: "打通純 C 指標串列、手刻 Stack，以及從靜態前綴和一路爬到 uthash 的完整階梯！",
       days: [
-        { day: 8, title: "0 轉 -1 前綴偏移表：重戰 #525 等量 0 與 1 最長子陣列", warmup: "行動版跑一次「子陣列/區間和決策樹」", mainTask: "解開 #525 Contiguous Array（務必初始化 first[offset] = -1）", review: "熟記：求最長合法區間 → 只記錄狀態第一次出現的位置", problemId: 525 },
-        { day: 9, title: "滑動視窗 + 前綴最佳長度：重戰 #1477 兩段不重疊目標和子陣列", warmup: "畫圖理解為何貪心先挑最短區間會破壞兩段組合", mainTask: "維護 best[i] 左前綴最短長度，一次 AC #1477", review: "收錄「枚舉右段 + 查左段歷史最優」雙區間通用模型", problemId: 1477 },
-        { day: 10, title: "結構體排序 + 置換環：重戰 #3551 按數位和排序最少交換", warmup: "閱讀「C 模板庫」cycle_decomposition.c 與安全比較器", mainTask: "用 qsort 雙鍵排序 + Visited 找環攻克 #3551（終結 4 次 WA）", review: "牢記結論：任意排序最少交換次數 = Σ(每個置換環長度 - 1)", problemId: 3551 },
-        { day: 11, title: "全 0 組合特判與 64位元取模：重戰 #1573 分割二元字串", warmup: "檢查先前 160/164 卡在 s=\"0000\" 的原因", mainTask: "補齊 ones == 0 的 C(n-1, 2) 特判與 long long 乘法，攻克 #1573", review: "確認送出前必刪除所有測試用 printf（避免 OLE）", problemId: 1573 },
-        { day: 12, title: "2D 座標編碼 + bsearch：重戰 #874 模擬行走機器人", warmup: "複習 stdlib.h 內建 bsearch 的參數寫法", mainTask: "將障礙物座標壓成 64-bit 整數二分查詢，攻克 #874", review: "注意題目問「全程歷史最大距離平方」而非終點位置", problemId: 874 },
-        { day: 13, title: "二元樹層序編號正規化複習：重溫 #662 二元樹最大寬度", warmup: "複習為何 3000 層斜樹連 unsigned long long 都會溢位", mainTask: "快速重寫 #662 驗證每層減去 base 編號的寫法手感", review: "整理所有樹與圖 BFS 常見溢位點", problemId: 662 },
-        { day: 14, title: "Week 2 週復盤與無提示重測", warmup: "行動版翻閱「前綴和與同餘」、「排序與圖論技巧」觀念卡", mainTask: "挑本週最卡的 1 題（如 #3551 或 #1477）關掉提示獨立重寫", review: "檢視近兩週新提交的一次通過率是否穩定站上 65%", problemId: 3551 }
+        { day: 8, title: "軟韌必考指標基本功：#206 反轉鏈結串列 → 收掉舊錯題 #3217", warmup: "在紙上畫出 prev, cur, next 三指標轉向順序", mainTask: "10 分鐘盲寫 #206，接著用布林查表 + Dummy Node 收掉舊錯題 #3217！", review: "把舊錯題 #3217（曾 TLE）正式標記為「已擊破」！", problemId: 206 },
+        { day: 9, title: "純 C 陣列模擬堆疊：#20 有效的括號", warmup: "複習昨天 Dummy Node 刪串列節點為何 cur 不前進", mainTask: "用 char stack[10005] 與 int top = 0 獨立一次 AC #20", review: "檢查是否同時防住了全左括號與全右括號兩種邊界", problemId: 20 },
+        { day: 10, title: "單調堆疊標準母題：#739 每日溫度", warmup: "以昨天手刻 Stack 為基礎，思考 Stack 裡改存「索引 i」的好處", mainTask: "挑戰獨立推導並寫出 #739 Daily Temperatures", review: "熟記：找下一個更大元素 → 維護單調遞減索引堆疊", problemId: 739 },
+        { day: 11, title: "前綴和階梯第 1 階：#303 靜態區間和查詢", warmup: "若昨天 #739 有看提示，先花 10m 空白重寫 #739", mainTask: "用長度 n + 1 的 pref 陣列（pref[0] = 0）實作 #303", review: "熟記 `pref[right + 1] - pref[left]` 免特判公式", problemId: 303 },
+        { day: 12, title: "前綴和階梯第 2 階（關鍵突破日）：#560 和為 K 的子陣列", warmup: "在「C 模板庫」閱讀 uthash_map.c，自己親手敲一遍結構定義", mainTask: "結合前綴和與 uthash 解開 #560（注意初始化 put(0, 1)！）", review: "這題若看過模板很正常，把程式碼關掉自己從頭再敲一次！", problemId: 560 },
+        { day: 13, title: "前綴和階梯第 3 階：用剛學的招式收掉舊錯題 #525 + 練 #974", warmup: "10 分鐘默寫昨天 #560 核心邏輯", mainTask: "把 0 變 -1 直接解開舊錯題 #525！有餘力再看同餘母題 #974", review: "見證階梯威力：先學會 #560 母題，舊錯題 #525 瞬間變簡單！", problemId: 525 },
+        { day: 14, title: "Week 2 無提示盲寫大驗收", warmup: "行動版玩一輪「純 C 查找與容器替代」決策樹", mainTask: "空白畫面限時盲寫 #560（含 uthash）與 #739（單調堆疊）", review: "在「實力評估」更新 #206, #20, #560, #739 的盲測結果", problemId: 560 }
       ]
     },
     {
       week: 3,
-      theme: "Week 3｜樹狀陣列 (Fenwick Tree) ＆ 大測資降維技巧",
-      goal: "補齊純 C 動態區間和神器 BIT，並掌握值域開桶削峰與十進位前綴提取。",
+      theme: "Week 3（打底篇）｜二分搜尋（含二分答案）與樹／網格 DFS・BFS（1250 → 1520 分）",
+      goal: "固定一套絕不死迴圈的二分模板，並把純 C 網格 DFS 與陣列 Queue BFS 練到滾瓜爛熟。",
       days: [
-        { day: 15, title: "15 行樹狀陣列鑄劍日：攻克 #307 動態區間和查詢", warmup: "閱讀「C 模板庫」fenwick_tree.c 理解 lowbit = x & (-x)", mainTask: "實作 Fenwick Tree 通過 #307 Range Sum Query - Mutable 第 16 筆大測資", review: "練習不看參考在 3 分鐘內默寫出 bitAdd 與 bitQuery", problemId: 307 },
-        { day: 16, title: "值域開桶整批削峰：攻克 #2333 最小差值平方和", warmup: "理解為何 K <= 10^9 時必須按高度整批往下壓平", mainTask: "開 count[100005] 差值桶，由高往低整批扣減攻克 #2333", review: "比較「開桶削峰 O(MAX_V)」與「對最終高度二分搜」兩種寫法", problemId: 2333 },
-        { day: 17, title: "十進位前綴壓縮：攻克 #3756 串接區間非零數字乘數位和 II", warmup: "推導十進位子區間提取公式 val[R] - val[L] * 10^cnt", mainTask: "預處理非零個數、數位和與十進位前綴模數，O(1) 回答每筆查詢攻克 #3756", review: "注意模減法必寫 `(a - b % MOD + MOD) % MOD` 防止負餘數", problemId: 3756 },
-        { day: 18, title: "單調雙端佇列強化：重溫 Hard #862 和至少為 K 的最短子陣列", warmup: "複習你在 #862 10ms AC 的 Deque 隊首與隊尾彈出邏輯", mainTask: "挑戰同型經典題 LeetCode #239 Sliding Window Maximum", review: "將單調佇列模板加入個人筆記", problemId: 862 },
-        { day: 19, title: "圖論最短路徑補強（Dijkstra 演練）", warmup: "檢視技能矩陣：目前 Shortest Path 僅 3 題", mainTask: "前往 LeetCode 練習 #743 Network Delay Time（C 語言鄰接矩陣/手刻堆 Dijkstra）", review: "補足純 C 圖論最短路徑實戰經驗", problemId: 307 },
-        { day: 20, title: "對答案二分搜尋專項練習", warmup: "複習你在 #1283 / #2187 寫過的二分答案邊界條件", mainTask: "挑 1 題 Binary Search Medium 新題，目標第 1 次 Submit 直接 AC", review: "確認 `left + (right - left) / 2` 與上下界估算無溢位", problemId: 2333 },
-        { day: 21, title: "Week 3 週復盤：盲寫 Fenwick Tree 驗收", warmup: "行動版觀念卡全數評測一輪", mainTask: "空白檔案盲寫 #307 樹狀陣列並檢討本週 3 道舊 TLE 題", review: "三大 TLE 舊題（#307, #2333, #3756）全數清零！", problemId: 307 }
+        { day: 15, title: "終結二分死迴圈：#34 排序陣列找目標首尾位置", warmup: "閱讀 #704/#34 的閉區間 lowerBound 萬用寫法", mainTask: "只寫一個 lowerBound 函式同時解出 #34 的起點與終點", review: "從今天起固定只用 `while (l <= r)` 閉區間寫法，不再混用", problemId: 704 },
+        { day: 16, title: "二段性二分母題：#153 尋找旋轉排序陣列最小值", warmup: "花 5 分鐘默寫昨天的 lowerBound 函式", mainTask: "拿 nums[mid] 與 nums[n-1] 比較，獨立一次 AC #153", review: "更新「實力評估」中 #153 的測試狀態", problemId: 153 },
+        { day: 17, title: "對答案二分搜尋母題：#875 愛吃香蕉的珂珂", warmup: "推導無條件進位整數除法 `(a + b - 1) / b`", mainTask: "對吃香蕉速度二分搜尋解開 #875（注意耗時加總用 long long！）", review: "掌握「題目問最小可能速度/容量 → 對答案二分檢查」模型", problemId: 875 },
+        { day: 18, title: "純 C 手刻 Queue 樹層序母題：#102 二元樹層序走訪", warmup: "複習 LeetCode C 二維陣列回傳參數 returnColumnSizes 用法", mainTask: "用 `q[2005]` 與 `levelSize = tail - head` 獨立解開 #102", review: "這套分層寫法就是後續解 #662 樹寬度與圖最短步數的骨架", problemId: 102 },
+        { day: 19, title: "2D 網格連通塊母題：#200 島嶼數量", warmup: "寫出四方向位移陣列 `dr[4] = {-1,1,0,0}, dc[4] = {0,0,-1,1}`", mainTask: "用 DFS 沉島法獨立在 15 分鐘內一次 AC #200", review: "確認進入 DFS 第一步判越界、第二步立刻改值標記", problemId: 200 },
+        { day: 20, title: "多源同步擴散 BFS 母題：#994 腐爛的橘子", warmup: "思考為何「求最短擴散分鐘數」必須用 BFS 而不能用 DFS", mainTask: "將所有初始爛橘子同時入隊，獨立解開 #994", review: "牢記 BFS 入隊當下立刻改值標記，絕不等出隊才標記！", problemId: 994 },
+        { day: 21, title: "Week 3 無提示盲寫驗收 + 順手收掉 #3471 與 #5", warmup: "關掉提示盲寫 #875 或 #200 其一", mainTask: "回頭輕鬆收掉兩道舊錯題：#3471（n<=50 視窗統計）與 #5（中心擴展）", review: "你的舊錯題已經不知不覺清掉快一半了！", problemId: 5 }
       ]
     },
     {
       week: 4,
-      theme: "Week 4｜位元無號防禦、負數分桶與三大 Hard 終極討伐",
-      goal: "解決位元 UB 與 INT_MIN 溢位宿敵，一舉清空最後 3 道 Hard 未過關題！",
+      theme: "Week 4（打底篇）｜一維動態規劃、背包、位元與圖論拓撲母題（1450 → 1660 分）",
+      goal: "打通 DP 狀態轉移與 C 語言靜態鄰接表拓撲排序，完成 10 題無 AI 實力重測邁向 1550+！",
       days: [
-        { day: 22, title: "位元雙題連破：#201 區間位元 AND ＆ #137 只出現一次的數字 II", warmup: "複習 `right &= (right - 1)` 與無號左移 `1U << b`", mainTask: "同一時段連續攻克 #201 與 #137 兩道位元題", review: "記牢：C 語言位移第 31 bit 永遠加 U 後綴 (`1U << 31`)", problemId: 201 },
-        { day: 23, title: "終結 20 次失敗宿敵：#29 兩數相除（不用乘除模）", warmup: "理解為何把正數轉負數算可完美避開 -2147483648 溢位", mainTask: "以「特判 INT_MIN/-1 + 全轉負數倍增試減」乾淨擊破 #29", review: "把困擾多年的 20 次提交舊帳正式歸零！", problemId: 29 },
-        { day: 24, title: "Hard 討伐戰 (1)：#220 存在索引與數值皆相近的重複元素 III", warmup: "手推負數向下取整桶號公式 `x >= 0 ? x/w : ((x+1)/w) - 1`", mainTask: "結合 uthash 滑動視窗與鄰桶檢查，O(N) 攻克 Hard #220", review: "總結分桶法如何把「區間範圍查詢」降維成 O(1) 查表", problemId: 220 },
-        { day: 25, title: "Hard 討伐戰 (2)：#3518 字典序第 K 小的迴文重排字串 II", warmup: "複習多項式排列數計算時如何 `if (ways > k) ways = k + 1` 防溢位", mainTask: "對左半邊逐位試填 a..z 並鏡像輸出，攻克 Hard #3518", review: "確認當總排列數 < k 時正確回傳空字串 \"\"", problemId: 3518 },
-        { day: 26, title: "Hard 討伐戰 (3)：#3691 挑選 K 個子陣列的最大極差總和 II", warmup: "理解固定左端點時區間極差隨右端點遞減的單調性", mainTask: "建 Sparse Table RMQ + 手刻 Max-Heap 擴展 K 次攻克 Hard #3691", review: "達成帳號 20 題 Attempted 未過關題全數清零里程碑！", problemId: 3691 },
-        { day: 27, title: "限時模擬測驗：60 分鐘連解 2 題未知 Medium", warmup: "深呼吸，套用前 5 分鐘列 4 組極端測資 SOP", mainTask: "隨機開 2 題新 Medium，追求零 WA / 零 RE 一次過關", review: "紀錄時間分配與除錯效率變化", problemId: 3551 },
-        { day: 28, title: "滿月總結與匯出備份", warmup: "檢視行動版觀念卡是否 10 張全數達到「已熟練」", mainTask: "檢查錯題本是否還有「需複習」項目，匯出 JSON 進度備份", review: "制定下一階段衝刺 450 題與 Graph / DP 進階目標", problemId: 3691 }
+        { day: 22, title: "一維 DP 起點：#198 打家劫舍（選與不選模型）", warmup: "在紙上寫出 dp[i] 的中文定義與轉移方程再開始敲鍵盤", mainTask: "獨立解開 #198 House Robber，並試著壓縮成兩個變數滾動", review: "更新「實力評估」中 #198 的狀態", problemId: 198 },
+        { day: 23, title: "背包 DP 母題：#322 零錢兌換（最少硬幣數）", warmup: "思考為何初始化無限大要用 `amount + 1` 而非 `INT_MAX`", mainTask: "獨立寫出 #322 Coin Change，體會一維 DP 遞推順序", review: "比較 #198 與 #322 狀態轉移的異同", problemId: 322 },
+        { day: 24, title: "0/1 背包實戰驗收：重戰 #494 目標和", warmup: "複習 `P = (sum + target) / 2` 推導過程", mainTask: "完全不看舊 Code 重寫 #494 Target Sum（驗證含 0 元素一次過）", review: "確認內層倒序迴圈 `j >= nums[i]` 的原理已徹底想通", problemId: 494 },
+        { day: 25, title: "位元與負數同餘收網：收掉舊錯題 #201 ＆ #1497", warmup: "複習 `right &= (right - 1)` 與 `((x % k) + k) % k`", mainTask: "一次攻克舊錯題 #201 區間位元 AND 與 #1497 陣列配對整除 K", review: "兩道曾卡關的舊題靠基礎觀念正面擊破！", problemId: 201 },
+        { day: 26, title: "圖論拓撲排序母題：#207 課程表（先修課環檢測）", warmup: "閱讀 #207 提示 3 的純 C `head / to / nxt` 靜態陣列建圖法", mainTask: "不靠 AI 獨立手刻入度陣列 Kahn's BFS 解開 #207", review: "這套純 C 建圖模板能通殺接下來第 2 個月的所有圖論題！", problemId: 207 },
+        { day: 27, title: "滿月「無 AI 實力評估」總驗收日", warmup: "切到工作台「實力評估」分頁，準備計時器", mainTask: "將尚未測驗的基準母題全部在無 AI 狀態下實測完畢", review: "檢視系統算出的真實獨立分數是否已從 1420 推進至 1550+！", problemId: 207 },
+        { day: 28, title: "階梯畢業典禮 ＆ 切換至「進階錯題課表」", warmup: "匯出一份滿月 JSON 進度備份", mainTask: "檢視本週需重寫的題目，準備下個月切回「課表 B」收割剩餘高分錯題！", review: "地基打穩後，回去看原本 1800 分的題目將不再天書！", problemId: 1477 }
+      ]
+    }
+  ],
+
+  // ================= PLAN B (ORIGINAL): 進階錯題清零課表（原 20 題宿敵突破 28 日） =================
+  studyPlan: [
+    {
+      week: 1,
+      theme: "Week 1（進階錯題篇）｜C 語言容器替換 ＆ 陣列邊界零失誤",
+      goal: "建議先完成「階梯打底課表」再執行本計畫，專門清空帳號內 20 道未過關錯題。",
+      days: [
+        { day: 1, title: "陣列開 MAX+5 防越界：重戰 #3718 最小缺失的 K 倍數", warmup: "閱讀 #3718 題意與過去 hash[100] 越界原因", mainTask: "重寫 #3718，要求 1 次 AC", review: "建立看 Constraints 開陣列緩衝 +5 的固定習慣", problemId: 3718 },
+        { day: 2, title: "O(1) 布林查表消滅 TLE：重戰 #3217 刪除鏈結串列指定節點", warmup: "複習 Dummy Head 單向鏈結串列刪除寫法", mainTask: "用 bool seen[100005] 預處理 + 單趟掃描解開 #3217", review: "整理：值域 <= 10^5 開靜態表 vs 值域 > 10^6 用 uthash", problemId: 3217 },
+        { day: 3, title: "uthash 入門與並列極值：重戰 #599 兩份清單最小索引和", warmup: "在「C 模板庫」閱讀 uthash_map.c 基本結構", mainTask: "解開 #599", review: "確認更新更小值時重置 *returnSize = 0 的標準寫法", problemId: 599 },
+        { day: 4, title: "小範圍直接統計法：重戰 #3471 最大的幾乎缺失整數", warmup: "比較硬寫特判與 n<=50 直接枚舉視窗計數的穩定度", mainTask: "用視窗去重計數法一次 AC #3471", review: "當 N <= 50 時，寫最直白不易漏特例的做法反而是上策", problemId: 3471 },
+        { day: 5, title: "C 負數同餘取模鐵律：重戰 #1497 陣列配對整除 K", warmup: "手算 -3 % 5 在 C 的結果並推導 ((x % k) + k) % k", mainTask: "解開 #1497", review: "檢查餘數 0 與餘數 k/2 的偶數次配對條件", problemId: 1497 },
+        { day: 6, title: "奇偶中心擴展與 '\\0' 結尾：重戰 #5 最長迴文子字串", warmup: "複習 #443 字串壓縮的雙指標短路保護寫法", mainTask: "用中心擴展法解開 #5", review: "確認 C 字串 malloc(len + 1) 與結尾補 '\\0'", problemId: 5 },
+        { day: 7, title: "Week 1 週復盤：盲寫 #494 目標和", warmup: "在行動版完成一輪「C 抓蟲挑戰」", mainTask: "不看筆記重寫 #494 Target Sum", review: "盤點 Week 1 舊錯題是否全數標記「已擊破」", problemId: 494 }
+      ]
+    },
+    {
+      week: 2,
+      theme: "Week 2（進階錯題篇）｜前綴狀態映射 ＆ 結構體排序置換環",
+      goal: "攻克 1600–1850 分區間的子陣列雙區間 DP 與置換環分解。",
+      days: [
+        { day: 8, title: "0 轉 -1 前綴偏移表：重戰 #525 等量 0 與 1 最長子陣列", warmup: "行動版跑一次「子陣列/區間和決策樹」", mainTask: "解開 #525 Contiguous Array", review: "求最長合法區間 → 只記錄狀態第一次出現的位置", problemId: 525 },
+        { day: 9, title: "滑動視窗 + 前綴最佳長度：重戰 #1477 兩段不重疊目標和子陣列", warmup: "複習母題 #209 + #121 如何組合成雙區間解", mainTask: "維護 best[i] 左前綴最短長度，攻克 #1477", review: "收錄「枚舉右段 + 查左段歷史最優」雙區間通用模型", problemId: 1477 },
+        { day: 10, title: "結構體排序 + 置換環：重戰 #3551 按數位和排序最少交換", warmup: "閱讀「C 模板庫」cycle_decomposition.c", mainTask: "用 qsort 雙鍵排序 + Visited 找環攻克 #3551", review: "任意排序最少交換次數 = Σ(每個置換環長度 - 1)", problemId: 3551 },
+        { day: 11, title: "全 0 組合特判與 64位元取模：重戰 #1573 分割二元字串", warmup: "檢查先前 160/164 卡在 s=\"0000\" 的原因", mainTask: "補齊 ones == 0 的 C(n-1, 2) 特判與 long long 乘法，攻克 #1573", review: "送出前必刪除所有測試用 printf", problemId: 1573 },
+        { day: 12, title: "2D 座標編碼 + bsearch：重戰 #874 模擬行走機器人", warmup: "複習 stdlib.h 內建 bsearch 的參數寫法", mainTask: "將障礙物座標壓成 64-bit 整數二分查詢，攻克 #874", review: "注意題目問全程歷史最大距離平方", problemId: 874 },
+        { day: 13, title: "二元樹層序編號正規化複習：重溫 #662 二元樹最大寬度", warmup: "複習為何 3000 層斜樹會溢位", mainTask: "重寫 #662 驗證每層減去 base 編號的寫法", review: "整理樹與圖 BFS 常見溢位點", problemId: 662 },
+        { day: 14, title: "Week 2 週復盤與無提示重測", warmup: "行動版翻閱觀念卡", mainTask: "挑本週最卡的 1 題關掉提示獨立重寫", review: "檢視一次通過率是否提升", problemId: 3551 }
+      ]
+    },
+    {
+      week: 3,
+      theme: "Week 3（進階錯題篇）｜樹狀陣列 (Fenwick Tree) ＆ 大測資降維技巧",
+      goal: "攻克 1700–2010 分的動態區間和與開桶削峰題。",
+      days: [
+        { day: 15, title: "15 行樹狀陣列鑄劍日：攻克 #307 動態區間和查詢", warmup: "閱讀 fenwick_tree.c 理解 lowbit = x & (-x)", mainTask: "實作 Fenwick Tree 通過 #307", review: "練習 3 分鐘內默寫出 bitAdd 與 bitQuery", problemId: 307 },
+        { day: 16, title: "值域開桶整批削峰：攻克 #2333 最小差值平方和", warmup: "理解為何 K <= 10^9 時必須按高度整批往下壓平", mainTask: "開 count[100005] 差值桶，由高往低整批扣減攻克 #2333", review: "比較開桶削峰與二分搜尋兩種思路", problemId: 2333 },
+        { day: 17, title: "十進位前綴壓縮：攻克 #3756 串接區間非零數字乘數位和 II", warmup: "推導十進位子區間提取公式", mainTask: "預處理前綴模數，O(1) 回答查詢攻克 #3756", review: "模減法必寫 `(a - b % MOD + MOD) % MOD`", problemId: 3756 },
+        { day: 18, title: "單調雙端佇列盲寫檢驗：重寫 Hard #862", warmup: "不看過往提交紀錄，測試能否靠自己推導 #862", mainTask: "空白畫面獨立實作 #862", review: "把曾靠 AI 寫出的高分題真正變成自己的實力", problemId: 862 },
+        { day: 19, title: "圖論最短路徑補強（Dijkstra 演練）", warmup: "複習鄰接表建圖法", mainTask: "練習 LeetCode #743 Network Delay Time", review: "補足圖論最短路徑經驗", problemId: 207 },
+        { day: 20, title: "對答案二分搜尋進階練習", warmup: "複習 #875 母題模板", mainTask: "自選 1 題 1700 分二分答案題限時實戰", review: "確認上下界無溢位", problemId: 875 },
+        { day: 21, title: "Week 3 週復盤：盲寫 Fenwick Tree", warmup: "行動版觀念卡評測", mainTask: "空白檔案盲寫 #307 樹狀陣列", review: "三大 TLE 舊題全數清零", problemId: 307 }
+      ]
+    },
+    {
+      week: 4,
+      theme: "Week 4（進階錯題篇）｜位元防禦、負數分桶與 Hard 壓軸挑戰",
+      goal: "解決剩餘位元與分桶題，自由挑戰 2300+ 競賽壓軸題。",
+      days: [
+        { day: 22, title: "位元雙題連破：#201 區間位元 AND ＆ #137 只出現一次的數字 II", warmup: "複習 `1U << b` 無號位移規則", mainTask: "攻克 #201 與 #137", review: "位移第 31 bit 永遠加 U 後綴", problemId: 137 },
+        { day: 23, title: "終結 20 次失敗宿敵：#29 兩數相除", warmup: "理解負數範圍比正數大 1 的二補數特性", mainTask: "以全轉負數倍增試減擊破 #29", review: "20 次提交舊帳正式歸零", problemId: 29 },
+        { day: 24, title: "Hard 討伐 (1)：#220 存在索引與數值相近重複元素 III", warmup: "手推負數向下取整桶號公式", mainTask: "結合 uthash 滑動視窗與鄰桶檢查攻克 #220", review: "掌握分桶降維技巧", problemId: 220 },
+        { day: 25, title: "Hard 選修挑戰 (2)：#3518 字典序第 K 小迴文重排 II (2375分)", warmup: "此為競賽級題目，放輕鬆分段閱讀三階提示", mainTask: "練習左半邊試填與組合數截斷防溢位", review: "整理第 K 小字典序構造框架", problemId: 3518 },
+        { day: 26, title: "Hard 選修挑戰 (3)：#3691 K 個子陣列最大極差和 II (2469分)", warmup: "理解固定左端點單調性與 Heap 擴展", mainTask: "挑戰 Sparse Table + Max-Heap", review: "20 題 Attempted 清單全數完成！", problemId: 3691 },
+        { day: 27, title: "虛擬週賽實戰測驗（LeetCode Virtual Contest）", warmup: "開啟一場過往 Weekly Contest 計時 90 分鐘", mainTask: "完全不查 AI 實測能獨立解出幾題", review: "驗收真實週賽分數落點", problemId: 3551 },
+        { day: 28, title: "總復盤與匯出備份", warmup: "檢視行動版觀念卡熟練度", mainTask: "匯出 JSON 進度備份", review: "準備正式投遞履歷與白板模擬！", problemId: 220 }
       ]
     }
   ],
@@ -598,8 +1313,8 @@ window.LEETCODE_INITIAL_DATA = {
     {
       id: "tpl-uthash",
       title: "1. LeetCode C 內建雜湊表：<uthash.h> O(1) 查找與計數",
-      badge: "解決大值域無 Map 可用",
-      whenToUse: "當鍵值範圍達 ±10^9（如 #220 分桶編號、前綴和計數、Two Sum 變形）無法開靜態陣列時，LeetCode 的 C 環境已預載 uthash.h，不需自己手刻雜湊表！",
+      badge: "打底 Week 2 #560 必用",
+      whenToUse: "當鍵值範圍達 ±10^9（如 #560 前綴和計數、#220 分桶編號、Two Sum 變形）無法開靜態陣列時，LeetCode 的 C 環境已預載 uthash.h，不需自己手刻雜湊表！",
       code: `// LeetCode C 編譯環境已內建 uthash.h，直接定義結構即可使用
 typedef struct {
     long long key;      // 鍵值（例如前綴和、桶編號）
@@ -634,8 +1349,27 @@ void freeMap(HashEntry** map) {
 }`
     },
     {
+      id: "tpl-bs",
+      title: "2. 絕不死迴圈的萬用二分搜尋閉區間模板（打底 Week 3 #34 / #153 / #875）",
+      badge: "只記這一套通殺所有二分",
+      whenToUse: "尋找排序陣列中「第一個 >= target 的位置」，或對答案二分搜尋「第一個滿足 check(mid) 的最小答案」時使用。",
+      code: `// 回傳閉區間 [0, n-1] 中第一個 >= target 的索引；若全小於 target 則回傳 n
+int lowerBound(const int* nums, int n, int target) {
+    int l = 0, r = n - 1;
+    while (l <= r) {
+        int mid = l + (r - l) / 2; // 防 (l + r) 溢位
+        if (nums[mid] >= target) {
+            r = mid - 1; // mid 已經達標，往左看有沒有更早達標的
+        } else {
+            l = mid + 1; // mid 太小，往右找
+        }
+    }
+    return l; // 迴圈結束時 l == r + 1，恰為第一個達標位置！
+}`
+    },
+    {
       id: "tpl-bit",
-      title: "2. 15 行樹狀陣列 Fenwick Tree（對應 #307 Range Sum Query - Mutable）",
+      title: "3. 15 行樹狀陣列 Fenwick Tree（進階 #307 動態區間和）",
       badge: "單點修改 + 區間和 O(log N)",
       whenToUse: "陣列元素會頻繁單點修改（update），同時需要頻繁查詢子區間總和（sumRange）時使用。",
       code: `typedef struct {
@@ -656,14 +1390,12 @@ long long bitQuery(NumArray* obj, int idx1Based) {
     for (int i = idx1Based; i > 0; i -= lowbit(i))
         sum += obj->tree[i];
     return sum;
-}
-// 查詢 0-indexed 閉區間 [left, right] 總和：
-// bitQuery(obj, right + 1) - bitQuery(obj, left);`
+}`
     },
     {
       id: "tpl-cycle",
-      title: "3. 結構體雙鍵排序 + 置換環最少交換（對應 #3551 按數位和排序最少交換）",
-      badge: "O(N log N) 零失誤標準解",
+      title: "4. 結構體雙鍵排序 + 置換環最少交換（進階 #3551）",
+      badge: "O(N log N) 標準解",
       whenToUse: "題目給定自訂排序規則，問「最少任意交換幾次能把陣列排好」時，排序後找有向環，答案即 Σ(環長 - 1)。",
       code: `typedef struct {
     int val;
@@ -674,8 +1406,8 @@ long long bitQuery(NumArray* obj, int idx1Based) {
 int cmpItem(const void* a, const void* b) {
     const Item* x = (const Item*)a;
     const Item* y = (const Item*)b;
-    if (x->key != y->key) return (x->key > y->key) - (x->key < y->key); // 防溢位比較法
-    return (x->val > y->val) - (x->val < y->val); // 同分時比原數值大小
+    if (x->key != y->key) return (x->key > y->key) - (x->key < y->key);
+    return (x->val > y->val) - (x->val < y->val);
 }
 
 int minSwapsToSort(Item* arr, int n) {
@@ -698,10 +1430,10 @@ int minSwapsToSort(Item* arr, int n) {
     },
     {
       id: "tpl-defense",
-      title: "4. 純 C 按下 Submit 前 15 秒必檢防呆清單",
-      badge: "把 44.2% 通過率拉上 70%",
+      title: "5. 純 C 按下 Submit 前 15 秒必檢防呆清單",
+      badge: "提升一次通過率關鍵",
       whenToUse: "寫完程式碼準備送出前，逐條核對這 6 個你最常踩中的 C 語言陷阱：",
-      code: `// [1] 負數取模必轉正餘數（對應 #1497 陣列配對整除 k）
+      code: `// [1] 負數取模必轉正餘數（對應 #974, #1497）
 int rem = ((x % k) + k) % k;
 
 // [2] qsort 比較器嚴禁寫 return a - b（遇到 INT_MIN - 5 會溢位變正數！）
@@ -710,16 +1442,16 @@ int safeCmp(const void* a, const void* b) {
     return (x > y) - (x < y);
 }
 
-// [3] 位移第 31 位元必加無號 U 後綴（對應 #137 Single Number II）
+// [3] 位移第 31 位元必加無號 U 後綴（對應 #137）
 unsigned int mask = 1U << b;
 
-// [4] 雙指標/陣列邊界永遠寫在 && 最左邊防 ASan 越界（對應 #443 字串壓縮）
+// [4] 雙指標/陣列邊界永遠寫在 && 最左邊防 ASan 越界（對應 #443）
 while (i + 1 < n && s[i] == s[i + 1]) { i++; }
 
 // [5] 靜態陣列對齊 Constraints 最大值再加 +5 緩衝（對應 #3718）
-// 題目寫 1 <= nums[i] <= 100，索引最大為 100，務必開 seen[105] 而非 seen[100]！
+bool seen[105] = {false};
 
-// [6] 腦中代入 4 組極端輸入：全 0 ("0000" / [1,0])、單元素、含負數、最大 N`
+// [6] 腦中代入 4 組極端輸入：全 0、單元素、含負數、最大 N`
     }
   ],
 
@@ -754,25 +1486,25 @@ while (i + 1 < n && s[i] == s[i + 1]) { i++; }
         res_bit: {
           result: "Fenwick Tree（樹狀陣列 BIT）",
           complexity: "單次修改 O(log N) / 區間查詢 O(log N)",
-          detail: "若每次修改後重算或線性加總要 O(N) 必超時。使用 15 行 BIT 維護動態前綴和即可。",
+          detail: "每次修改後重算要 O(N) 必超時，使用 15 行 BIT 維護動態前綴和。",
           relatedIds: [307]
         },
         res_sliding: {
           result: "雙指標滑動視窗 (Sliding Window)",
-          complexity: "時間 O(N) / 空間 O(1)（雙區間搭 O(N) 前綴陣列）",
-          detail: "全正數具備單調性！若題目求「找兩段不重疊且各自和為 target 的最短總長」，邊滑動找右段 [L, R]，邊用 best[L-1] 查左邊歷史最短合法段。",
-          relatedIds: [1477]
+          complexity: "時間 O(N) / 空間 O(1)",
+          detail: "先練熟基礎母題 #209！若進階題求兩段不重疊 (#1477)，再搭配左前綴最短長度陣列。",
+          relatedIds: [209, 3, 1477]
         },
         res_prefix_hash: {
           result: "前綴和 (Prefix Sum) + 雜湊表 / 偏移陣列",
           complexity: "時間 O(N) / 空間 O(N)",
-          detail: "含負數時滑動視窗失效！求最長區間時只記錄每個前綴和「第一次出現的索引」（務必預設 pos[0] = -1）；同餘題記得將負餘數轉正 `((sum % k) + k) % k`。",
-          relatedIds: [525, 1497]
+          detail: "先從母題 #303 與 #560 練起！求個數存出現次數、求最長存首次位置（預設 pos[0] = -1）。",
+          relatedIds: [560, 525, 974, 1497]
         },
         res_mono_deque: {
           result: "64位元前綴和 + 單調遞增雙端佇列 (Monotonic Deque)",
           complexity: "時間 O(N) / 空間 O(N)",
-          detail: "隊首檢查 `pref[i] - pref[dq[head]] >= K` 縮短長度；隊尾淘汰所有 `>= pref[i]` 的舊前綴（因為新前綴更小且更靠右，舊的一定沒用）。",
+          detail: "這是 2300 分進階技巧，等前綴和與滑動視窗母題全熟後再複習即可。",
           relatedIds: [862]
         }
       }
@@ -786,7 +1518,7 @@ while (i + 1 < n && s[i] == s[i + 1]) { i++; }
         start: {
           question: "你需要在 C 語言快速判斷某個數字/座標是否出現過，先看這個數值的範圍（Constraints）：",
           options: [
-            { label: "非負整數且上限 <= 200,000（如 1 <= val <= 10^5）", next: "res_static_arr" },
+            { label: "非負整數且上限 <= 200,000（如 ASCII 字元或 1 <= val <= 10^5）", next: "res_static_arr" },
             { label: "範圍極大（±10^9、64-bit 座標或字串）", next: "q_dynamic" }
           ]
         },
@@ -794,60 +1526,53 @@ while (i + 1 < n && s[i] == s[i + 1]) { i++; }
           question: "這批要查詢的資料是「一開始就固定好」還是「邊掃描邊動態新增與刪除」？",
           options: [
             { label: "一開始就固定（例如機器人題預先給定的障礙物座標陣列）", next: "res_qsort_bsearch" },
-            { label: "過程中需動態插入、更新或刪除（如滑動視窗分桶）", next: "res_uthash" }
+            { label: "過程中需動態插入、更新或刪除（如前綴和查表、分桶）", next: "res_uthash" }
           ]
         },
         res_static_arr: {
           result: "直接宣告靜態陣列 / calloc 布林計數表",
           complexity: "查詢 O(1) / 執行速度最快",
-          detail: "注意陣列大小一定要開 `最大值 + 5`（防止如 100 寫成 seen[100] 造成索引 100 越界）！若範圍是 [-N, N] 則加上 +N 偏移。",
-          relatedIds: [3217, 3718, 2333]
+          detail: "陣列大小務必開 `最大值 + 5`！ASCII 字串題直接開 `int cnt[128] = {0}`。",
+          relatedIds: [3, 3217, 3718]
         },
         res_qsort_bsearch: {
           result: "C 標準庫 qsort 預排序 + bsearch 二分查找",
           complexity: "預處理 O(M log M) / 每次查詢 O(log M)",
-          detail: "2D 座標 (x, y) 可先壓成單一 `long long key = ((long long)(x + 30000) << 16) | (y + 30000)`，排序一次後用二分搜尋，完全不必手刻雜湊表。",
+          detail: "2D 座標壓成 64-bit key 後排序二分，完全不必手刻雜湊表。",
           relatedIds: [874]
         },
         res_uthash: {
           result: "直接使用 LeetCode C 內建的 <uthash.h>",
           complexity: "平均 O(1) 插入 / 查找 / 刪除",
-          detail: "定義含 `UT_hash_handle hh;` 的 struct，搭配 `HASH_FIND` / `HASH_ADD` / `HASH_DEL`，就能在純 C 直接使用雜湊表。",
-          relatedIds: [220, 599]
+          detail: "先在母題 #560 把 uthash 練熟，之後所有大值域雜湊題都能直接套用！",
+          relatedIds: [560, 220, 599]
         }
       }
     },
     {
-      id: "dt-tle-rescue",
-      title: "大測資 TLE 降維解法",
-      subtitle: "當 N >= 10^5 或 K >= 10^9 模擬會超時怎麼轉彎",
+      id: "dt-no-ai",
+      title: "卡關時「不靠 AI」自救選單",
+      subtitle: "寫題超過 15 分鐘腦袋空白時的標準推進 SOP",
       root: "start",
       nodes: {
         start: {
-          question: "題目資料量達 10^5 甚至操作次數 K 達 10^9，一步步模擬必超時，題目問的是哪一種目標？",
+          question: "你已經盯著題目想了 15 分鐘還是寫不出來，目前卡在哪一個階段？",
           options: [
-            { label: "給 K 次 ±1 機會，求最小化差值平方和或削平最大值", next: "res_bucket_bs" },
-            { label: "求把陣列依規則排好序所需的「最少任意交換次數」", next: "res_cycle" },
-            { label: "在 O(N²) 個連續子陣列中，挑出價值前 K 大的總和", next: "res_heap_expand" }
+            { label: "連暴力解怎麼寫都沒頭緒，題目條件太多很亂", next: "res_brute" },
+            { label: "知道 O(N²) 雙迴圈暴力解怎麼寫，但大測資 N=10^5 會超時", next: "res_opt" }
           ]
         },
-        res_bucket_bs: {
-          result: "按值域開桶整批削峰填谷（或對最終高度二分搜尋）",
-          complexity: "O(N + 最大差值) 或 O(N log(最大差值))",
-          detail: "不能 1 次減 1！統計每個高度有幾個數字，從最高層 d 整批往下壓到 d - 1，一次扣掉整層數量。",
-          relatedIds: [2333]
+        res_brute: {
+          result: "先拿紙筆手算 1 組 4~5 個數字的小範例，寫出暴力解",
+          complexity: "目標：先求通過前 50% 小測資",
+          detail: "不要直接放棄去問 AI！把範例一步步畫出來，先寫出最笨的雙迴圈跑通小測資；寫出暴力解後你才會看清「哪一步在重複做白工」。若 15 分鐘還卡住，只點開工作台的「提示 1（方向）」。",
+          relatedIds: [121, 209, 198]
         },
-        res_cycle: {
-          result: "結構體記錄原索引排序 + 置換環分解 (Cycle Decomposition)",
-          complexity: "O(N log N)",
-          detail: "排好目標位置後，沿著 `i -> arr[i].origIdx` 走訪所有有向環，每個長度 L 的環只需 L - 1 次交換。",
-          relatedIds: [3551]
-        },
-        res_heap_expand: {
-          result: "固定左端點單調性 + Max-Heap 懶惰擴展 K 次",
-          complexity: "O((N + K) log N)",
-          detail: "先把每個左端點價值最大的整段 [l, n-1] 放進 Max-Heap，每次取出最大值後才把縮短一格的 [l, r-1] 推入堆中，只展開 K 次！",
-          relatedIds: [3691]
+        res_opt: {
+          result: "用「空間換時間」或「單調性」消掉內層迴圈",
+          complexity: "O(N²) → O(N) 或 O(N log N)",
+          detail: "問自己三個問題：1) 內層是在找某個數字嗎？→ 改用布林表/uthash (#560)；2) 內層是在找左邊最大/最小嗎？→ 用單變數或單調堆疊 (#121, #739)；3) 答案越大越容易達成嗎？→ 對答案二分搜 (#875)！",
+          relatedIds: [560, 739, 875]
         }
       }
     }
@@ -877,7 +1602,7 @@ while (i + 1 < n && s[i] == s[i + 1]) { i++; }
         "當 k = 1 時 nums[i] % k 會發生除以零錯誤"
       ],
       answer: 0,
-      explanation: "這是你在 #3718 的真實錯誤！C 陣列 int hash[100] 索引只到 99，當商等於 100 時就 out of bounds（且下方迴圈 m <= 100 也會越界）。應宣告 bool hash[105] = {false}; 並加上商 <= 101 的保護。"
+      explanation: "這是你在 #3718 的真實錯誤！C 陣列 int hash[100] 索引只到 99，當商等於 100 時就 out of bounds。應宣告 bool hash[105] = {false}; 並加上商 <= 101 的保護。"
     },
     {
       id: "bug2",
@@ -901,14 +1626,14 @@ while (read < charsSize) {
         "char 型別不能直接用 == 比較"
       ],
       answer: 1,
-      explanation: "C 語言的 && 由左往右短路求值！必須把邊界條件 `read + 1 < charsSize` 放在 `&&` 左邊，一旦不成立就不會去讀右邊的 `chars[read + 1]`。"
+      explanation: "C 語言的 && 由左往右短路求值！必須把邊界條件 `read + 1 < charsSize` 放在 `&&` 左邊。"
     },
     {
       id: "bug3",
       problemId: 1497,
       title: "抓蟲實戰 03｜檢查陣列能否兩兩配對被 K 整除 (#1497)",
       tag: "負數取模 WA",
-      spec: "【原題說明】給定可含負數的偶數長度陣列 arr 與正整數 k，判斷能否分成 n/2 對使每對相加都能被 k 整除（如 arr=[-1, 1, -2, 2], k=3 應為 true）。",
+      spec: "【原題說明】給定可含負數的偶數長度陣列 arr 與正整數 k，判斷能否分成 n/2 對使每對相加都能被 k 整除。",
       prompt: "以下統計每個數字模 k 餘數的程式碼，遇到負數時會發生什麼嚴重問題？",
       code: `int freq[100005] = {0};
 for (int i = 0; i < n; i++) {
@@ -921,15 +1646,15 @@ for (int i = 0; i < n; i++) {
         "freq 陣列大小不能超過 1000"
       ],
       answer: 0,
-      explanation: "在 C 語言中 -1 % 3 等於 -1（而非正餘數 2）！遇到可能含負數的同餘問題，務必寫 `int r = ((arr[i] % k) + k) % k;` 確保落在 0..k-1。"
+      explanation: "在 C 語言中 -1 % 3 等於 -1！遇到可能含負數的同餘問題，務必寫 `int r = ((arr[i] % k) + k) % k;`。"
     },
     {
       id: "bug4",
       problemId: 494,
       title: "抓蟲實戰 04｜目標和加減號指派 (#494 Target Sum)",
       tag: "0 元素 DP 邊界",
-      spec: "【原題說明】在非負整數陣列 nums 每個數字前加 '+' 或 '-' 使結果等於 target，求方法數。已轉化為：從陣列挑子集湊出總和 P 的 0/1 背包方法數。",
-      prompt: "為何當輸入 nums = [1, 0], target = 1（此時目標子集和 P = 1）時，這段 DP 只算出 1 種而非正確的 2 種（+1+0 與 +1-0）？",
+      spec: "【原題說明】在非負整數陣列 nums 每個數字前加 '+' 或 '-' 使結果等於 target，已轉為挑子集湊出總和 P 的 0/1 背包。",
+      prompt: "為何當輸入 nums = [1, 0], target = 1（P = 1）時，這段 DP 只算出 1 種而非正確的 2 種？",
       code: `dp[0] = 1;
 for (int i = 0; i < n; i++) {
     for (int j = P; j > 0; j--) {
@@ -942,14 +1667,14 @@ for (int i = 0; i < n; i++) {
         "內層條件寫成 j > 0 漏掉了 j == 0！當 nums[i] == 0 時，dp[0] 沒被更新成 dp[0] + dp[0] = 2"
       ],
       answer: 2,
-      explanation: "正是你在 #494 卡了 5 次的邊界！把內層直接寫成 `for (int j = P; j >= nums[i]; j--)`，當 `nums[i] == 0` 時 `j` 會一路執行到 `0`，讓 `dp[0]` 翻倍為 2！"
+      explanation: "把內層寫成 `for (int j = P; j >= nums[i]; j--)`，當 `nums[i] == 0` 時 `j` 會執行到 `0` 讓 `dp[0]` 翻倍。"
     },
     {
       id: "bug5",
       problemId: 3551,
       title: "抓蟲實戰 05｜C 標準庫 qsort 比較器溢位陷阱",
       tag: "有號整數溢位",
-      spec: "【背景說明】在多數需要排序 int 陣列的題目中（數值範圍涵蓋 INT_MIN = -2147483648 到 INT_MAX），需要傳入 qsort 比較函式。",
+      spec: "【背景說明】在需要排序 int 陣列的題目中（數值涵蓋 INT_MIN = -2147483648 到 INT_MAX），傳入 qsort 比較函式。",
       prompt: "當陣列裡同時有 -2147483648 與 +5 時，下面這個常見寫法會發生什麼事？",
       code: `int cmp(const void* a, const void* b) {
     return (*(const int*)a) - (*(const int*)b);
@@ -960,14 +1685,14 @@ for (int i = 0; i < n; i++) {
         "const void* 不能轉型成 const int*"
       ],
       answer: 1,
-      explanation: "超經典 C 語言陷阱！比較兩個可能含極端負數的整數時，永遠寫 `int x = *(const int*)a, y = *(const int*)b; return (x > y) - (x < y);`，保證只回傳 -1, 0, 1 絕不溢位。"
+      explanation: "安全比較器寫法：`int x = *(const int*)a, y = *(const int*)b; return (x > y) - (x < y);`。"
     },
     {
       id: "bug6",
       problemId: 1573,
       title: "抓蟲實戰 06｜分割二元字串使三段 1 個數相等 (#1573)",
       tag: "全 0 測資漏判",
-      spec: "【原題說明】將只含 '0' 與 '1' 的字串 s 切成非空三段 s1+s2+s3，使三段裡 '1' 的數量相等，求切法數模 10^9+7（例如 s=\"0000\" 有 \"0|0|00\"、\"0|00|0\"、\"00|0|0\" 共 3 種）。",
+      spec: "【原題說明】將 01 字串切成非空三段使每段 '1' 數量相等，求切法數模 10^9+7（s=\"0000\" 應回傳 3）。",
       prompt: "當統計出整個字串的 '1' 總數 ones == 0 時，正確回傳值應該怎麼寫？",
       code: `const long long MOD = 1000000007;
 if (ones % 3 != 0) return 0;
@@ -977,18 +1702,18 @@ if (ones == 0) {
       options: [
         "n 個字元之間共有 n-1 個縫隙可下刀，任選 2 個切點皆合法，應回傳 ((long long)(n - 1) * (n - 2) / 2) % MOD",
         "應回傳 n - 2",
-        "全為 '0' 時無法平均分配 '1'，回傳 0 沒錯"
+        "全為 '0' 時回傳 0 沒錯"
       ],
       answer: 0,
-      explanation: "你在 #1573 已過 160/164 筆測資，就差這個 ones == 0 特判！每段目標是 0 個 '1'，所以 n-1 個間隙任選 2 刀 C(n-1, 2) 都滿足條件。"
+      explanation: "每段目標是 0 個 '1'，n-1 個間隙任選 2 刀 C(n-1, 2) 都滿足條件。"
     },
     {
       id: "bug7",
       problemId: 137,
-      title: "抓蟲實戰 07｜只出現一次的數字 II (#137 Single Number II)",
+      title: "抓蟲實戰 07｜只出現一次的數字 II (#137)",
       tag: "左移符號位 UB",
-      spec: "【原題說明】整數陣列（含負數）中除了一個數只出現 1 次外，其餘皆出現 3 次，統計完 32 個 bit 出現次數模 3 後組回答案。",
-      prompt: "在開啟 UndefinedBehaviorSanitizer 的 LeetCode C 編譯器下，當 b == 31 時哪裡會報錯？",
+      spec: "【原題說明】整數陣列（含負數）中除了一個數只出現 1 次外其餘皆出現 3 次，統計 32 個 bit 模 3 後組回答案。",
+      prompt: "在 LeetCode C 編譯器下，當 b == 31 時哪裡會報錯？",
       code: `int ans = 0;
 for (int b = 0; b < 32; b++) {
     if (bitCount[b] % 3 != 0) {
@@ -997,29 +1722,33 @@ for (int b = 0; b < 32; b++) {
 }`,
       options: [
         "迴圈只該跑到 b < 31",
-        "常數 `1` 預設是 signed int，左移 31 位進入符號位在 C 標準是 Undefined Behavior！應改寫成無號數 `1U << b`",
+        "常數 `1` 預設是 signed int，左移 31 位進入符號位屬於 Undefined Behavior！應改寫成無號數 `1U << b`",
         "應該用 &= 而不是 |="
       ],
       answer: 1,
-      explanation: "LeetCode 的 Clang 編譯器會嚴格檢查有號數左移溢位！把 `ans` 宣告為 `unsigned int` 並寫 `ans |= (1U << b);`，最後 `return (int)ans;` 就完全合乎 C 標準。"
+      explanation: "把 `ans` 宣告為 `unsigned int` 並寫 `ans |= (1U << b);`，最後 `return (int)ans;`。"
     },
     {
       id: "bug8",
-      problemId: 662,
-      title: "抓蟲實戰 08｜二元樹的最大寬度 (#662)",
-      tag: "層序編號溢位",
-      spec: "【原題說明】求二元樹各層最左到最右非空節點的最大寬度（中間空缺比照完全二元樹計入位置，節點數最多 3000）。",
-      prompt: "若輸入是一棵單邊往下長 3000 層的斜樹，直接存完全二元樹編號會發生什麼事？",
-      code: `// 目前節點編號 cur.idx，推入左右子節點
-unsigned long long leftIdx  = cur.idx * 2;
-unsigned long long rightIdx = cur.idx * 2 + 1;`,
+      problemId: 20,
+      title: "抓蟲實戰 08｜有效的括號 — 空堆疊彈出陷阱 (#20)",
+      tag: "負索引越界 RE",
+      spec: "【原題說明】用 C 陣列模擬 Stack 檢查括號配對，例如輸入只有一個右括號 s = \")\"。",
+      prompt: "當輸入 s = \")\" 時，以下程式碼在哪一行直接炸掉？",
+      code: `char stack[10005];
+int top = 0;
+for (int i = 0; s[i] != '\\0'; i++) {
+    if (s[i] == '(') stack[top++] = '(';
+    else if (stack[--top] != '(') return false;
+}
+return top == 0;`,
       options: [
-        "unsigned long long 最多只能表示到 2^64 - 1（第 64 層），到第 65..3000 層仍會溢位失真！每層應先減去該層最左編號 base 正規化",
-        "應該改用 long double 存編號",
-        "右子節點公式應該是 cur.idx * 2 + 2"
+        "當 top == 0 遇到 ')' 時，`--top` 變成 -1，讀取 `stack[-1]` 直接記憶體越界！必須先檢查 `if (top == 0) return false;`",
+        "s[i] != '\\0' 不能當迴圈條件",
+        "return top == 0 應該寫成 return top == 1"
       ],
       answer: 0,
-      explanation: "同層兩節點的寬度差 `(R - L + 1)` 在整層編號同時減去 `levelMinIdx` 後完全不變，卻能讓每層最左節點從 0 重新編號，防止偏移量指數爆炸！"
+      explanation: "手刻 Stack 最常犯的基本失誤：任何 pop (`--top`) 或 peek (`stack[top - 1]`) 之前，第一件事永遠是確認 `top > 0`！"
     }
   ],
 
@@ -1027,72 +1756,72 @@ unsigned long long rightIdx = cur.idx * 2 + 1;`,
     {
       id: "fc1",
       deck: "C 容器與記憶體",
-      relatedIds: [220, 599],
-      front: "在純 C 語言寫 LeetCode 需要 O(1) Hash Map（例如數值範圍 ±10^9 無法開陣列）時怎麼辦？",
-      back: "LeetCode 的 C 環境已內建 `<uthash.h>`！只要定義含 `UT_hash_handle hh;` 的 struct，即可直接呼叫 `HASH_FIND`、`HASH_ADD`、`HASH_DEL`，無須手刻雜湊表碰撞處理。"
+      relatedIds: [560, 220],
+      front: "在純 C 語言寫 LeetCode 需要 O(1) Hash Map（例如 #560 前綴和計數）時怎麼辦？",
+      back: "LeetCode 的 C 環境已內建 `<uthash.h>`！定義含 `UT_hash_handle hh;` 的 struct，直接呼叫 `HASH_FIND`、`HASH_ADD`、`HASH_DEL` 即可。"
     },
     {
       id: "fc2",
       deck: "C 容器與記憶體",
       relatedIds: [3718, 443],
-      front: "宣告靜態陣列與寫雙指標條件時，哪兩個習慣能徹底消滅 Runtime Error / ASan 越界？",
-      back: "1. 看清題目 Constraints 上限 M，陣列永遠開 `arr[M + 5]`（絕不剛剛好開 M，因為索引 0..M 需要 M+1 格）；2. 雙指標永遠把 `i + 1 < n` 寫在 `&&` 最左邊。"
+      front: "宣告靜態陣列與寫雙指標條件時，哪兩個習慣能消滅 Runtime Error / ASan 越界？",
+      back: "1. 看清題目 Constraints 上限 M，陣列永遠開 `arr[M + 5]`；2. 雙指標永遠把 `i + 1 < n` 寫在 `&&` 最左邊。"
     },
     {
       id: "fc3",
-      deck: "前綴和與同餘",
-      relatedIds: [525],
-      front: "【#525 等量 0 與 1 最長子陣列】給定 0/1 陣列求 0 和 1 一樣多的最長連續區間，如何 O(N) 轉化？",
-      back: "把 `0` 當作 `-1`、`1` 當作 `+1`，問題等價於「總和為 0 的最長連續子陣列」！記錄每個前綴和「第一次出現的索引」，且務必預設前綴和 0 出現在索引 `-1`。"
+      deck: "雙指標與滑動視窗",
+      relatedIds: [209, 3],
+      front: "【滑動視窗雙母題】求「最短合法區間 (#209)」跟求「最長合法區間 (#3)」，內層 while 條件差在哪？",
+      back: "• 求最短 (#209)：`while (視窗已達標)` 在迴圈「裡面」更新最短答案並縮左界；\n• 求最長 (#3)：`while (視窗不合法/有重複)` 縮左界，出迴圈「外面」保證合法時更新最長答案！"
     },
     {
       id: "fc4",
       deck: "前綴和與同餘",
-      relatedIds: [1497],
-      front: "【#1497 陣列配對整除 K】當陣列可能含負數時，C 語言求模 k 的標準非負餘數寫法是什麼？",
-      back: "`int rem = ((arr[i] % k) + k) % k;` —— 因為 C 的 `-3 % 5` 會得到 `-3`，加 `k` 再 `% k` 才能轉成正餘數 `2` 並與 `3` 配對。"
+      relatedIds: [560, 525],
+      front: "【#560 和為 K 的子陣列】為何當陣列有負數時不能用滑動視窗？前綴和查表要預設什麼初始值？",
+      back: "有負數時右擴總和可能變小，破壞單調性！改用前綴和查 `sum - k` 出現次數，且迴圈開始前務必先放入 `{key: 0, count: 1}`（或 #525 設 `first[0] = -1`）。"
     },
     {
       id: "fc5",
-      deck: "排序與圖論技巧",
-      relatedIds: [3551],
-      front: "【#3551 按數位和排序最少交換】求將陣列依指定規則排好序所需的「最少任意交換次數」標準做法？",
-      back: "**結構體排序 + 置換環分解**！將 `(目標鍵, 原值, 原索引 origIdx)` 用 `qsort` 排好，沿著 `i -> arr[i].origIdx` 標記走訪每個環，答案 = `Σ(每個環長度 - 1)`。"
+      deck: "前綴和與同餘",
+      relatedIds: [974, 1497],
+      front: "【#974 / #1497】當陣列可能含負數時，C 語言求模 k 的標準正餘數寫法是什麼？",
+      back: "`int rem = ((x % k) + k) % k;` —— 因為 C 的 `-3 % 5` 會得到 `-3`，加 `k` 再 `% k` 才會落在 `0..k-1`。"
     },
     {
       id: "fc6",
-      deck: "樹狀陣列與二分",
-      relatedIds: [307],
-      front: "【#307 動態區間和查詢】支援單點修改 update 與區間加總 sumRange，純 C 最精簡的 O(log N) 結構？",
-      back: "**Fenwick Tree (樹狀陣列 BIT)**！1-indexed 陣列，利用 `lowbit(x) = x & (-x)`：更新時 `i += lowbit(i)`，查前綴和時 `i -= lowbit(i)`，僅需 15 行程式碼。"
+      deck: "二分與圖論母題",
+      relatedIds: [704, 875],
+      front: "【二分搜尋萬用模板】閉區間 `while (l <= r)` 找第一個達標位置，更新時怎麼縮 `l` 與 `r`？最後回傳誰？",
+      back: "若 `check(mid)` 達標則 `r = mid - 1`（往左找更早達標的），否則 `l = mid + 1`；迴圈結束時 `l` 剛好停在第一個達標位置，直接 `return l;`！"
     },
     {
       id: "fc7",
-      deck: "樹狀陣列與二分",
-      relatedIds: [2333],
-      front: "【#2333 最小差值平方和】給 K <= 10^9 次減 1 機會，最小化 Σd[i]²，如何避免逐次減 1 超時？",
-      back: "因為差值 `d[i] <= 10^5` 範圍很小，直接開 `count[100005]` 統計每個差值出現幾次，從最大差值往小整層扣減（`count[d-1] += count[d]`），O(10^5) 秒解！"
+      deck: "二分與圖論母題",
+      relatedIds: [200, 994],
+      front: "【2D 網格搜尋】什麼時候用 DFS (#200 島嶼數)？什麼時候必須用 BFS (#994 爛橘子)？",
+      back: "• 只問連通塊數量/面積：DFS 遞迴最短最好寫；\n• 問「最少幾步 / 最短幾分鐘擴散完」：必須用 Queue 跑 BFS，且入隊當下就要立刻標記已走過！"
     },
     {
       id: "fc8",
       deck: "DP 與位元邊界",
-      relatedIds: [201, 137],
-      front: "【#201 區間位元 AND ＆ #137 位元統計】區間 `[left, right]` 全部做 `&` 的本質是什麼？C 左移第 31 bit 要注意什麼？",
-      back: "1. 區間全部 AND 等於求 `left` 與 `right` 的二進位共同前綴：`while (right > left) right &= (right - 1);`；2. 左移第 31 位必寫無號數 `1U << 31` 避開有號溢位 UB。"
+      relatedIds: [322],
+      front: "【#322 零錢兌換】在 C 語言寫求最小值的 DP 時，為什麼不能把未達狀態初始化為 `INT_MAX`？",
+      back: "因為轉移式寫 `dp[x - c] + 1` 時，`INT_MAX + 1` 會直接發生 32-bit 有號整數溢位變成 `-2147483648`，導致 `min()` 全算錯！應設為 `amount + 1` 或 `0x3f3f3f3f`。"
     },
     {
       id: "fc9",
       deck: "DP 與位元邊界",
-      relatedIds: [29],
-      front: "【#29 兩數相除】為何把正數都轉成「負數」來做倍增減法，比把負數轉成正數安全？",
-      back: "32-bit signed int 範圍是 `[-2147483648, +2147483647]`，負數容量比正數多 1！正數加負號永遠不會溢位，而 `-2147483648` 轉正數會直接爆掉。"
+      relatedIds: [201, 137],
+      front: "【#201 ＆ #137】區間 `[left, right]` 全部做 `&` 的三行寫法？C 左移第 31 bit 注意什麼？",
+      back: "1. `while (right > left) right &= (right - 1); return right;`；\n2. 左移必加無號 `U` 後綴寫 `1U << b`，避免 signed int 符號位溢位 UB。"
     },
     {
       id: "fc10",
-      deck: "前綴和與同餘",
-      relatedIds: [1477],
-      front: "【#1477 找兩段不重疊且和為 target 的最短子陣列】為何不能先貪心挑最短一段刪掉再挑第二段？正解是什麼？",
-      back: "最短的一段可能剛好卡在兩段次短區間中間造成重疊！正解：用滑動視窗枚舉右段 `[L, R]`，同時用陣列 `best[L-1]` 查出索引 `L` 左邊已出現過的最短合法段長。"
+      deck: "戒斷 AI 學習法",
+      relatedIds: [121, 560],
+      front: "卡關不得不看提示或解答才能懂時，做哪「兩個動作」才能把題目真正變成自己的實力？",
+      back: "1. **當下關掉解答視窗**，對著空白編輯器自己從第 1 行敲到 AC（絕不複製貼上或邊看邊抄）；\n2. **隔天（24 小時後）熱身時段**不看任何提示重寫一次！"
     }
   ]
 };
