@@ -208,58 +208,60 @@
     saveLocal();
   }
 
-  // Honest No-AI Elo Estimator
-  // Starts at calibrated honest baseline 1420 (range 1350-1480 after discounting AI-assisted solves),
-  // then dynamically adjusts using benchmark assessment results + foundation days completed!
+  // True Elo / Bradley-Terry Maximum-Likelihood Estimator
+  // Solves for rating R where Expected Win Sum == Observed Score Sum (with gentle 1500 prior),
+  // so acing 1200-level problems NEVER drags a 1600+ player's score down!
   function getEstimatedElo() {
-    const BASELINE = 1420;
+    const PRIOR_ELO = 1500;
+    const PRIOR_WEIGHT = 1.4;
     const bench = (window.LEETCODE_INITIAL_DATA && window.LEETCODE_INITIAL_DATA.assessmentIds) || [];
     const probs = getProblems();
     const assess = state.assessment || {};
 
-    let testedCount = 0;
-    let deltaSum = 0;
+    const SCORE_MAP = {
+      solo_1: 0.90,
+      solo_multi: 0.72,
+      hinted: 0.36,
+      peeked: 0.08
+    };
 
+    const items = [];
     bench.forEach((id) => {
       const g = assess[id];
-      if (!g) return;
-      testedCount++;
+      if (!g || SCORE_MAP[g] === undefined) return;
       const p = probs.find((x) => Number(x.id) === Number(id));
-      const pElo = (p && p.elo) || 1450;
-
-      // Performance implied rating for this single benchmark item
-      let perf = BASELINE;
-      if (g === "solo_1") perf = pElo + 90;
-      else if (g === "solo_multi") perf = pElo + 25;
-      else if (g === "hinted") perf = pElo - 55;
-      else if (g === "peeked") perf = Math.min(BASELINE - 40, pElo - 140);
-
-      deltaSum += (perf - BASELINE);
+      items.push({ d: (p && p.elo) || 1500, s: SCORE_MAP[g] });
     });
 
-    let est = BASELINE;
-    if (testedCount > 0) {
-      // Blend baseline with empirical blind-test average
-      const avgPerf = BASELINE + (deltaSum / testedCount);
-      const weight = Math.min(0.85, testedCount * 0.12);
-      est = Math.round(BASELINE * (1 - weight) + avgPerf * weight);
+    let est = 1480;
+    if (items.length > 0) {
+      let lo = 1150, hi = 2250;
+      for (let iter = 0; iter < 32; iter++) {
+        const mid = (lo + hi) / 2;
+        let diff = PRIOR_WEIGHT * (0.5 - 1 / (1 + Math.pow(10, (PRIOR_ELO - mid) / 400)));
+        for (const it of items) {
+          const exp = 1 / (1 + Math.pow(10, (it.d - mid) / 400));
+          diff += (it.s - exp);
+        }
+        if (diff > 0) lo = mid;
+        else hi = mid;
+      }
+      est = Math.round((lo + hi) / 2);
     }
 
-    // Add steady growth from completed Foundation & Boss days (+4 Elo per foundation day, +6 per conquered boss)
     const fDays = Object.values(state.foundationDays || {}).filter(Boolean).length;
     const bDays = Object.values(state.completedDays || {}).filter(Boolean).length;
-    est += fDays * 4 + bDays * 5;
+    est += fDays * 3 + bDays * 4;
+    est = Math.max(1200, Math.min(2200, est));
 
-    est = Math.max(1220, Math.min(2150, est));
-
-    let tierLabel = "基礎打底期（Easy 穩定 / 基礎 Medium 起步）";
+    let tierLabel = "基礎打底期（待完成盲測校準）";
     if (est >= 1850) tierLabel = "Knight 級（已達 Google SWE 演算法穩健線）";
-    else if (est >= 1700) tierLabel = "進階實戰期（可挑戰外商硬體底層與虛擬週賽 3 題）";
-    else if (est >= 1550) tierLabel = "軟韌面試達標線（台灣一線 IC 廠／系統軟韌可實戰上場）";
+    else if (est >= 1700) tierLabel = "1700+ 進階實戰級（外商硬體底層／週賽 3 題水準）";
+    else if (est >= 1550) tierLabel = "軟韌面試達標級（基礎至 1600 母題穩固，衝刺 1700+ 中）";
 
     return {
       elo: est,
-      testedCount,
+      testedCount: items.length,
       totalBench: bench.length,
       tierLabel,
       gapToFirmware: Math.max(0, 1550 - est),

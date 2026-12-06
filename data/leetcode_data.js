@@ -7,25 +7,25 @@ window.LEETCODE_INITIAL_DATA = {
     username: "michael7412541",
     profileUrl: "https://leetcode.com/u/michael7412541/",
     rank: 372458,
-    totalSolved: 374,
+    totalSolved: 381,
     totalProblems: 4124,
-    beatsPercent: 98.2,
-    easySolved: 136,
+    beatsPercent: 98.3,
+    easySolved: 138,
     easyTotal: 978,
-    mediumSolved: 222,
+    mediumSolved: 227,
     mediumTotal: 2152,
     hardSolved: 16,
     hardTotal: 994,
     attemptingCount: 20,
-    totalSubmissions: 1276,
-    acceptanceRate: 44.2,
-    honestBaselineElo: 1420,
+    totalSubmissions: 1315,
+    acceptanceRate: 44.1,
+    honestBaselineElo: 1480,
     primaryLanguage: "C (100%)",
-    syncedAt: "2026-12-04"
+    syncedAt: "2026-12-06"
   },
 
-  // 10 Benchmark Problems for No-AI Real Skill Calibration (spanning 1200 -> 1660 Elo)
-  assessmentIds: [121, 206, 20, 209, 153, 200, 198, 560, 739, 207],
+  // 14 Benchmark Problems for True Elo Calibration (Stage 1: 1200->1660, Stage 2: 1680->1830)
+  assessmentIds: [121, 206, 20, 209, 153, 200, 198, 560, 739, 207, 1011, 743, 146, 907],
 
   topicSkills: {
     fundamental: [
@@ -584,6 +584,102 @@ window.LEETCODE_INITIAL_DATA = {
       ],
       rootCause: "檢驗你之前解過的 #210 是否已真正內化為不看 AI 也能獨立手刻 C 鄰接表的真功夫。",
       cTip: "純 C 寫圖論必學 `head / to / nxt` 靜態陣列鄰接表：5 行建圖、零記憶體洩漏、常數飛快！"
+    },
+    {
+      id: 1011,
+      group: "foundation",
+      elo: 1680,
+      title: "Capacity To Ship Packages Within D Days",
+      titleZh: "在 D 天內送達包裹的最低船隻運載量（1700 進階檢定 1）",
+      slug: "capacity-to-ship-packages-within-d-days",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "1700 檢定題",
+      week: 3,
+      category: "對答案二分搜尋 + 貪心模擬",
+      statement: "輸送帶上有包裹 weights[i]，必須按照原陣列順序裝船並在 days 天內全部運完。每天裝載總重量不能超過船的最大運載量 cap，請找出能準時在 days 天內運完所有包裹的「最小船隻運載量 cap」。",
+      example: "輸入：weights = [1,2,3,4,5,6,7,8,9,10], days = 5  →  輸出：15",
+      constraints: "1 <= days <= weights.length <= 5 * 10^4，1 <= weights[i] <= 500",
+      hints: [
+        "【提示 1：演算法方向】二分搜尋的下界 `l` 絕不是 1，而是 `max(weights)`（否則最重的那件包裹永遠上不了船）！上界 `r` 是 `sum(weights)`。",
+        "【提示 2：推導步驟】給定測試船重 `cap`，從左到右貪心裝貨：超過 `cap` 就換下一天（`needDays++` 並重設當日重量為當前包裹），看 `needDays <= days`。",
+        "【提示 3：純 C 寫法】注意 `needDays` 初始值為 `1`（第一天已經開始裝了），不是 `0`！"
+      ],
+      rootCause: "1700 分段檢定題：測試能否獨立對齊二分上下界（max 與 sum）並一次寫對天數計數。",
+      cTip: "下界 `max(weights)`、上界 `sum(weights)`，裝不下換天時 `days = 1` 起跳。"
+    },
+    {
+      id: 743,
+      group: "foundation",
+      elo: 1715,
+      title: "Network Delay Time",
+      titleZh: "網路延遲時間（1700 進階檢定 2：圖論 Dijkstra 最短路徑）",
+      slug: "network-delay-time",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "1700 檢定題",
+      week: 3,
+      category: "單源最短路徑 (Dijkstra)",
+      statement: "有 n 個網路節點（1 到 n），times[i] = [u, v, w] 代表訊號從 u 傳到 v 需耗時 w。從起點 k 發出訊號，求「所有 n 個節點都收到訊號」所需的最少時間；若有任何節點收不到則回傳 -1。",
+      example: "輸入：times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2  →  輸出：2",
+      constraints: "1 <= k <= n <= 100，1 <= times.length <= 6000，0 <= w <= 100",
+      hints: [
+        "【提示 1：演算法方向】權重 `w >= 0` 求單源最短路徑！注意 `n <= 100` 非常小——在純 C 語言甚至「不用手刻 Heap」，寫樸素版 O(N²) Dijkstra 就能 0ms 過關！",
+        "【提示 2：推導步驟】開鄰接矩陣 `g[105][105]` 初始化為 `INF (0x3f3f3f3f)`，距離陣列 `dist[1..n]` 設 `INF`、`dist[k] = 0`。重複 n 輪：每輪找「尚未確定且 dist 最小的點 u」，標記 `vis[u] = true`，再用 `u` 鬆弛所有鄰居 `v`！",
+        "【提示 3：純 C 寫法】小心題目可能給重邊（一般無重邊，但建圖寫 `if (w < g[u][v]) g[u][v] = w` 最保險），最後答案是 `max(dist[1..n])`。"
+      ],
+      rootCause: "1700+ 圖論試金石：檢驗純 C 實作 Dijkstra 最短路徑的熟練度。",
+      cTip: "稠密小圖 (`n <= 500`) 在 C 直接用 O(N²) 陣列版 Dijkstra 比手刻 Heap 短一半且零 Bug！"
+    },
+    {
+      id: 146,
+      group: "foundation",
+      elo: 1750,
+      title: "LRU Cache",
+      titleZh: "LRU 快取機制（1750 進階檢定 3：純 C 雙向鏈結串列實戰）",
+      slug: "lru-cache",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "1750 檢定題",
+      week: 4,
+      category: "雙向鏈結串列 + O(1) 查表",
+      statement: "請實作最近最少使用快取 (LRU Cache)，要求 get(key) 與 put(key, value) 皆為 O(1) 時間：當容量超過 capacity 時，必須淘汰「最久未被存取（get 或 put）」的那筆鍵值。",
+      example: "容量 2：put(1,1) → put(2,2) → get(1)=1 → put(3,3) 淘汰 key 2 → get(2)=-1",
+      constraints: "1 <= capacity <= 3000，0 <= key <= 10^4，0 <= value <= 10^5，最多 2 * 10^5 次操作",
+      hints: [
+        "【提示 1：演算法方向】一線軟韌與 Google 最愛考的資料結構設計神題！看清楚 `0 <= key <= 10000`：在純 C 直接開指標陣列 `Node* map[10005] = {NULL};` 當 O(1) Hash Map，搭配一條含首尾哨兵（Dummy Head & Tail）的雙向鏈結串列！",
+        "【提示 2：推導步驟】寫兩個只有 4 行的輔助小函式：`detach(node)`（把節點從原位置拔出來）與 `insertFront(head, node)`（插到最前面代表剛用過）。淘汰時直接拔掉 `tail->prev`！",
+        "【提示 3：純 C 寫法】有了 Dummy Head 與 Dummy Tail，拔節點永遠是 `node->prev->next = node->next; node->next->prev = node->prev;`，完全沒有任何 NULL 特判！"
+      ],
+      rootCause: "1750 分白板黃金試金石：能不看提示用純 C 一次寫出 Dummy 雙向串列 LRU，指標功力絕對超過 1750！",
+      cTip: "雙哨兵節點 (`head <-> ... <-> tail`) + `Node* map[10005]`，純 C 寫起來乾淨俐落！"
+    },
+    {
+      id: 907,
+      group: "foundation",
+      elo: 1824,
+      title: "Sum of Subarray Minimums",
+      titleZh: "所有子陣列的最小值總和（1820 進階檢定 4：單調堆疊貢獻法）",
+      slug: "sum-of-subarray-minimums",
+      difficulty: "Medium",
+      status: "review",
+      attempts: 1,
+      lastResult: "1820 檢定題",
+      week: 4,
+      category: "單調堆疊左右邊界貢獻法",
+      statement: "給定正整數陣列 arr，請計算所有非空連續子陣列 b 的 min(b) 加總結果，答案對 10^9 + 7 取模。",
+      example: "輸入：arr = [3, 1, 2, 4]  →  輸出：17（各子陣列最小值為 3, 1, 2, 4, 1, 1, 2, 1, 1, 1，總和 17）",
+      constraints: "1 <= arr.length <= 3 * 10^4，1 <= arr[i] <= 3 * 10^4",
+      hints: [
+        "【提示 1：演算法方向】不能枚舉子陣列！反過來想「每個數字 `arr[i]` 在幾個子陣列裡擔任最小值」？往左找第一個比它小的 `L`、往右找第一個比它小的 `R`，那左端點有 `(i - L)` 種選法、右端點有 `(R - i)` 種選法！",
+        "【提示 2：推導步驟】遇到重複數字（如 `[2, 2]`）怎麼避免算兩次或漏算？關鍵：左邊找「嚴格小於 `<`」，右邊找「小於等於 `<=`」（一嚴一寬，不重不漏）！",
+        "【提示 3：純 C 寫法】貢獻值 `((long long)arr[i] * (i - L) % MOD) * (R - i) % MOD` 務必分兩段取模防溢位！"
+      ],
+      rootCause: "1800+ 分水嶺代表題：測試能否從「母題 #739 單調堆疊」躍升到「元素貢獻法 + 重複元素不重不漏處理」。",
+      cTip: "左嚴格 `<`、右非嚴格 `<=` 是所有單調堆疊貢獻題的標準防重複鐵律。"
     },
 
     // ================= ORIGINAL 20 UNSOLVED ATTEMPTED BOSSES + 4 REVIEW =================
