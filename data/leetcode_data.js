@@ -209,9 +209,10 @@ window.LEETCODE_INITIAL_DATA = {
       titleZh: "兩數之和 II — 輸入為已排序陣列（相向雙指標母題）",
       slug: "two-sum-ii-input-array-is-sorted",
       difficulty: "Medium",
-      status: "review",
+      status: "conquered",
       attempts: 1,
-      lastResult: "經典母題",
+      lastResult: "Accepted (0 ms · 100%)",
+      lastDate: "2026-12-08",
       week: 1,
       category: "左右夾擠雙指標",
       statement: "給定一個「已由小到大排好序」的整數陣列 numbers 與目標值 target，請在只用 O(1) 額外空間的前提下，找出相加等於 target 的兩個數，並回傳它們「從 1 開始計算 (1-indexed)」的兩個位置。",
@@ -222,6 +223,34 @@ window.LEETCODE_INITIAL_DATA = {
         "【提示 2：推導步驟】設 `L = 0, R = n - 1`；當 `L < R` 時算 `sum = numbers[L] + numbers[R]`：若 `sum > target` 則 `R--`；若 `sum < target` 則 `L++`；相等則回傳 `{L + 1, R + 1}`。",
         "【提示 3：純 C 寫法】記得 LeetCode C 回傳陣列需 `int* ans = malloc(2 * sizeof(int)); *returnSize = 2; ans[0] = L + 1; ans[1] = R + 1; return ans;`"
       ],
+      acRecord: {
+        date: "2026-12-08",
+        perf: "Runtime 0 ms (Beats 100.00%) · Memory 10.54 MB · Time O(N) / Space O(1)",
+        notes: [
+          "捨棄 Hash Table 改用相向雙指標：利用已排序單調性與 O(1) 空間限制，left = 0, right = numbersSize - 1 兩端夾擠。",
+          "除錯重點 1：命中 numbers[left] + numbers[right] == target 後必須立刻 return answer，避免卡在 while (left < right) 無窮迴圈導致 TLE。",
+          "除錯重點 2：回傳要求 1-indexed，需寫 left + 1 與 right + 1。"
+        ],
+        code: `int* twoSum(int* numbers, int numbersSize, int target, int* returnSize) {
+    int left = 0, right = numbersSize - 1;
+    int *answer = malloc(sizeof(int) * 2);
+    *returnSize = 2;
+    while (left < right) {
+        if (numbers[left] + numbers[right] > target) {
+            right--;
+        }
+        else if (numbers[left] + numbers[right] == target) {
+            answer[0] = left + 1;
+            answer[1] = right + 1;
+            return answer;
+        }
+        else {
+            left++;
+        }
+    }
+    return answer;
+}`
+      },
       rootCause: "相向雙指標（3Sum、盛最多水的容器 #11）的基礎原型，訓練利用單調性每次排除一整排不可能組合的直覺。",
       cTip: "C 語言回傳動態陣列別忘了設 `*returnSize = 2;`！"
     },

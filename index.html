@@ -820,6 +820,19 @@
             ${buildProgressiveHintsHtml(p, "modal-" + p.id)}
           </div>
 
+          ${p.acRecord ? `
+            <div class="detail-card" style="border-color:rgba(44,187,93,0.4);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--lc-ac);">個人 AC 實戰復盤歸檔 (${p.acRecord.date})</span>
+                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">${p.acRecord.perf}</span>
+              </div>
+              <ul style="padding-left:18px;font-size:12.5px;color:var(--text-primary);line-height:1.6;margin-bottom:6px;">
+                ${(p.acRecord.notes || []).map((n) => `<li>${n}</li>`).join("")}
+              </ul>
+              ${p.acRecord.code ? CodeTheme.render(p.acRecord.code, { filename: `${p.id}_${p.slug}.c` }) : ""}
+            </div>
+          ` : ""}
+
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
             <a href="${url}" target="_blank" class="btn btn-amber">前往 LeetCode #${p.id} 開始無 AI 實戰</a>
           </div>
@@ -1085,6 +1098,18 @@
                     <div class="detail-label">三階段防爆雷提示（先自己想 15 分鐘再點開第 1 層！）</div>
                     ${buildProgressiveHintsHtml(p, "row-" + p.id)}
                   </div>
+                  ${p.acRecord ? `
+                    <div class="detail-card" style="grid-column:1/-1;border-color:rgba(44,187,93,0.4);">
+                      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                        <span style="font-size:12px;font-weight:700;color:var(--lc-ac);">個人 AC 實戰復盤歸檔 (${p.acRecord.date})</span>
+                        <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">${p.acRecord.perf}</span>
+                      </div>
+                      <ul style="padding-left:18px;font-size:12.5px;color:var(--text-primary);line-height:1.6;margin-bottom:6px;">
+                        ${(p.acRecord.notes || []).map((n) => `<li>${n}</li>`).join("")}
+                      </ul>
+                      ${p.acRecord.code ? CodeTheme.render(p.acRecord.code, { filename: `${p.id}_${p.slug}.c` }) : ""}
+                    </div>
+                  ` : ""}
                   <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;">
                     <input type="text" class="field note-input" data-id="${p.id}" style="flex:1;min-width:220px;"
                       placeholder="記錄你的獨立解題心得或隔日重寫日期..." value="${(p.userNote || "").replace(/"/g, "&quot;")}" />
