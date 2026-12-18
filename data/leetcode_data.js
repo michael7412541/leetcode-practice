@@ -1314,7 +1314,53 @@ window.LEETCODE_INITIAL_DATA = {
     }
   ],
 
-  // ================= PLAN A (NEW DEFAULT): 階梯打底課表（戒斷 AI・經典母題 28 日） =================
+  // ================= PLAN M2 (MONTH 2): 第二個月 1750+ 衝刺與面試實戰計畫 (21 天) =================
+  month2Plan: [
+    {
+      week: 1,
+      theme: "Week 1（第二個月）｜完成 1700+ 最後 3 塊拼圖（站穩 1750 分）",
+      goal: "補齊圖論 Dijkstra 最短路、純 C 雙向鏈結串列 LRU、同餘前綴和與進階單調堆疊貢獻法。",
+      days: [
+        { day: 1, title: "圖論最短路徑補齊：#743 網路延遲時間（Dijkstra）", warmup: "複習純 C 鄰接矩陣與 INF (0x3f3f3f3f) 初始化", mainTask: "用樸素版 O(N²) Dijkstra 不靠 AI 獨立寫出 #743（1715 分檢定）", review: "確認重邊取最小值與全部節點可達性檢查", problemId: 743 },
+        { day: 2, title: "軟韌＆外商必考設計題：#146 LRU Cache", warmup: "在紙上畫出雙哨兵 Dummy Head & Tail 與 Node* map[10005] 結構", mainTask: "實作 detach 與 insertFront 輔助函式，獨立一次 AC #146（1750 分檢定）", review: "檢查 put 時若 key 已存在要先更新 value 再移到最前面", problemId: 146 },
+        { day: 3, title: "負數同餘前綴和母題：#974 和可被 K 整除的子陣列個數", warmup: "手寫 C 正餘數公式 `((sum % k) + k) % k`", mainTask: "用 cnt[k] 餘數統計表解開 #974（注意 cnt[0] = 1 初始值）", review: "為下週回頭秒殺同型舊錯題 #1497 做好熱身", problemId: 974 },
+        { day: 4, title: "進階單調堆疊挑戰：#907 所有子陣列的最小值總和（1976 分）", warmup: "複習 #739 每日溫度單調堆疊如何找右邊第一個更小值", mainTask: "用「左嚴格 <、右寬鬆 <=」貢獻法計算每個元素當最小值的區間數", review: "注意兩段取模防 long long 溢位，此題不強求 1 次過、重在理解貢獻法", problemId: 907 },
+        { day: 5, title: "週五陌生題實戰：挑選本週 1 題 Medium Daily 盲測", warmup: "打開 LeetCode Daily 先花 30 秒看難度（若是 Hard 就改挑本週任一 Medium）", mainTask: "計時 35 分鐘完全不靠 AI，測試自己遇到完全陌生題目的臨場切入速度", review: "記錄卡住的思考節點，補進錯題庫", problemId: 974, customUrl: "https://leetcode.com/problemset/" },
+        { day: 6, title: "週末肌肉記憶重寫 (1)：空白畫面 25 分鐘盲寫 #743", warmup: "關掉所有筆記與舊提交紀錄", mainTask: "限時 25 分鐘從頭寫完 #743 Dijkstra 並一次 AC", review: "去「無AI實力盲測」更新 #743 的真實成績", problemId: 743 },
+        { day: 7, title: "週末肌肉記憶重寫 (2)：空白畫面 25 分鐘盲寫 #146 LRU", warmup: "默想雙向鏈結串列 4 行拔插指標順序", mainTask: "限時 25 分鐘從頭寫完 #146 LRU Cache 並一次 AC", review: "去「無AI實力盲測」更新 #146，站穩 1750+！", problemId: 146 }
+      ]
+    },
+    {
+      week: 2,
+      theme: "Week 2（第二個月）｜無痛收割剩餘中階舊錯題（目標 Attempting 14 → 7）",
+      goal: "用第一個月打穩的雙指標、布林查表、同餘與排序模板，把過去卡關的 1300–1600 分舊錯題一次清掉。",
+      days: [
+        { day: 8, title: "消滅陣列越界 RE：重戰 #3718 最小缺失的 K 倍數", warmup: "複習為何 int hash[100] 在 nums[i]=100, k=1 會越界", mainTask: "開 bool seen[105] = {false} 一次 AC 清掉 #3718", review: "養成先看 Constraints 再開陣列 MAX + 5 的習慣", problemId: 3718 },
+        { day: 9, title: "小範圍暴力去重：重戰 #3471 最大的幾乎缺失整數", warmup: "確認 Constraints n <= 50 時不需硬寫容易漏判的特例", mainTask: "直接枚舉每個長度 k 視窗去重計數，一次 AC #3471", review: "標記 #3471 已擊破", problemId: 3471 },
+        { day: 10, title: "O(1) 布林查表：重戰 #3217 從鏈結串列移除指定節點", warmup: "複習 Dummy Head 刪除節點時 cur 不前進的條件", mainTask: "開 bool bad[100005] 預處理，單趟 O(M) 過關消滅 TLE", review: "標記 #3217 已擊破", problemId: 3217 },
+        { day: 11, title: "同餘公式驗收：重戰 #1497 檢查陣列配對整除 K", warmup: "複習 Week 1 Day 3 的 #974 正餘數技巧", mainTask: "注意 freq[0] % 2 == 0 與 k 為偶數時 freq[k/2] % 2 == 0，攻克 #1497", review: "標記 #1497 已擊破", problemId: 1497 },
+        { day: 12, title: "奇偶雙中心擴展：重戰 #5 最長迴文子字串", warmup: "複習 C 動態回傳字串需 malloc(len + 1) 與補 '\\0'", mainTask: "用 expand(i, i) 與 expand(i, i+1) 一次 AC #5", review: "標記 #5 已擊破", problemId: 5 },
+        { day: 13, title: "全 0 組合特判：重戰 #1573 分割二元字串使三段 1 相等", warmup: "確認刪除所有 debug printf 防 OLE", mainTask: "補齊 ones == 0 時回傳 C(n-1, 2) % MOD，攻克 #1573", review: "標記 #1573 已擊破", problemId: 1573 },
+        { day: 14, title: "結構體排序 + 置換環：重戰 #3551 按數位和排序最少交換", warmup: "閱讀「C 模板庫」cycle_decomposition.c 雙鍵安全比較器", mainTask: "綁定 (dsum, val, origIdx) 排序後找置換環，終結 #3551 4 次 WA", review: "檢視 Attempting 是否已降到 7 題以下！", problemId: 3551 }
+      ]
+    },
+    {
+      week: 3,
+      theme: "Week 3（第二個月）｜攻克 1800–2010 分 TLE 宿敵 ＆ 虛擬週賽定錨",
+      goal: "打通 Fenwick Tree (BIT)、值域削峰、雙區間滑動視窗與座標二分，並完成 90 分鐘虛擬週賽檢驗實戰分數。",
+      days: [
+        { day: 15, title: "15 行樹狀陣列實戰：攻克 #307 動態區間和查詢", warmup: "閱讀「C 模板庫」fenwick_tree.c 理解 lowbit = x & (-x)", mainTask: "實作 Fenwick Tree 通過 #307 第 16 筆大型壓力測試", review: "練習不看參考 3 分鐘默寫出 bitAdd 與 bitQuery", problemId: 307 },
+        { day: 16, title: "值域開桶削峰填谷：攻克 #2333 最小差值平方和（2011 分）", warmup: "理解為何 K <= 10^9 不能逐次減 1 必須按差值桶整批壓平", mainTask: "開 long long cnt[100005] 由高往低扣減攻克 #2333", review: "標記 #2333 已擊破", problemId: 2333 },
+        { day: 17, title: "雙區間 DP 合體：攻克 #1477 兩段不重疊目標和子陣列（1851 分）", warmup: "複習母題 #209 滑動視窗 + #121 維護左前綴最優解", mainTask: "維護 best[i] 左側最短合法段長，O(N) 攻克 #1477", review: "標記 #1477 已擊破", problemId: 1477 },
+        { day: 18, title: "2D 座標壓縮二分：攻克 #874 模擬行走機器人（1846 分）", warmup: "複習 stdlib.h bsearch 函式簽名", mainTask: "將障礙物壓成 64-bit key 排序後逐步檢查，更新全程最大距離平方", review: "標記 #874 已擊破", problemId: 874 },
+        { day: 19, title: "Hard 級分桶技巧：攻克 #220 存在相近重複元素 III（1920 分）", warmup: "推導 C 負數向下取整桶號 `x >= 0 ? x/w : ((x+1)/w) - 1`", mainTask: "結合 uthash 維護滑動視窗桶表與相鄰兩桶檢查，攻克 Hard #220", review: "標記 #220 已擊破", problemId: 220 },
+        { day: 20, title: "無編譯器白板模擬（準備投履歷）", warmup: "打開空白記事本（不能按 Run 也不能看自動補全）", mainTask: "限時 30 分鐘手寫 1 題 Medium，肉眼檢查所有邊界後再貼回 LeetCode 按唯一一次 Submit", review: "體驗真實外商與 IC 廠白板節奏，評估是否能一次 AC", problemId: 146 },
+        { day: 21, title: "90 分鐘 Virtual Contest 虛擬週賽總驗收", warmup: "前往 LeetCode Contest 頁任選一場近期 Weekly Contest 點擊 Start Virtual", mainTask: "限時 90 分鐘不靠 AI 實測能獨立解出幾題（目標穩拿前 3 題！）", review: "對照虛擬賽表現定錨真實積分，準備開啟投遞履歷與面試！", problemId: 907, customUrl: "https://leetcode.com/contest/" }
+      ]
+    }
+  ],
+
+  // ================= PLAN A (MONTH 1): 階梯打底課表（戒斷 AI・經典母題 28 日） =================
   foundationPlan: [
     {
       week: 1,

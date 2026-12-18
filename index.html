@@ -255,11 +255,11 @@
     /* Plan Switcher Card */
     .plan-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
-    @media (max-width: 760px) { .plan-switcher { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .plan-switcher { grid-template-columns: 1fr; } }
     .plan-mode-card {
       background: var(--bg-surface);
       border: 1.5px solid var(--border);
@@ -402,7 +402,7 @@
           <span>無AI實力盲測</span>
           <span class="count-tag" id="nav-elo-tag">1420</span>
         </button>
-        <button class="nav-tab" data-view="roadmap">雙軌28日課表</button>
+        <button class="nav-tab" data-view="roadmap">三階段課表</button>
         <button class="nav-tab" data-view="problems">
           <span>母題與錯題庫</span>
           <span class="count-tag" id="nav-rem-count">20</span>
@@ -449,9 +449,9 @@
                 <span style="font-size:13px;color:var(--text-primary);font-weight:500;" id="ov-elo-tier">基礎打底期</span>
               </div>
             </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-sm" id="jump-assess-btn">前往 10 題盲測校準</button>
-              <button class="btn btn-sm btn-amber" id="jump-foundation-btn">開始階梯打底課表</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="jump-assess-btn">前往實力盲測校準</button>
+              <button class="btn btn-sm btn-amber" id="jump-month2-btn">第二個月 1750+ 計畫</button>
             </div>
           </div>
 
@@ -582,26 +582,36 @@
       </div>
     </section>
 
-    <!-- VIEW 3: DUAL 28-DAY ROADMAP -->
+    <!-- VIEW 3: TRIPLE-TRACK ROADMAP -->
     <section class="view" id="view-roadmap">
       <div class="plan-switcher">
-        <button type="button" class="plan-mode-card active" id="mode-foundation-btn">
+        <button type="button" class="plan-mode-card active" id="mode-month2-btn">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:15px;color:var(--lc-amber);">課表 A｜階梯打底母題課表（戒斷 AI 推薦首選）</strong>
-            <span class="mono" style="font-size:12px;color:var(--lc-ac);" id="prog-foundation-txt">0 / 28 天</span>
+            <strong style="font-size:14.5px;color:var(--lc-amber);">第二個月｜1750+ 衝刺 ＆ 面試實戰</strong>
+            <span class="mono" style="font-size:12px;color:var(--lc-ac);" id="prog-month2-txt">0 / 21 天</span>
           </div>
           <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-            從 1200 分經典母題一階一階往上爬（雙指標 → 前綴和 uthash → 二分搜 → 網格 DFS/BFS → 基礎 DP），搭配三階防爆雷提示與週末盲寫驗收，不再越級打怪！
+            接續你目前 ~1700 實力：Week 1 補齊 Dijkstra / LRU / 貢獻法；Week 2 收割中階舊錯題；Week 3 攻克 1800–2010 TLE 宿敵＋虛擬週賽！
+          </p>
+        </button>
+
+        <button type="button" class="plan-mode-card" id="mode-foundation-btn">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:14.5px;">第一個月｜階梯打底母題課表</strong>
+            <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="prog-foundation-txt">0 / 28 天</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+            從 1200–1660 分經典母題一階一階打底（雙指標、前綴和 uthash、二分搜、網格 DFS/BFS、基礎 DP），隨時可回來盲寫複習。
           </p>
         </button>
 
         <button type="button" class="plan-mode-card" id="mode-boss-btn">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:15px;">課表 B｜20 題未完舊錯題清零課表（進階第二階段）</strong>
+            <strong style="font-size:14.5px;">全錯題總表｜20 題 Attempted 歸零</strong>
             <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="prog-boss-txt">0 / 28 天</span>
           </div>
           <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-            針對你帳號內殘留的 20 道 1500～2469 分未過關硬骨頭（含樹狀陣列、置換環、負數分桶等）。建議先走完「課表 A」打穩底子後再切換挑戰！
+            完整保留帳號內全部 20 道舊錯題（含 2375–2469 分競賽級選修 Hard #3518、#3691）逐一清零排程。
           </p>
         </button>
       </div>
@@ -860,8 +870,8 @@
         tab.addEventListener("click", () => switchView(tab.dataset.view));
       });
       document.getElementById("jump-assess-btn").addEventListener("click", () => switchView("assess"));
-      document.getElementById("jump-foundation-btn").addEventListener("click", () => {
-        AlgoStore.setActivePlan("foundation");
+      document.getElementById("jump-month2-btn").addEventListener("click", () => {
+        AlgoStore.setActivePlan("month2");
         switchView("roadmap");
       });
 
@@ -955,7 +965,11 @@
         });
       }
 
-      // Dual Plan Switcher & Roadmap
+      // Triple Plan Switcher & Roadmap
+      document.getElementById("mode-month2-btn").addEventListener("click", () => {
+        activeWeek = 1;
+        AlgoStore.setActivePlan("month2");
+      });
       document.getElementById("mode-foundation-btn").addEventListener("click", () => {
         activeWeek = 1;
         AlgoStore.setActivePlan("foundation");
@@ -967,14 +981,17 @@
 
       function renderRoadmap() {
         const st = AlgoStore.getState();
-        const mode = st.activePlan || "foundation";
-        const planArr = mode === "boss" ? DATA.studyPlan : DATA.foundationPlan;
-        const doneMap = mode === "boss" ? (st.completedDays || {}) : (st.foundationDays || {});
+        const mode = st.activePlan || "month2";
+        const planArr = mode === "boss" ? DATA.studyPlan : mode === "foundation" ? DATA.foundationPlan : DATA.month2Plan;
+        const doneMap = mode === "boss" ? (st.completedDays || {}) : mode === "foundation" ? (st.foundationDays || {}) : (st.month2Days || {});
 
+        const m2Count = Object.values(st.month2Days || {}).filter(Boolean).length;
         const fCount = Object.values(st.foundationDays || {}).filter(Boolean).length;
         const bCount = Object.values(st.completedDays || {}).filter(Boolean).length;
+        document.getElementById("prog-month2-txt").textContent = `${m2Count} / 21 天`;
         document.getElementById("prog-foundation-txt").textContent = `${fCount} / 28 天`;
         document.getElementById("prog-boss-txt").textContent = `${bCount} / 28 天`;
+        document.getElementById("mode-month2-btn").classList.toggle("active", mode === "month2");
         document.getElementById("mode-foundation-btn").classList.toggle("active", mode === "foundation");
         document.getElementById("mode-boss-btn").classList.toggle("active", mode === "boss");
 
@@ -1006,7 +1023,8 @@
             ${wObj.days.map((d) => {
               const isDone = !!doneMap[d.day];
               const target = findProb(d.problemId);
-              const link = target ? `https://leetcode.com/problems/${target.slug}/` : "https://leetcode.com/problemset/";
+              const link = d.customUrl ? d.customUrl : (target ? `https://leetcode.com/problems/${target.slug}/` : "https://leetcode.com/problemset/");
+              const btnLabel = d.customUrl ? (d.customUrl.includes("contest") ? "開週賽頁面" : "挑 Daily 題") : "開 LeetCode";
               return `
                 <div class="schedule-row ${isDone ? "done" : ""}">
                   <button class="check-sq" data-day="${d.day}">${isDone ? "✓" : ""}</button>
@@ -1016,7 +1034,7 @@
                   </div>
                   <div>
                     <div style="font-weight:600;font-size:14.5px;">${d.title}</div>
-                    ${target ? `
+                    ${target && !d.customUrl ? `
                       <div class="day-prob-brief">
                         <strong style="color:var(--text-primary);">#${target.id} ${target.titleZh} (${target.title})：</strong>${target.statement}
                       </div>
@@ -1028,8 +1046,8 @@
                     </div>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    ${target ? `<button type="button" class="btn btn-sm" onclick="openProblemSpec(${target.id})">題意與三階提示</button>` : ""}
-                    <a href="${link}" target="_blank" class="btn btn-sm btn-amber" style="justify-content:center;">開 LeetCode</a>
+                    ${target && !d.customUrl ? `<button type="button" class="btn btn-sm" onclick="openProblemSpec(${target.id})">題意與三階提示</button>` : ""}
+                    <a href="${link}" target="_blank" class="btn btn-sm btn-amber" style="justify-content:center;">${btnLabel}</a>
                   </div>
                 </div>
               `;

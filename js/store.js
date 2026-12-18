@@ -22,8 +22,9 @@
       xp: 120,
       streak: 1,
       lastStudyDate: todayStr(),
-      activePlan: "foundation",      // "foundation" (打底母題階梯課表) | "boss" (20題舊錯題進階課表)
+      activePlan: "month2",          // "foundation" | "month2" | "boss"
       foundationDays: {},            // { "1": true, ... }
+      month2Days: {},                // { "1": true, ... } (第二個月 1750+ 衝刺計畫)
       completedDays: {},             // { "1": true, ... } (for boss plan)
       assessment: {},                // { "121": "solo_1" | "solo_multi" | "hinted" | "peeked" }
       problemOverrides: {},          // { "3718": { status, independence, userNote, updatedAt } }
@@ -46,7 +47,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         state = Object.assign(defaultState(), parsed);
-        if (!parsed.activePlan) state.activePlan = "foundation";
+        if (!parsed.activePlan) state.activePlan = "month2";
       }
     } catch (e) {
       console.warn("Failed to parse localStorage state:", e);
@@ -85,7 +86,7 @@
       const remote = await res.json();
       if (remote && remote.updatedAt && remote.updatedAt >= (state.updatedAt || 0)) {
         state = Object.assign(defaultState(), remote);
-        if (!remote.activePlan) state.activePlan = "foundation";
+        if (!remote.activePlan) state.activePlan = "month2";
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         notify();
         return true;
@@ -181,13 +182,17 @@
   }
 
   function setActivePlan(planName) {
-    state.activePlan = planName === "boss" ? "boss" : "foundation";
+    if (planName === "boss" || planName === "month2" || planName === "foundation") {
+      state.activePlan = planName;
+    } else {
+      state.activePlan = "month2";
+    }
     saveLocal();
   }
 
   function togglePlanDay(planType, dayNum) {
     touchStreak();
-    const mapKey = planType === "boss" ? "completedDays" : "foundationDays";
+    const mapKey = planType === "boss" ? "completedDays" : planType === "month2" ? "month2Days" : "foundationDays";
     state[mapKey] = state[mapKey] || {};
     const cur = !!state[mapKey][dayNum];
     state[mapKey][dayNum] = !cur;
@@ -250,8 +255,9 @@
     }
 
     const fDays = Object.values(state.foundationDays || {}).filter(Boolean).length;
+    const m2Days = Object.values(state.month2Days || {}).filter(Boolean).length;
     const bDays = Object.values(state.completedDays || {}).filter(Boolean).length;
-    est += fDays * 3 + bDays * 4;
+    est += fDays * 3 + m2Days * 4 + bDays * 4;
     est = Math.max(1200, Math.min(2200, est));
 
     let tierLabel = "基礎打底期（待完成盲測校準）";
