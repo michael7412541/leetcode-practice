@@ -376,7 +376,8 @@
       gap: 14px; align-items: start; padding: 15px 18px; border-bottom: 1px solid var(--border);
     }
     .schedule-row:last-child { border-bottom: none; }
-    .schedule-row.done { opacity: 0.55; }
+    .schedule-row.done { background: rgba(44, 187, 93, 0.04); }
+    .schedule-row.done .day-title-text { color: var(--text-secondary); }
     @media (max-width: 780px) { .schedule-row { grid-template-columns: 30px 1fr; } }
     .check-sq {
       width: 20px; height: 20px; border-radius: 4px; border: 1.5px solid var(--border-strong);
@@ -778,9 +779,9 @@
     </div>
   </div>
 
-  <script src="data/leetcode_data.js?v=20261222"></script>
-  <script src="js/store.js?v=20261222"></script>
-  <script src="js/highlight_c.js?v=20261222"></script>
+  <script src="data/leetcode_data.js?v=20261222b"></script>
+  <script src="js/store.js?v=20261222b"></script>
+  <script src="js/highlight_c.js?v=20261222b"></script>
   <script>
     (function () {
       const DATA = window.LEETCODE_INITIAL_DATA;
@@ -1098,6 +1099,8 @@
               const target = findProb(d.problemId);
               const link = d.customUrl ? d.customUrl : (target ? `https://leetcode.com/problems/${target.slug}/` : "https://leetcode.com/problemset/");
               const btnLabel = d.customUrl ? (d.customUrl.includes("contest") ? "開週賽頁面" : "挑 Daily 題") : "開 LeetCode";
+              const rKey = `${mode}_${d.day}`;
+              const curGrade = (st.roadmapGrades && st.roadmapGrades[rKey]) || (!d.customUrl && st.assessment && st.assessment[d.problemId]) || "";
               return `
                 <div class="schedule-row ${isDone ? "done" : ""}">
                   <button class="check-sq" data-day="${d.day}">${isDone ? "✓" : ""}</button>
@@ -1106,7 +1109,7 @@
                     ${target && target.elo ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">~${target.elo}分</div>` : ""}
                   </div>
                   <div>
-                    <div style="font-weight:600;font-size:14.5px;">${d.title}</div>
+                    <div class="day-title-text" style="font-weight:600;font-size:14.5px;">${d.title}</div>
                     ${target && !d.customUrl ? `
                       <div class="day-prob-brief">
                         <strong style="color:var(--text-primary);">#${target.id} ${target.titleZh} (${target.title})：</strong>${target.statement}
@@ -1116,6 +1119,13 @@
                       <div class="phase-cell"><strong style="color:var(--text-primary);">00–10m 熱身</strong><br>${d.warmup}</div>
                       <div class="phase-cell"><strong style="color:var(--lc-amber);">10–45m 無AI實戰</strong><br>${d.mainTask}</div>
                       <div class="phase-cell"><strong style="color:var(--lc-ac);">45–60m 復盤默寫</strong><br>${d.review}</div>
+                    </div>
+                    <div class="grade-group" style="margin-top:10px;align-items:center;">
+                      <span style="font-size:11.5px;color:var(--text-muted);margin-right:2px;">實戰自評：</span>
+                      <button type="button" class="grade-btn r-grade-btn ${curGrade === "solo_1" ? "sel-solo_1" : ""}" data-day="${d.day}" data-pid="${d.problemId || ""}" data-custom="${d.customUrl ? "1" : "0"}" data-g="solo_1">25m內零提示一次AC</button>
+                      <button type="button" class="grade-btn r-grade-btn ${curGrade === "solo_multi" ? "sel-solo_multi" : ""}" data-day="${d.day}" data-pid="${d.problemId || ""}" data-custom="${d.customUrl ? "1" : "0"}" data-g="solo_multi">零提示多試幾次AC</button>
+                      <button type="button" class="grade-btn r-grade-btn ${curGrade === "hinted" ? "sel-hinted" : ""}" data-day="${d.day}" data-pid="${d.problemId || ""}" data-custom="${d.customUrl ? "1" : "0"}" data-g="hinted">看方向提示自己寫出</button>
+                      <button type="button" class="grade-btn r-grade-btn ${curGrade === "peeked" ? "sel-peeked" : ""}" data-day="${d.day}" data-pid="${d.problemId || ""}" data-custom="${d.customUrl ? "1" : "0"}" data-g="peeked">卡住需看Code(待重寫)</button>
                     </div>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:6px;">
@@ -1130,6 +1140,11 @@
 
         document.querySelectorAll(".check-sq").forEach((btn) => {
           btn.addEventListener("click", () => AlgoStore.togglePlanDay(mode, btn.dataset.day));
+        });
+        document.querySelectorAll(".r-grade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AlgoStore.recordRoadmapGrade(mode, btn.dataset.day, btn.dataset.pid, btn.dataset.g, btn.dataset.custom === "1");
+          });
         });
       }
 

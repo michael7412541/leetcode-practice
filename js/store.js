@@ -26,6 +26,7 @@
       foundationDays: {},            // { "1": true, ... }
       month2Days: {},                // { "1": true, ... } (第二個月 1750+ 衝刺計畫)
       completedDays: {},             // { "1": true, ... } (for boss plan)
+      roadmapGrades: {},             // { "month2_5": "solo_1", ... } (自評等級同步計分)
       assessment: {},                // { "121": "solo_1" | "solo_multi" | "hinted" | "peeked" }
       problemOverrides: {},          // { "3718": { status, independence, userNote, updatedAt } }
       customProblems: [],
@@ -213,15 +214,38 @@
     saveLocal();
   }
 
+  function recordRoadmapGrade(planType, dayNum, probId, grade, isCustom) {
+    touchStreak();
+    state.roadmapGrades = state.roadmapGrades || {};
+    const key = `${planType}_${dayNum}`;
+    const wasNew = !state.roadmapGrades[key];
+    state.roadmapGrades[key] = grade;
+
+    if (!isCustom && probId) {
+      state.assessment = state.assessment || {};
+      state.assessment[probId] = grade;
+    }
+
+    const mapKey = planType === "boss" ? "completedDays" : planType === "month2" ? "month2Days" : "foundationDays";
+    state[mapKey] = state[mapKey] || {};
+    if (!state[mapKey][dayNum]) {
+      state[mapKey][dayNum] = true;
+      state.xp = (state.xp || 0) + 35;
+    } else if (wasNew) {
+      state.xp = (state.xp || 0) + 15;
+    }
+    saveLocal();
+  }
+
   // True Elo / Bradley-Terry Maximum-Likelihood Estimator
-  // Solves for rating R where Expected Win Sum == Observed Score Sum (with gentle 1500 prior),
-  // so acing 1200-level problems NEVER drags a 1600+ player's score down!
+  // Includes both Blind Assessment benchmarks and any graded Roadmap problems!
   function getEstimatedElo() {
     const PRIOR_ELO = 1500;
     const PRIOR_WEIGHT = 1.4;
     const bench = (window.LEETCODE_INITIAL_DATA && window.LEETCODE_INITIAL_DATA.assessmentIds) || [];
     const probs = getProblems();
     const assess = state.assessment || {};
+    const rGrades = state.roadmapGrades || {};
 
     const SCORE_MAP = {
       solo_1: 0.90,
@@ -231,12 +255,26 @@
     };
 
     const items = [];
-    bench.forEach((id) => {
+    const seenProbIds = new Set();
+
+    // 1. All graded problems in state.assessment (covers both Blind Test & Roadmap problem days)
+    Object.keys(assess).forEach((id) => {
       const g = assess[id];
       if (!g || SCORE_MAP[g] === undefined) return;
+      seenProbIds.add(String(id));
       const p = probs.find((x) => Number(x.id) === Number(id));
-      items.push({ d: (p && p.elo) || 1500, s: SCORE_MAP[g] });
+      items.push({ d: (p && p.elo) || 1550, s: SCORE_MAP[g] });
     });
+
+    // 2. Any custom Daily / Virtual Contest days graded on the Roadmap
+    Object.keys(rGrades).forEach((key) => {
+      const g = rGrades[key];
+      if (!g || SCORE_MAP[g] === undefined) return;
+      if (key === "month2_5") items.push({ d: 1650, s: SCORE_MAP[g] });       // Medium Daily blind test
+      else if (key === "month2_21") items.push({ d: 1800, s: SCORE_MAP[g] }); // Virtual Contest
+    });
+
+    const testedBenchCount = bench.filter((id) => !!assess[id]).length;
 
     let est = 1480;
     if (items.length > 0) {
@@ -269,7 +307,7 @@
 
     return {
       elo: est,
-      testedCount: items.length,
+      testedCount: testedBenchCount,
       totalBench: bench.length,
       tierLabel,
       gapToFirmware: Math.max(0, 1550 - est),
@@ -337,6 +375,7 @@
     togglePlanDay,
     toggleDay,
     recordAssessment,
+    recordRoadmapGrade,
     getEstimatedElo,
     rateFlashcard,
     recordBugSolved,
