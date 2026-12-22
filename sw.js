@@ -1,4 +1,4 @@
-const CACHE_NAME = "algoquest-cache-v8";
+const CACHE_NAME = "algoquest-cache-v9";
 const ASSETS = [
   "./mobile.html",
   "./index.html",

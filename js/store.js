@@ -240,8 +240,8 @@
 
     let est = 1480;
     if (items.length > 0) {
-      let lo = 1150, hi = 2250;
-      for (let iter = 0; iter < 32; iter++) {
+      let lo = 1150, hi = 2480;
+      for (let iter = 0; iter < 34; iter++) {
         const mid = (lo + hi) / 2;
         let diff = PRIOR_WEIGHT * (0.5 - 1 / (1 + Math.pow(10, (PRIOR_ELO - mid) / 400)));
         for (const it of items) {
@@ -258,12 +258,14 @@
     const m2Days = Object.values(state.month2Days || {}).filter(Boolean).length;
     const bDays = Object.values(state.completedDays || {}).filter(Boolean).length;
     est += fDays * 3 + m2Days * 4 + bDays * 4;
-    est = Math.max(1200, Math.min(2200, est));
+    est = Math.max(1200, Math.min(2450, est));
 
-    let tierLabel = "基礎打底期（待完成盲測校準）";
-    if (est >= 1850) tierLabel = "Knight 級（已達 Google SWE 演算法穩健線）";
-    else if (est >= 1700) tierLabel = "1700+ 進階實戰級（外商硬體底層／週賽 3 題水準）";
-    else if (est >= 1550) tierLabel = "軟韌面試達標級（基礎至 1600 母題穩固，衝刺 1700+ 中）";
+    let tierLabel = "銅牌打底級（待完成盲測校準）";
+    if (est >= 2100) tierLabel = "鑽石 Guardian 級（全站前 5% 宗師水準）";
+    else if (est >= 1850) tierLabel = "白金 Knight 級（已達 Google SWE 演算法穩健線）";
+    else if (est >= 1700) tierLabel = "金牌 1700+ 實戰級（外商硬體底層／週賽 3 題水準）";
+    else if (est >= 1550) tierLabel = "銀牌軟韌達標級（台灣一線 IC 廠／系統軟韌實戰線）";
+    else if (est >= 1400) tierLabel = "銅牌進階期（基礎母題成形，往軟韌線邁進中）";
 
     return {
       elo: est,

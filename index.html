@@ -275,6 +275,30 @@
       background: rgba(255, 161, 22, 0.06);
     }
 
+    /* 5-Tier Assessment Selector */
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #1f1f1f;
+    }
+    .tier-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .tier-card:hover { background: var(--bg-elevated); }
+    .tier-card.active {
+      border-color: var(--lc-amber);
+      background: rgba(255, 161, 22, 0.08);
+    }
+
     /* Assessment Grid */
     .assess-row {
       padding: 16px 18px;
@@ -566,18 +590,22 @@
       </div>
     </section>
 
-    <!-- VIEW 2: NO-AI SKILL ASSESSMENT (10 BENCHMARK PROBLEMS) -->
+    <!-- VIEW 2: NO-AI SKILL ASSESSMENT (5 RANK TIERS / 21 BENCHMARK PROBLEMS) -->
     <section class="view" id="view-assess">
       <div class="surface" style="margin-bottom:16px;">
         <div class="surface-head">
           <div>
-            <h3>無 AI 真實實力定位測驗（10 道核心母題基準測試 · 1200 → 1660 分）</h3>
+            <h3>無 AI 分級實力盲測（5 大階級 · 1200 → 2307 分）</h3>
             <p style="font-size:13px;color:var(--text-secondary);margin-top:3px;">
-              測驗方式：關掉所有 AI 工具與過往提交紀錄，開題計時 25 分鐘獨立作答，再誠實點選右側表現，系統會即時校正你的真實分數！
+              可自由切換不同階級關卡！關掉所有 AI 工具與過往紀錄，限時 25 分鐘獨立作答後誠實點選右側表現，系統會用 Bradley-Terry Elo 模型即時計算你的真實落點。
             </p>
           </div>
-          <div class="mono" style="font-size:15px;color:var(--lc-amber);font-weight:700;" id="assess-live-elo">目前預估：1420 分</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="assess-show-all-btn">顯示全部 21 題</button>
+            <div class="mono" style="font-size:15px;color:var(--lc-amber);font-weight:700;" id="assess-live-elo">目前預估：1480 分</div>
+          </div>
         </div>
+        <div class="tier-strip" id="assess-tier-strip"></div>
         <div id="assess-list"></div>
       </div>
     </section>
@@ -750,9 +778,9 @@
     </div>
   </div>
 
-  <script src="data/leetcode_data.js?v=20261218"></script>
-  <script src="js/store.js?v=20261218"></script>
-  <script src="js/highlight_c.js?v=20261218"></script>
+  <script src="data/leetcode_data.js?v=20261222"></script>
+  <script src="js/store.js?v=20261222"></script>
+  <script src="js/highlight_c.js?v=20261222"></script>
   <script>
     (function () {
       const DATA = window.LEETCODE_INITIAL_DATA;
@@ -913,48 +941,93 @@
         `).join("");
       }
 
-      // Render 10-Problem No-AI Assessment
+      // Render 5-Tier No-AI Assessment
+      let activeAssessTier = "all";
+
+      document.getElementById("assess-show-all-btn").addEventListener("click", () => {
+        activeAssessTier = "all";
+        renderAssessment();
+      });
+
       function renderAssessment() {
         const st = AlgoStore.getState();
         const assess = st.assessment || {};
         const eloInfo = AlgoStore.getEstimatedElo();
         document.getElementById("assess-live-elo").textContent = `目前校準分數：${eloInfo.elo} 分（已測 ${eloInfo.testedCount}/${eloInfo.totalBench} 題）`;
+        document.getElementById("assess-show-all-btn").classList.toggle("btn-amber", activeAssessTier === "all");
 
-        const box = document.getElementById("assess-list");
-        box.innerHTML = (DATA.assessmentIds || []).map((id, idx) => {
-          const p = findProb(id);
-          if (!p) return "";
-          const cur = assess[id] || "";
-          const url = `https://leetcode.com/problems/${p.slug}/`;
+        const tiers = DATA.assessmentTiers || [];
+        const tierBox = document.getElementById("assess-tier-strip");
+        tierBox.innerHTML = tiers.map((t) => {
+          const doneInTier = t.ids.filter((id) => !!assess[id]).length;
           return `
-            <div class="assess-row">
-              <div>
-                <div class="mono" style="font-size:12px;color:var(--text-muted);">關卡 ${String(idx + 1).padStart(2, "0")}</div>
-                <div class="mono" style="font-size:15px;font-weight:700;color:var(--lc-amber);margin-top:2px;">${p.elo} 分</div>
-                <div class="diff-${p.difficulty} mono" style="font-size:11.5px;margin-top:2px;">${p.difficulty}</div>
+            <button type="button" class="tier-card ${activeAssessTier === t.id ? "active" : ""}" data-tier-id="${t.id}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:13px;color:${activeAssessTier === t.id ? "var(--lc-amber)" : "var(--text-primary)"};">${t.name}</strong>
+                <span class="mono" style="font-size:11px;color:var(--lc-ac);">${doneInTier}/${t.ids.length}</span>
               </div>
+              <div class="mono" style="font-size:11.5px;color:var(--lc-amber);margin-top:2px;">${t.range}</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;line-height:1.4;">${t.desc}</div>
+            </button>
+          `;
+        }).join("");
 
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="font-size:14.5px;">#${p.id} ${p.titleZh}</strong>
-                  <span style="font-size:12px;color:var(--text-muted);">(${p.title} · ${p.category})</span>
-                </div>
-                <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.55;">
-                  ${p.statement}
-                </div>
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-                  <a href="${url}" target="_blank" class="btn btn-sm btn-amber">前往 LeetCode 盲測</a>
-                  <button type="button" class="btn btn-sm" onclick="openProblemSpec(${p.id})">看範例 / 分階提示</button>
-                </div>
-              </div>
+        tierBox.querySelectorAll(".tier-card").forEach((c) => {
+          c.addEventListener("click", () => {
+            activeAssessTier = c.dataset.tierId;
+            renderAssessment();
+          });
+        });
 
-              <div class="grade-group">
-                <button type="button" class="grade-btn ${cur === "solo_1" ? "sel-solo_1" : ""}" data-id="${p.id}" data-g="solo_1">25m內零提示一次AC</button>
-                <button type="button" class="grade-btn ${cur === "solo_multi" ? "sel-solo_multi" : ""}" data-id="${p.id}" data-g="solo_multi">零提示多試幾次AC</button>
-                <button type="button" class="grade-btn ${cur === "hinted" ? "sel-hinted" : ""}" data-id="${p.id}" data-g="hinted">看方向提示自己寫出</button>
-                <button type="button" class="grade-btn ${cur === "peeked" ? "sel-peeked" : ""}" data-id="${p.id}" data-g="peeked">卡住需看Code(待重寫)</button>
+        const visibleTiers = activeAssessTier === "all" ? tiers : tiers.filter((t) => t.id === activeAssessTier);
+        const box = document.getElementById("assess-list");
+        let globalIdx = 0;
+
+        box.innerHTML = visibleTiers.map((t) => {
+          const rowsHtml = t.ids.map((id) => {
+            globalIdx++;
+            const p = findProb(id);
+            if (!p) return "";
+            const cur = assess[id] || "";
+            const url = `https://leetcode.com/problems/${p.slug}/`;
+            return `
+              <div class="assess-row">
+                <div>
+                  <div class="mono" style="font-size:12px;color:var(--text-muted);">關卡 ${String(globalIdx).padStart(2, "0")}</div>
+                  <div class="mono" style="font-size:15px;font-weight:700;color:var(--lc-amber);margin-top:2px;">${p.elo} 分</div>
+                  <div class="diff-${p.difficulty} mono" style="font-size:11.5px;margin-top:2px;">${p.difficulty}</div>
+                </div>
+
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:14.5px;">#${p.id} ${p.titleZh}</strong>
+                    <span style="font-size:12px;color:var(--text-muted);">(${p.title} · ${p.category})</span>
+                  </div>
+                  <div style="font-size:13px;color:var(--text-secondary);margin-top:5px;line-height:1.55;">
+                    ${p.statement}
+                  </div>
+                  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <a href="${url}" target="_blank" class="btn btn-sm btn-amber">前往 LeetCode 盲測</a>
+                    <button type="button" class="btn btn-sm" onclick="openProblemSpec(${p.id})">看範例 / 分階提示</button>
+                  </div>
+                </div>
+
+                <div class="grade-group">
+                  <button type="button" class="grade-btn ${cur === "solo_1" ? "sel-solo_1" : ""}" data-id="${p.id}" data-g="solo_1">25m內零提示一次AC</button>
+                  <button type="button" class="grade-btn ${cur === "solo_multi" ? "sel-solo_multi" : ""}" data-id="${p.id}" data-g="solo_multi">零提示多試幾次AC</button>
+                  <button type="button" class="grade-btn ${cur === "hinted" ? "sel-hinted" : ""}" data-id="${p.id}" data-g="hinted">看方向提示自己寫出</button>
+                  <button type="button" class="grade-btn ${cur === "peeked" ? "sel-peeked" : ""}" data-id="${p.id}" data-g="peeked">卡住需看Code(待重寫)</button>
+                </div>
               </div>
+            `;
+          }).join("");
+
+          return `
+            <div style="padding:10px 18px;background:#1b1c1f;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13.5px;color:var(--lc-amber);">${t.name}（${t.range}）</strong>
+              <span style="font-size:12px;color:var(--text-secondary);">${t.desc}</span>
             </div>
+            ${rowsHtml}
           `;
         }).join("");
 

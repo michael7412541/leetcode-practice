@@ -24,8 +24,46 @@ window.LEETCODE_INITIAL_DATA = {
     syncedAt: "2026-12-06"
   },
 
-  // 14 Benchmark Problems for True Elo Calibration (Stage 1: 1200->1660, Stage 2: 1680->1830)
-  assessmentIds: [121, 206, 20, 209, 153, 200, 198, 560, 739, 207, 1011, 743, 146, 907],
+  // 21 Benchmark Problems across 5 Rank Tiers (1200 -> 2307 Elo)
+  assessmentIds: [121, 206, 20, 209, 153, 200, 198, 560, 739, 207, 1011, 743, 146, 874, 1477, 220, 907, 2333, 1235, 1049, 862],
+
+  assessmentTiers: [
+    {
+      id: "bronze",
+      name: "銅牌｜基礎打底線",
+      range: "1200 – 1380 分",
+      desc: "雙指標、反轉串列、手刻 Stack 與基礎滑動視窗",
+      ids: [121, 206, 20, 209]
+    },
+    {
+      id: "silver",
+      name: "銀牌｜軟韌達標線",
+      range: "1440 – 1590 分",
+      desc: "台灣一線 IC 廠／系統軟韌實戰主力區",
+      ids: [153, 200, 198, 560, 739]
+    },
+    {
+      id: "gold",
+      name: "金牌｜1700+ 實戰線",
+      range: "1660 – 1750 分",
+      desc: "外商硬體底層／週賽穩定前 3 題水準",
+      ids: [207, 743, 1011, 146]
+    },
+    {
+      id: "knight",
+      name: "白金｜Knight 騎士線",
+      range: "1846 – 1976 分",
+      desc: "Google SWE 演算法面試穩健線（全站前 5%）",
+      ids: [874, 1477, 220, 907]
+    },
+    {
+      id: "guardian",
+      name: "鑽石｜Guardian 宗師線",
+      range: "2011 – 2307 分",
+      desc: "競賽級 Hard 與高階 DP／單調佇列挑戰區",
+      ids: [2333, 1235, 1049, 862]
+    }
+  ],
 
   topicSkills: {
     fundamental: [
@@ -617,7 +655,7 @@ window.LEETCODE_INITIAL_DATA = {
     {
       id: 1011,
       group: "foundation",
-      elo: 1680,
+      elo: 1725,
       title: "Capacity To Ship Packages Within D Days",
       titleZh: "在 D 天內送達包裹的最低船隻運載量（1700 進階檢定 1）",
       slug: "capacity-to-ship-packages-within-d-days",
@@ -689,14 +727,14 @@ window.LEETCODE_INITIAL_DATA = {
     {
       id: 907,
       group: "foundation",
-      elo: 1824,
+      elo: 1976,
       title: "Sum of Subarray Minimums",
-      titleZh: "所有子陣列的最小值總和（1820 進階檢定 4：單調堆疊貢獻法）",
+      titleZh: "所有子陣列的最小值總和（Knight 級檢定：單調堆疊貢獻法）",
       slug: "sum-of-subarray-minimums",
       difficulty: "Medium",
       status: "review",
       attempts: 1,
-      lastResult: "1820 檢定題",
+      lastResult: "Knight 檢定題",
       week: 4,
       category: "單調堆疊左右邊界貢獻法",
       statement: "給定正整數陣列 arr，請計算所有非空連續子陣列 b 的 min(b) 加總結果，答案對 10^9 + 7 取模。",
@@ -707,8 +745,56 @@ window.LEETCODE_INITIAL_DATA = {
         "【提示 2：推導步驟】遇到重複數字（如 `[2, 2]`）怎麼避免算兩次或漏算？關鍵：左邊找「嚴格小於 `<`」，右邊找「小於等於 `<=`」（一嚴一寬，不重不漏）！",
         "【提示 3：純 C 寫法】貢獻值 `((long long)arr[i] * (i - L) % MOD) * (R - i) % MOD` 務必分兩段取模防溢位！"
       ],
-      rootCause: "1800+ 分水嶺代表題：測試能否從「母題 #739 單調堆疊」躍升到「元素貢獻法 + 重複元素不重不漏處理」。",
+      rootCause: "1976 分水嶺代表題：測試能否從「母題 #739 單調堆疊」躍升到「元素貢獻法 + 重複元素不重不漏處理」。",
       cTip: "左嚴格 `<`、右非嚴格 `<=` 是所有單調堆疊貢獻題的標準防重複鐵律。"
+    },
+    {
+      id: 1235,
+      group: "foundation",
+      elo: 2023,
+      title: "Maximum Profit in Job Scheduling",
+      titleZh: "規劃兼職工作的最大報酬（Guardian 級檢定：排序 + 二分 + DP）",
+      slug: "maximum-profit-in-job-scheduling",
+      difficulty: "Hard",
+      status: "review",
+      attempts: 1,
+      lastResult: "Guardian 檢定題",
+      week: 4,
+      category: "區間排程 DP + 二分搜尋",
+      statement: "給定 n 份兼職工作的開始時間 startTime[i]、結束時間 endTime[i] 與報酬 profit[i]。若兩份工作時間重疊則不能同時接（但在時間點 t 結束的工作可無縫銜接從時間點 t 開始的工作），求能獲得的最大總報酬。",
+      example: "輸入：startTime = [1,2,3,3], endTime = [3,4,5,6], profit = [50,10,40,70]  →  輸出：120（選第 1 份 [1,3] 得 50 與第 4 份 [3,6] 得 70）",
+      constraints: "1 <= n <= 5 * 10^4，1 <= startTime[i] < endTime[i] <= 10^9",
+      hints: [
+        "【提示 1：演算法方向】把所有工作按「結束時間 `endTime`」由小到大排序！走到第 i 份工作時，一樣只有兩種選擇：「不接這份工作」或「接這份工作」。",
+        "【提示 2：推導步驟】若要接第 i 份工作，前面最後一份能接的工作 j 必須滿足 `jobs[j].end <= jobs[i].start`！因為已經按 `endTime` 排好序了，怎麼快速找到最大的 `j`？用二分搜尋！",
+        "【提示 3：純 C 寫法】`dp[i] = max(dp[i - 1], jobs[i].profit + dp[j])`（若找不到 j 則加 0），二分搜尋尋找最後一個 `end <= start`（即第一個 `> start` 的位置減 1）。"
+      ],
+      rootCause: "2023 分經典 Hard 檢定題：融合結構體 qsort、閉區間二分與線性 DP，是 Google / Meta 高頻實戰 Hard。",
+      cTip: "將 `(start, end, profit)` 綁進 struct 按 `end` 排序，二分搜尋找最後一個相容工作。"
+    },
+    {
+      id: 1049,
+      group: "foundation",
+      elo: 2092,
+      title: "Last Stone Weight II",
+      titleZh: "最後一塊石頭的重量 II（Guardian 級檢定：差值最小化 0/1 背包）",
+      slug: "last-stone-weight-ii",
+      difficulty: "Medium",
+      status: "conquered",
+      attempts: 1,
+      lastResult: "已通關 (2092分代表作)",
+      week: 4,
+      category: "0/1 背包總和均分轉化",
+      statement: "給定一組正整數石頭重量 stones，每回合任選兩顆石頭相撞抵消（x == y 全碎，否則剩 |x - y|），求最後最多剩下一顆石頭時的最小可能重量。",
+      example: "輸入：stones = [2, 7, 4, 1, 8, 1]  →  輸出：1",
+      constraints: "1 <= stones.length <= 30，1 <= stones[i] <= 100",
+      hints: [
+        "【提示 1：演算法方向】反覆兩兩相減的本質，其實就是把所有石頭分成「正號組」與「負號組」兩堆！目標是讓兩堆總重量越接近 `sum / 2` 越好！",
+        "【提示 2：推導步驟】令 `target = sum / 2`，用 0/1 背包求出「不超過 target 能湊出的最大重量 `best`」，答案就是 `sum - 2 * best`！",
+        "【提示 3：純 C 寫法】`bool dp[1505] = {false}; dp[0] = true;` 內層倒序 `j = target .. stone[i]` 更新 `dp[j] |= dp[j - stone[i]]`。"
+      ],
+      rootCause: "2092 分高分代表作！你在之前已解過這題，適合用來驗證自己能否不靠 AI 重新推導出「石頭相撞 = 兩堆最小差」的轉換。",
+      cTip: "與 #494 Target Sum 同源，皆為「把正負號問題轉成單一子集背包」。"
     },
 
     // ================= ORIGINAL 20 UNSOLVED ATTEMPTED BOSSES + 4 REVIEW =================
